@@ -2,8 +2,8 @@
 
 ## 1. Specs and design notes
 
-- [ ] 1.1 Rewrite `openspec/specs/async-concurrency/design.md` decisions 8 and 9 so multiprocessing stays forbidden for the PyInstaller `--onedir` reason only, and arctrl may run on in-process worker threads. Verify neither decision mentions pythonnet or an event-loop-only arctrl rule.
-- [ ] 1.2 Apply the delta requirements into `openspec/specs/async-concurrency/spec.md` and `openspec/specs/linked-data-mapper/spec.md` only at archive time. Until then, verify `openspec validate reconcile-arctrl-threading --strict` passes.
+- [x] 1.1 Rewrite `openspec/specs/async-concurrency/design.md` decisions 8 and 9 so multiprocessing stays forbidden for the PyInstaller `--onedir` reason only, and arctrl may run on in-process worker threads. Verify neither decision mentions pythonnet or an event-loop-only arctrl rule.
+- [x] 1.2 Apply the delta requirements into `openspec/specs/async-concurrency/spec.md` and `openspec/specs/linked-data-mapper/spec.md` only at archive time. Until then, verify `openspec validate reconcile-arctrl-threading --strict` passes.
 
 ## 2. Generated Compose env
 
@@ -11,7 +11,7 @@
 
 ## 3. AGENTS note
 
-- [ ] 3.1 Update the `async-concurrency` bullet in `AGENTS.md` so it states arctrl may run on those worker threads and multiprocessing stays out. Verify the bullet no longer reads as `to_thread` being limited to OWSLib and JSON-LD parsing.
+- [x] 3.1 Update the `async-concurrency` bullet in `AGENTS.md` so it states arctrl may run on those worker threads and multiprocessing stays out. Verify the bullet no longer reads as `to_thread` being limited to OWSLib and JSON-LD parsing.
 
 ## Workflow follow-up
 

@@ -51,10 +51,11 @@ Concurrency is introduced at four independent layers:
    is issued for sources that do not support it.
 
 8. **No multiprocessing** — All bottlenecks are I/O-bound (HTTP, API uploads). Python's GIL is not a limiting factor.
-   Multiprocessing would add IPC overhead, break the `pythonnet` / arctrl .NET bridge (which must stay on a single OS
-   process), and prevent sharing the asyncio event loop across repositories.
+   Multiprocessing would add IPC overhead, break the PyInstaller `--onedir` layout (`threading` and
+   `concurrent.futures` work in frozen onedir binaries; `multiprocessing` does not), and prevent sharing the asyncio
+   event loop across repositories.
 
-9. **arctrl (.NET bridge) remains on the event loop thread** — `asyncio.to_thread()` is used exclusively for I/O
-   (OWSLib, JSON-LD parsing). ARC object construction and serialisation (`arc.ToROCrateJsonString()`) always executes on
-   the event loop thread. This is safe with PyInstaller `--onedir` because `threading` and `concurrent.futures` work
-   correctly in frozen onedir binaries; only `multiprocessing` is problematic in that environment.
+9. **arctrl may run on in-process worker threads** — arctrl is Fable-transpiled Python. ARC object construction and
+   serialisation (`arc.ToROCrateJsonString()`) may run on `asyncio` worker threads in the same OS process, including
+   linked-data `map_graph` via `asyncio.to_thread()`. Mapper state that concurrent calls could overwrite stays
+   call-scoped. Multiprocessing stays forbidden (decision 8).
