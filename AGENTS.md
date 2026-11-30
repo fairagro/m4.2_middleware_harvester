@@ -153,9 +153,9 @@ Before generating or modifying code, read the relevant OpenSpec domains under `o
 - **[`openspec/specs/demo-environment/`](openspec/specs/demo-environment/)** — One-command local demo environment (mock
   API + harvester).
 - **[`openspec/specs/async-concurrency/`](openspec/specs/async-concurrency/)** — `asyncio.to_thread()` for OWSLib,
-  JSON-LD parsing, and arctrl mapping on in-process worker threads. Multiprocessing stays out (PyInstaller
-  `--onedir`). Concurrent dataset fetching via Semaphore+TaskGroup, `asyncio.gather()` for repositories,
-  `harvest_arcs` for pipelined batch uploads.
+  JSON-LD parsing, and arctrl mapping on in-process worker threads. Multiprocessing stays out (PyInstaller `--onedir`).
+  Concurrent dataset fetching via Semaphore+TaskGroup, `asyncio.gather()` for repositories, `harvest_arcs` for pipelined
+  batch uploads.
 - **[`openspec/specs/nice-http-client/`](openspec/specs/nice-http-client/)** — `NiceHttpClient` and
   `NiceHttpClientConfig`: shared polite-HTTP wrapper (timeout, retry/backoff, rate limiting, user-agent, optional
   robots.txt) used by all plugins that make direct HTTP requests.
