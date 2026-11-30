@@ -6,6 +6,7 @@ from collections.abc import AsyncGenerator
 from typing import ClassVar, override
 from unittest.mock import AsyncMock, MagicMock
 
+import httpx
 import pytest
 from rdflib import Graph
 
@@ -14,7 +15,7 @@ import middleware.generic.protocol.xml as _register_xml
 import middleware.parsing.register_builtin_parsers as _register_parsers
 import middleware.payload.register_builtin_mappers as _register_builtin_mappers
 from middleware.contracts.errors import RecordProcessingError, SkippedRecord
-from middleware.contracts.nice_http_client import NiceHttpClient
+from middleware.contracts.nice_http_client import NiceHttpClient, NiceHttpClientConfig
 from middleware.contracts.plugin_base import HarvestedArc
 from middleware.generic.config import Config
 from middleware.generic.plugin import GenericPlugin
@@ -352,3 +353,139 @@ async def test_run_empty_discovery_exits_cleanly(monkeypatch: pytest.MonkeyPatch
 
     results = [item async for item in plugin.run()]
     assert results == []
+
+
+def _stub_parse_and_map(plugin: GenericPlugin) -> None:
+    class _StubParser(PayloadParser):
+        produces: ClassVar[PayloadKind] = PayloadKind.rdf_graph
+
+        @override
+        async def parse(
+            self,
+            discovery_result: DiscoveryResult,
+            client: NiceHttpClient | None,
+            config: object,
+        ) -> ParsedPayload:
+            _ = client, config
+            return ParsedPayload(
+                kind=PayloadKind.rdf_graph,
+                value=Graph(),
+                identifier=discovery_result.identifier,
+            )
+
+    stub_mapper = MagicMock()
+    stub_mapper.accepts = PayloadKind.rdf_graph
+    stub_mapper.map.return_value = [HarvestedArc(arc_json="mapped:arc")]
+    plugin._parser_cls = _StubParser  # noqa: SLF001
+    plugin._mapper = stub_mapper  # noqa: SLF001
+
+
+def _mock_http_factory(monkeypatch: pytest.MonkeyPatch) -> list[MagicMock]:
+    clients: list[MagicMock] = []
+
+    def factory(_config: object) -> MagicMock:
+        client = MagicMock()
+        client.__aenter__ = AsyncMock(return_value=client)
+        client.__aexit__ = AsyncMock(return_value=None)
+        clients.append(client)
+        return client
+
+    monkeypatch.setattr(plugin_mod, "NiceHttpClient", factory)
+    return clients
+
+
+@pytest.mark.asyncio
+async def test_solr_first_page_is_fetched_once_across_count_and_harvest(monkeypatch: pytest.MonkeyPatch) -> None:
+    requests: list[str] = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(str(request.url))
+        return httpx.Response(
+            200,
+            json={"response": {"numFound": 1, "start": 0, "docs": [{"id": "obj-1"}]}},
+        )
+
+    transport = httpx.MockTransport(handler)
+
+    def factory(config: NiceHttpClientConfig, transport: httpx.AsyncBaseTransport | None = None) -> NiceHttpClient:
+        _ = transport
+        return NiceHttpClient(config, transport=injected)
+
+    injected = transport
+    monkeypatch.setattr(plugin_mod, "NiceHttpClient", factory)
+
+    plugin = GenericPlugin(
+        _config(
+            protocol={
+                "http": {"respect_robots_txt": False, "max_requests_per_second": None},
+                "mycore_solr": {"entry_url": "https://example.org/servlets/solr/select", "page_size": 10},
+            },
+            worker_tasks=1,
+        ),
+        MapperConfig.model_validate({"schema_org_general": {}}),
+        _parser_config(),
+    )
+    _stub_parse_and_map(plugin)
+
+    harvest = plugin.run()
+    assert await plugin.get_expected_datasets() == 1
+    results = [item async for item in harvest]
+
+    assert len(requests) == 1
+    assert "start=0" in requests[0]
+    arcs = [item for item in results if isinstance(item, HarvestedArc)]
+    assert len(arcs) == 1
+
+
+@pytest.mark.asyncio
+async def test_count_failure_closes_client_and_same_harvest_still_runs(monkeypatch: pytest.MonkeyPatch) -> None:
+    class _BoomProtocol:
+        async def get_expected_count(self) -> int | None:  # noqa: PLR6301
+            raise RuntimeError("boom")
+
+        async def discover(self) -> AsyncGenerator[DiscoveryResult, None]:  # noqa: PLR6301
+            if False:  # pragma: no cover  # noqa: make this an async generator
+                yield UrlDiscoveryResult("")
+
+    class _OkProtocol:
+        async def discover(self) -> AsyncGenerator[DiscoveryResult, None]:  # noqa: PLR6301
+            yield UrlDiscoveryResult("https://example.org/a")
+
+        async def get_expected_count(self) -> int | None:  # noqa: PLR6301
+            return 1
+
+    protocols: list[object] = [_BoomProtocol(), _OkProtocol()]
+    clients = _mock_http_factory(monkeypatch)
+    plugin = GenericPlugin(_config(), MapperConfig.model_validate({"schema_org_general": {}}), _parser_config())
+    plugin.create_protocol = MagicMock(side_effect=lambda *_args, **_kwargs: protocols.pop(0))  # type: ignore[method-assign]
+    _stub_parse_and_map(plugin)
+
+    harvest = plugin.run()
+    assert await plugin.get_expected_datasets() is None
+    assert clients[0].__aexit__.await_count == 1
+    results = [item async for item in harvest]
+    assert len(clients) == 2
+    arcs = [item for item in results if isinstance(item, HarvestedArc)]
+    assert arcs == [HarvestedArc(arc_json="mapped:arc", source_url="https://example.org/a")]
+
+
+@pytest.mark.asyncio
+async def test_aclose_before_iteration_closes_count_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    class _CountProtocol:
+        async def get_expected_count(self) -> int | None:  # noqa: PLR6301
+            return 4
+
+        async def discover(self) -> AsyncGenerator[DiscoveryResult, None]:  # noqa: PLR6301
+            if False:  # pragma: no cover  # noqa: make this an async generator
+                yield UrlDiscoveryResult("")
+
+    clients = _mock_http_factory(monkeypatch)
+    plugin = GenericPlugin(_config(), MapperConfig.model_validate({"schema_org_general": {}}), _parser_config())
+    plugin.create_protocol = MagicMock(return_value=_CountProtocol())  # type: ignore[method-assign]
+
+    harvest = plugin.run()
+    assert await plugin.get_expected_datasets() == 4
+    await harvest.aclose()
+
+    assert len(clients) == 1
+    assert clients[0].__aexit__.await_count == 1

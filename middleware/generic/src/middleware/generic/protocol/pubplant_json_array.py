@@ -120,10 +120,9 @@ class PubPlantJsonArrayProtocol(JsonArrayProtocol):
         super().__init__(config, client)
 
     async def get_expected_count(self) -> int | None:  # noqa: PLR6301
-        """Return None; counting would download the whole array a second time.
+        """Return None without an HTTP request.
 
-        ``GenericPlugin.get_expected_datasets()`` and ``run()`` use separate
-        Protocol instances, so there is no single fetch to reuse.
+        Counting would download the whole array. The harvest still reads that array once.
         """
         return None
 
