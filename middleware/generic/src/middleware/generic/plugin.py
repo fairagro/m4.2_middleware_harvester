@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Awaitable, Callable
+from contextlib import AsyncExitStack
 from dataclasses import replace
-from typing import cast
+from types import TracebackType
+from typing import cast, overload
 
 import httpx
 
@@ -59,6 +61,10 @@ class GenericPlugin:
         self._parser_config = parser_config
         self._mapper: DataMapper[MappingContext] = self.create_mapper(config, mapper_config)
         self._parser_cls: type[PayloadParser] = self.create_parser_class(parser_config)
+        self._pending_harvest: _PendingHarvest | None = None
+        self._shared_client: NiceHttpClient | None = None
+        self._shared_protocol: Protocol | None = None
+        self._exit_stack: AsyncExitStack | None = None
         if self._parser_cls.produces != self._mapper.accepts:
             raise ValueError(
                 f"parser {parser_config.type} produces {self._parser_cls.produces!r}, "
@@ -100,20 +106,70 @@ class GenericPlugin:
         return cast(DataMapper[MappingContext], mapper_cls.from_config(mapper_config, resource_base_url=fallback))
 
     async def get_expected_datasets(self) -> int | None:
-        """Return the expected dataset count from the Protocol when available."""
-        async with NiceHttpClient(self._config.effective_protocol.http) as nice_http:
-            protocol = self.create_protocol(self._config, client=nice_http)
+        """Return the expected dataset count from the Protocol when available.
+
+        When ``run()`` has already created a pending harvest, the client and Protocol stay
+        open for that harvest. A direct count call closes them before returning.
+        """
+        pending = self._pending_harvest
+        reuse = pending is not None and not pending.closed
+        if reuse and self._shared_client is not None and self._shared_protocol is not None:
             try:
-                return await protocol.get_expected_count()
+                return await self._shared_protocol.get_expected_count()
             except Exception as exc:  # noqa: BLE001
-                entry_url = getattr(self._config.effective_protocol.type_config, "entry_url", None)
-                logger.warning(
-                    "Failed to determine expected dataset count for protocol %s (%s): %s",
-                    self._config.active_protocol_type,
-                    entry_url if entry_url is not None else "no entry_url",
-                    exc,
-                )
+                await self._close_shared_session()
+                self._warn_expected_count(exc)
                 return None
+
+        if not reuse:
+            async with NiceHttpClient(self._config.effective_protocol.http) as client:
+                return await self._count_with_client(client)
+        client, protocol = await self._open_session()
+        try:
+            count = await protocol.get_expected_count()
+        except Exception as exc:  # noqa: BLE001
+            await self._close_shared_session()
+            self._warn_expected_count(exc)
+            return None
+        self._shared_client = client
+        self._shared_protocol = protocol
+        return count
+
+    async def _count_with_client(self, client: NiceHttpClient) -> int | None:
+        protocol = self.create_protocol(self._config, client=client)
+        try:
+            return await protocol.get_expected_count()
+        except Exception as exc:  # noqa: BLE001
+            self._warn_expected_count(exc)
+            return None
+
+    def _warn_expected_count(self, exc: Exception) -> None:
+        entry_url = getattr(self._config.effective_protocol.type_config, "entry_url", None)
+        logger.warning(
+            "Failed to determine expected dataset count for protocol %s (%s): %s",
+            self._config.active_protocol_type,
+            entry_url if entry_url is not None else "no entry_url",
+            exc,
+        )
+
+    async def _open_session(self) -> tuple[NiceHttpClient, Protocol]:
+        stack = AsyncExitStack()
+        self._exit_stack = stack
+        try:
+            client = await stack.enter_async_context(NiceHttpClient(self._config.effective_protocol.http))
+            protocol = self.create_protocol(self._config, client=client)
+        except Exception:
+            await self._close_shared_session()
+            raise
+        return client, protocol
+
+    async def _close_shared_session(self) -> None:
+        stack = self._exit_stack
+        self._exit_stack = None
+        self._shared_client = None
+        self._shared_protocol = None
+        if stack is not None:
+            await stack.aclose()
 
     async def _process_result(
         self,
@@ -231,13 +287,98 @@ class GenericPlugin:
         ):
             yield item
 
-    async def run(self) -> AsyncGenerator[HarvestedArc | HarvesterError | SkippedRecord, None]:
-        """Run the plugin and yield harvested ARCs, errors, or skips."""
-        async with NiceHttpClient(self._config.effective_protocol.http) as nice_http:
-            protocol = self.create_protocol(self._config, client=nice_http)
-            worker_tasks = self._config.effective_worker_tasks
-            async for item in self._run_with_task_group(protocol, nice_http, worker_tasks):
+    def run(self) -> AsyncGenerator[HarvestedArc | HarvesterError | SkippedRecord, None]:
+        """Return a harvest iterator. Count may reuse its client until ``aclose()``."""
+        pending = _PendingHarvest(self._iterate_harvest, self._release_pending_harvest)
+        self._pending_harvest = pending
+        return pending
+
+    async def _release_pending_harvest(self, harvest: _PendingHarvest) -> None:
+        if self._pending_harvest is harvest:
+            self._pending_harvest = None
+        await self._close_shared_session()
+
+    async def _iterate_harvest(self) -> AsyncGenerator[PipelineResult, None]:
+        if self._shared_client is None or self._shared_protocol is None:
+            client, protocol = await self._open_session()
+            self._shared_client = client
+            self._shared_protocol = protocol
+        else:
+            client = self._shared_client
+            protocol = self._shared_protocol
+        try:
+            async for item in self._run_with_task_group(protocol, client, self._config.effective_worker_tasks):
                 yield item
+        finally:
+            await self._close_shared_session()
+
+
+class _PendingHarvest(AsyncGenerator[HarvestedArc | HarvesterError | SkippedRecord, None]):
+    """Harvest iterator whose ``aclose()`` closes the shared client even before the first yield."""
+
+    def __init__(
+        self,
+        start: Callable[[], AsyncGenerator[PipelineResult, None]],
+        release: Callable[[_PendingHarvest], Awaitable[None]],
+    ) -> None:
+        self._start = start
+        self._release = release
+        self._gen: AsyncGenerator[PipelineResult, None] | None = None
+        self.closed = False
+
+    async def asend(self, value: None) -> PipelineResult:
+        if self.closed:
+            raise StopAsyncIteration
+        if value is not None:
+            raise RuntimeError("generic harvest does not accept sent values")
+        if self._gen is None:
+            self._gen = self._start()
+        return await anext(self._gen)
+
+    @overload
+    async def athrow(
+        self,
+        typ: type[BaseException],
+        val: BaseException | object = None,
+        tb: TracebackType | None = None,
+    ) -> PipelineResult: ...
+
+    @overload
+    async def athrow(
+        self,
+        typ: BaseException,
+        val: None = None,
+        tb: TracebackType | None = None,
+    ) -> PipelineResult: ...
+
+    async def athrow(
+        self,
+        typ: type[BaseException] | BaseException,
+        val: BaseException | object | None = None,
+        tb: TracebackType | None = None,
+    ) -> PipelineResult:
+        if self._gen is None:
+            await self.aclose()
+            if isinstance(typ, BaseException):
+                raise typ
+            if val is None or not isinstance(val, BaseException):
+                raise typ()
+            if tb is not None:
+                raise val.with_traceback(tb)
+            raise val
+        if isinstance(typ, BaseException):
+            return await self._gen.athrow(typ)
+        return await self._gen.athrow(typ, val, tb)
+
+    async def aclose(self) -> None:
+        if self.closed:
+            return
+        self.closed = True
+        gen = self._gen
+        self._gen = None
+        if gen is not None:
+            await gen.aclose()
+        await self._release(self)
 
 
 # Re-export enums for tests / registration checks.
