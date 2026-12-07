@@ -18,7 +18,7 @@ from mapper_test_helpers import (
     root_identifier,
     root_title,
 )
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF
 
 from middleware.payload.linked_data_mapper.ckanext_dcat_mapper import DCAT, FOAF, VCARD, CkanextDcatMapper
@@ -210,6 +210,24 @@ def test_ckanext_dcat_mapper_sets_arc_license_from_distribution_without_comment(
     assert _rocrate_license_text(arc_json) == "https://opendefinition.org/od/2.1/en/"
     assert _comment_text(arc_json, "License") is None
     assert 'Comment {Name = "License"' not in arc_json
+
+
+def test_ckanext_dcat_mapper_uses_blank_license_document_title_from_distribution() -> None:
+    """#530: a blank dct:LicenseDocument yields its dct:title as the ARC licence text."""
+    graph = _base_graph()
+    dist = URIRef("https://agrihub.example.org/dataset/0555406d/resource/a")
+    licence = BNode()
+    graph.add((SUBJECT, DCAT.distribution, dist))
+    graph.add((dist, RDF.type, DCAT.Distribution))
+    graph.add((dist, DCTERMS.license, licence))
+    graph.add((licence, RDF.type, DCTERMS.LicenseDocument))
+    graph.add((licence, DCTERMS.title, Literal("Other (Not Open)")))
+    graph.add((licence, DCTERMS.identifier, Literal("other-closed")))
+    graph.add((dist, DCAT.accessURL, URIRef("https://example.org/soil3")))
+
+    arc_json = _mapped_arc_json(graph)
+    assert _rocrate_license_text(arc_json) == "Other (Not Open)"
+    assert _comment_text(arc_json, "License") is None
 
 
 def test_ckanext_dcat_mapper_sets_arc_license_from_dataset() -> None:
