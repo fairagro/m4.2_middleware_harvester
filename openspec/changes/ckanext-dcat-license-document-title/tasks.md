@@ -2,7 +2,7 @@
 
 ## 1. Blank LicenseDocument licences
 
-- [ ] 1.1 T1 (reproduces the bug): a distribution with a blank `dct:LicenseDocument` (`dct:title` "Other (Not Open)",
+- [x] 1.1 T1 (reproduces the bug): a distribution with a blank `dct:LicenseDocument` (`dct:title` "Other (Not Open)",
       `dct:identifier` "other-closed") gives licence text "Other (Not Open)" and no licence Comment.
 - [ ] 1.2 T2: the same licence on the dataset itself.
 - [ ] 1.3 T3: identifier only gives "other-closed".
