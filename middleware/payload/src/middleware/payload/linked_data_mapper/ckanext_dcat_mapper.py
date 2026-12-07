@@ -154,13 +154,13 @@ class _CkanextDcatRun:
 
     @staticmethod
     def _license_texts(view: ResourceView) -> list[str]:
-        """``dcterms:license`` texts; a blank ``dct:LicenseDocument`` yields its ``dct:title``."""
+        """``dcterms:license`` texts; a blank ``dct:LicenseDocument`` yields its title, else its identifier."""
         texts = view.texts(DCTERMS.license)
         for document in view.resources(DCTERMS.license):
             if document.iri is None:
-                title = document.literal(DCTERMS.title)
-                if title:
-                    texts.append(str(title))
+                label = document.literal(DCTERMS.title) or document.literal(DCTERMS.identifier)
+                if label:
+                    texts.append(str(label))
         return texts
 
     def _map_investigation(
