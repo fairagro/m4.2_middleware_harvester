@@ -37,7 +37,11 @@ from middleware.payload.keyword_comments import add_keyword_comments
 from middleware.payload.linked_data_mapper.linked_data_mapper import LinkedDataMapper, MappingContext
 from middleware.payload.linked_data_mapper.stable_graph import ResourceView, StableGraph
 from middleware.payload.mapper_config import DEFAULT_SPATIAL_EXTENT_MAX_CHARS, MapperConfig, MapperType
-from middleware.payload.person_contacts import add_contact, require_nonempty_person_given_names
+from middleware.payload.person_contacts import (
+    add_contact,
+    add_creator_organization,
+    require_nonempty_person_given_names,
+)
 from middleware.payload.person_names import split_display_name
 from middleware.payload.placeholders import PlaceholderConfig
 
@@ -175,12 +179,15 @@ class _CkanextDcatRun:
         return inv
 
     def _add_creator_contacts(self, inv: ArcInvestigation, subject: Node) -> None:
-        """``dcterms:creator`` ``foaf:Person`` → ARC contact with role ``author`` (name, e-mail)."""
+        """``dcterms:creator`` → ``author`` contact; no given name → ``Creator Organization`` comment."""
         for creator in self.view(subject).resources(DCTERMS.creator):
             name = creator.text(FOAF.name)
             if not name:
                 continue
             parts = split_display_name(name)
+            if parts.given is None:
+                add_creator_organization(inv, name)
+                continue
             mbox = creator.object_node(FOAF.mbox)
             email = str(mbox).removeprefix("mailto:") if mbox is not None else None
             person = Person.create(first_name=parts.given, last_name=parts.family, email=email)
