@@ -39,8 +39,8 @@ default remains — the harvester MUST NOT invent a licence from CKAN `package_s
 
 #### Scenario: Blank LicenseDocument without title or identifier keeps the default
 
-- **WHEN** `dcterms:license` points to a blank node with neither `dct:title` nor `dct:identifier`, and there is no
-  other licence value
+- **WHEN** `dcterms:license` points to a blank node with neither `dct:title` nor `dct:identifier`, and there is no other
+  licence value
 - **THEN** the RO-Crate licence node text MUST be "ALL RIGHTS RESERVED BY THE AUTHORS"
 
 #### Scenario: IRI and blank-node licences are joined
