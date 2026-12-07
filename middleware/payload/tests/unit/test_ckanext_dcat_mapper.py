@@ -286,6 +286,23 @@ def test_ckanext_dcat_mapper_joins_several_distribution_licenses() -> None:
     assert _rocrate_license_text(arc_json) == ("Other (Attribution); https://opendefinition.org/od/2.1/en/")
 
 
+def test_ckanext_dcat_mapper_joins_iri_license_and_blank_license_document_title() -> None:
+    graph = _base_graph()
+    dist_a = URIRef("https://agrihub.example.org/dataset/0555406d/resource/a")
+    dist_b = URIRef("https://agrihub.example.org/dataset/0555406d/resource/b")
+    licence = BNode()
+    for dist in (dist_a, dist_b):
+        graph.add((SUBJECT, DCAT.distribution, dist))
+        graph.add((dist, RDF.type, DCAT.Distribution))
+    graph.add((dist_a, DCTERMS.license, URIRef("https://opendefinition.org/od/2.1/en/")))
+    graph.add((dist_b, DCTERMS.license, licence))
+    graph.add((licence, RDF.type, DCTERMS.LicenseDocument))
+    graph.add((licence, DCTERMS.title, Literal("Other (Not Open)")))
+
+    arc_json = _mapped_arc_json(graph)
+    assert _rocrate_license_text(arc_json) == "Other (Not Open); https://opendefinition.org/od/2.1/en/"
+
+
 def test_ckanext_dcat_mapper_missing_license_keeps_arctrl_default() -> None:
     arc_json = _mapped_arc_json(_base_graph())
     assert _rocrate_license_text(arc_json) == "ALL RIGHTS RESERVED BY THE AUTHORS"
