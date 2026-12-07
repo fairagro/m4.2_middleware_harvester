@@ -230,6 +230,18 @@ def test_ckanext_dcat_mapper_uses_blank_license_document_title_from_distribution
     assert _comment_text(arc_json, "License") is None
 
 
+def test_ckanext_dcat_mapper_uses_blank_license_document_title_from_dataset() -> None:
+    graph = _base_graph()
+    licence = BNode()
+    graph.add((SUBJECT, DCTERMS.license, licence))
+    graph.add((licence, RDF.type, DCTERMS.LicenseDocument))
+    graph.add((licence, DCTERMS.title, Literal("Other (Not Open)")))
+
+    arc_json = _mapped_arc_json(graph)
+    assert _rocrate_license_text(arc_json) == "Other (Not Open)"
+    assert _comment_text(arc_json, "License") is None
+
+
 def test_ckanext_dcat_mapper_sets_arc_license_from_dataset() -> None:
     graph = _base_graph()
     graph.add((SUBJECT, DCTERMS.license, Literal("Other (Attribution)")))
