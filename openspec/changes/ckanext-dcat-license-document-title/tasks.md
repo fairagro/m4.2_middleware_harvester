@@ -8,7 +8,7 @@
 - [x] 1.3 T3: identifier only gives "other-closed".
 - [x] 1.4 T4: a blank node with neither title nor identifier keeps the ARCtrl default.
 - [x] 1.5 T5: an IRI licence plus a blank-node licence are unique-sorted and joined with `"; "`.
-- [ ] 1.6 Update the licence row in `docs/mappers/ckanext-dcat.md`.
+- [x] 1.6 Update the licence row in `docs/mappers/ckanext-dcat.md`.
 - [ ] 1.7 T6 (manual): dev harvest of the live SRADI export; no ARC whose source has a titled licence keeps the ARCtrl
       default.
 
