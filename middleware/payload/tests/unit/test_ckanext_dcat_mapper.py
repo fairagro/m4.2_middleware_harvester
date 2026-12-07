@@ -177,6 +177,13 @@ def test_ckanext_dcat_mapper_one_word_creator_becomes_creator_organization_comme
     assert _comment_text(arc_json, "Creator Organization") == "FAO"
 
 
+def test_ckanext_dcat_mapper_dataset_without_creator_has_no_contacts() -> None:
+    arc_json = _mapped_arc_json(_base_graph())
+
+    assert list(ARC.from_rocrate_json_string(arc_json).Contacts) == []
+    assert _comment_text(arc_json, "Creator Organization") is None
+
+
 def test_ckanext_dcat_mapper_unwraps_ckan_raw_json_contact_point() -> None:
     """ckanext-dcat sometimes serializes CKAN's raw maintainer JSON string as vcard:fn."""
     graph = _base_graph()
