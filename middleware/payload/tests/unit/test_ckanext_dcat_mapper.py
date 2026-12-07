@@ -18,7 +18,7 @@ from mapper_test_helpers import (
     root_identifier,
     root_title,
 )
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF
 
 from middleware.payload.linked_data_mapper.ckanext_dcat_mapper import DCAT, FOAF, VCARD, CkanextDcatMapper
@@ -127,6 +127,24 @@ def test_ckanext_dcat_mapper_maps_publisher_org_name() -> None:
 
     arc_json = _mapped_arc_json(graph)
     assert _comment_text(arc_json, "Publisher") == "WZW - Lehrstuhl für Bodenkunde"
+
+
+def test_ckanext_dcat_mapper_maps_creator_person_to_author_contact() -> None:
+    """#528: a ``dct:creator`` ``foaf:Person`` becomes an ARC contact with the ``author`` role."""
+    graph = _base_graph()
+    creator = BNode()
+    graph.add((SUBJECT, DCTERMS.creator, creator))
+    graph.add((creator, RDF.type, FOAF.Person))
+    graph.add((creator, FOAF.name, Literal("Sebastian Burkhart")))
+    graph.add((creator, FOAF.mbox, URIRef("mailto:sebastian.burkhart@hswt.de")))
+
+    arc = ARC.from_rocrate_json_string(_mapped_arc_json(graph))
+
+    contacts = list(arc.Contacts)
+    assert len(contacts) == 1
+    assert (contacts[0].FirstName, contacts[0].LastName) == ("Sebastian", "Burkhart")
+    assert contacts[0].EMail == "sebastian.burkhart@hswt.de"
+    assert [role.Name for role in contacts[0].Roles] == ["author"]
 
 
 def test_ckanext_dcat_mapper_unwraps_ckan_raw_json_contact_point() -> None:
