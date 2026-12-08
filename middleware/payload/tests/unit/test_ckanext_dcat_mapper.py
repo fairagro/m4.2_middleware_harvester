@@ -18,7 +18,7 @@ from mapper_test_helpers import (
     root_identifier,
     root_title,
 )
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF
 
 from middleware.payload.linked_data_mapper.ckanext_dcat_mapper import DCAT, FOAF, VCARD, CkanextDcatMapper
@@ -212,6 +212,59 @@ def test_ckanext_dcat_mapper_sets_arc_license_from_distribution_without_comment(
     assert 'Comment {Name = "License"' not in arc_json
 
 
+def test_ckanext_dcat_mapper_uses_blank_license_document_title_from_distribution() -> None:
+    """#530: a blank dct:LicenseDocument yields its dct:title as the ARC licence text."""
+    graph = _base_graph()
+    dist = URIRef("https://agrihub.example.org/dataset/0555406d/resource/a")
+    licence = BNode()
+    graph.add((SUBJECT, DCAT.distribution, dist))
+    graph.add((dist, RDF.type, DCAT.Distribution))
+    graph.add((dist, DCTERMS.license, licence))
+    graph.add((licence, RDF.type, DCTERMS.LicenseDocument))
+    graph.add((licence, DCTERMS.title, Literal("Other (Not Open)")))
+    graph.add((licence, DCTERMS.identifier, Literal("other-closed")))
+    graph.add((dist, DCAT.accessURL, URIRef("https://example.org/soil3")))
+
+    arc_json = _mapped_arc_json(graph)
+    assert _rocrate_license_text(arc_json) == "Other (Not Open)"
+    assert _comment_text(arc_json, "License") is None
+
+
+def test_ckanext_dcat_mapper_uses_blank_license_document_title_from_dataset() -> None:
+    graph = _base_graph()
+    licence = BNode()
+    graph.add((SUBJECT, DCTERMS.license, licence))
+    graph.add((licence, RDF.type, DCTERMS.LicenseDocument))
+    graph.add((licence, DCTERMS.title, Literal("Other (Not Open)")))
+
+    arc_json = _mapped_arc_json(graph)
+    assert _rocrate_license_text(arc_json) == "Other (Not Open)"
+    assert _comment_text(arc_json, "License") is None
+
+
+def test_ckanext_dcat_mapper_uses_blank_license_document_identifier_without_title() -> None:
+    graph = _base_graph()
+    licence = BNode()
+    graph.add((SUBJECT, DCTERMS.license, licence))
+    graph.add((licence, RDF.type, DCTERMS.LicenseDocument))
+    graph.add((licence, DCTERMS.identifier, Literal("other-closed")))
+
+    arc_json = _mapped_arc_json(graph)
+    assert _rocrate_license_text(arc_json) == "other-closed"
+    assert _comment_text(arc_json, "License") is None
+
+
+def test_ckanext_dcat_mapper_blank_license_without_title_or_identifier_keeps_arctrl_default() -> None:
+    graph = _base_graph()
+    licence = BNode()
+    graph.add((SUBJECT, DCTERMS.license, licence))
+    graph.add((licence, RDF.type, DCTERMS.LicenseDocument))
+
+    arc_json = _mapped_arc_json(graph)
+    assert _rocrate_license_text(arc_json) == "ALL RIGHTS RESERVED BY THE AUTHORS"
+    assert _comment_text(arc_json, "License") is None
+
+
 def test_ckanext_dcat_mapper_sets_arc_license_from_dataset() -> None:
     graph = _base_graph()
     graph.add((SUBJECT, DCTERMS.license, Literal("Other (Attribution)")))
@@ -231,6 +284,23 @@ def test_ckanext_dcat_mapper_joins_several_distribution_licenses() -> None:
 
     arc_json = _mapped_arc_json(graph)
     assert _rocrate_license_text(arc_json) == ("Other (Attribution); https://opendefinition.org/od/2.1/en/")
+
+
+def test_ckanext_dcat_mapper_joins_iri_license_and_blank_license_document_title() -> None:
+    graph = _base_graph()
+    dist_a = URIRef("https://agrihub.example.org/dataset/0555406d/resource/a")
+    dist_b = URIRef("https://agrihub.example.org/dataset/0555406d/resource/b")
+    licence = BNode()
+    for dist in (dist_a, dist_b):
+        graph.add((SUBJECT, DCAT.distribution, dist))
+        graph.add((dist, RDF.type, DCAT.Distribution))
+    graph.add((dist_a, DCTERMS.license, URIRef("https://opendefinition.org/od/2.1/en/")))
+    graph.add((dist_b, DCTERMS.license, licence))
+    graph.add((licence, RDF.type, DCTERMS.LicenseDocument))
+    graph.add((licence, DCTERMS.title, Literal("Other (Not Open)")))
+
+    arc_json = _mapped_arc_json(graph)
+    assert _rocrate_license_text(arc_json) == "Other (Not Open); https://opendefinition.org/od/2.1/en/"
 
 
 def test_ckanext_dcat_mapper_missing_license_keeps_arctrl_default() -> None:
