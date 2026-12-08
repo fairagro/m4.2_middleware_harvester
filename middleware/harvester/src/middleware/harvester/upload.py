@@ -41,6 +41,8 @@ async def arc_stream(
 
     Raises the first repository-level plugin error (any ``HarvesterError`` except
     ``RecordProcessingError``) once the plugin stream ends, so ``harvest_arcs`` fails the harvest.
+    The harvest also fails when at least one record failed and no ARC was submitted; that case is
+    recorded as a repository issue.
     """
     plugin_error: HarvesterError | None = None
     record_failures = 0
