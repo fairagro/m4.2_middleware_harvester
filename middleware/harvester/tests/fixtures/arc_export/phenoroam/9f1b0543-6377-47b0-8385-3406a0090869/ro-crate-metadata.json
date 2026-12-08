@@ -31,12 +31,6 @@
       "familyName": "Rückin"
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/9f1b0543-6377-47b0-8385-3406a0090869",
       "@type": "URI",
       "name": "https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/9f1b0543-6377-47b0-8385-3406a0090869"
@@ -49,9 +43,7 @@
       "@id": "#Process_A_informative_path_planning_framework_for_active_learning_in_uav_based_semantic_ma_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/9f1b0543-6377-47b0-8385-3406a0090869"
       },
@@ -76,7 +68,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/informative_path_planning_framework_for_active_learning_in_uav_based_semantic_ma/",
+      "@id": "./assays/informative_path_planning_framework_for_active_learning_in_uav_based_semantic_ma/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "informative_path_planning_framework_for_active_learning_in_uav_based_semantic_ma",
@@ -96,57 +88,15 @@
       }
     },
     {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_Semantic_Segmentation,_UAV,_RGB_images,_Urban_Planning",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "Semantic Segmentation, UAV, RGB images, Urban Planning",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_semantic_segmentation_in_uav_based_semantic_mapping_Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_Semantic_Segmentation,_UAV,_RGB_images,_Urban_Planning"
-      }
-    },
-    {
-      "@id": "studies/semantic_segmentation_in_uav_based_semantic_mapping/",
+      "@id": "./studies/semantic_segmentation_in_uav_based_semantic_mapping/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "semantic_segmentation_in_uav_based_semantic_mapping",
       "description": "Semantic segmentation of aerial RGB images for different UAV-based terrain mapping missions: (1) urban planning, (2) landcover analysis, (3) industrial monitoring",
-      "hasPart": [],
-      "name": "Semantic Segmentation in UAV-based Semantic Mapping",
-      "about": {
-        "@id": "#Process_S_semantic_segmentation_in_uav_based_semantic_mapping_Data_Collection_0"
-      }
+      "hasPart": {
+        "@id": "./assays/informative_path_planning_framework_for_active_learning_in_uav_based_semantic_ma/"
+      },
+      "name": "Semantic Segmentation in UAV-based Semantic Mapping"
     },
     {
       "@id": "#LDComment_Landing_Page_https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/9f1b0543-6377-47b0-8385-3406a0090869",
@@ -185,9 +135,39 @@
       "text": "https://phenoroam.phenorob.de:/geonetwork/srv/api/records/9f1b0543-6377-47b0-8385-3406a0090869/attachments/potsdam_classification.png"
     },
     {
-      "@id": "#LICENSE",
+      "@id": "#LDComment_Keywords_RGB_images,_Semantic_Segmentation,_UAV,_Urban_Planning",
+      "@type": "Comment",
+      "name": "Keywords",
+      "text": "RGB images, Semantic Segmentation, UAV, Urban Planning"
+    },
+    {
+      "@id": "#LDComment_keyword_[RGB_images]_RGB_images",
+      "@type": "Comment",
+      "name": "keyword [RGB images]",
+      "text": "RGB images"
+    },
+    {
+      "@id": "#LDComment_keyword_[Semantic_Segmentation]_Semantic_Segmentation",
+      "@type": "Comment",
+      "name": "keyword [Semantic Segmentation]",
+      "text": "Semantic Segmentation"
+    },
+    {
+      "@id": "#LDComment_keyword_[UAV]_UAV",
+      "@type": "Comment",
+      "name": "keyword [UAV]",
+      "text": "UAV"
+    },
+    {
+      "@id": "#LDComment_keyword_[Urban_Planning]_Urban_Planning",
+      "@type": "Comment",
+      "name": "keyword [Urban Planning]",
+      "text": "Urban Planning"
+    },
+    {
+      "@id": "LICENSE",
       "@type": "CreativeWork",
-      "text": "DATA PROVISION * All data collected or created within the framework of PhenoRob must be made available to the PhenoRob Database immediately. * The datasets must be sufficiently documented including data format, structure and quality to allow for easy access and use, if possible adhering to existing standards. * Datasets submitted to the PhenoRob Database must be accompanied by metadata. The metadata are open access. DATA USE *Users have to inform the owner of the data of their intended use, and, in case of planned publication, the owner of the data has to be involved. Authorship needs to be negotiated with the owner of the data. * Users agree not to distribute datasets of the PhenoRob Database to others (third persons) without prior consent by the owner of the data. * Users agree to use PhenoRob data only for non-commercial scientific purposes. In case of conflict the PhenoRob Executive Board should mediate."
+      "text": "DATA PROVISION\n   * All data collected or created within the framework of PhenoRob must be made available to the PhenoRob Database immediately.\n   * The datasets must be sufficiently documented including data format, structure and quality to allow for easy access and use, if possible adhering to existing standards.\n   * Datasets submitted to the PhenoRob Database must be accompanied by metadata. The metadata are open access.\n\nDATA USE\n    *Users have to inform the owner of the data of their intended use, and, in case of planned publication, the owner of the data has to be involved. Authorship needs to be negotiated with the owner of the data.  \n    * Users agree not to distribute datasets of the PhenoRob Database to others (third persons) without prior consent by the owner of the data.\n    * Users agree to use PhenoRob data only for non-commercial scientific purposes. In case of conflict the PhenoRob Executive Board should mediate."
     },
     {
       "@id": "./",
@@ -198,14 +178,14 @@
         "@id": "#Person_Julius_Rückin"
       },
       "dateCreated": "2023-02-23",
-      "datePublished": "2026-11-12T14:14:26.5786550",
+      "datePublished": "2026-12-08T17:37:28.8957040",
       "description": "This dataset contains semantic segmentation train-validation-test data splits of (1) the ISPRS Potsdam orthomosaic (https://www.isprs.org/education/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx), (2) the RIT-18 landcover orthomosaic (https://github.com/rmkemker/RIT-18), and (3) the industrial environment of the photorealistic Flightmare quadrotor simulator (https://github.com/uzh-rpg/flightmare). All splits are generated by simulating UAV missions at fixed altitudes. We use these datasets in our \"An Informative Path Planning Framework for Active Learning in UAV-based Semantic Mapping\" paper. Further, it contains (4) model checkpoints of our proposed Bayesian ERFNet framework (https://github.com/dmar-bonn/bayesian_erfnet) pre-trained on Cityscapes, (5) the ISPRS Potsdam and RIT-18 RGB and semantically labelled orthomosaics, and (6) the Flightmare render binary for the industrial environment.",
       "hasPart": [
         {
-          "@id": "assays/informative_path_planning_framework_for_active_learning_in_uav_based_semantic_ma/"
+          "@id": "./assays/informative_path_planning_framework_for_active_learning_in_uav_based_semantic_ma/"
         },
         {
-          "@id": "studies/semantic_segmentation_in_uav_based_semantic_mapping/"
+          "@id": "./studies/semantic_segmentation_in_uav_based_semantic_mapping/"
         }
       ],
       "name": "Informative Path Planning Framework for Active Learning in UAV-based Semantic Mapping",
@@ -227,11 +207,26 @@
         },
         {
           "@id": "#LDComment_Thumbnail_https://phenoroam.phenorob.de:/geonetwork/srv/api/records/9f1b0543-6377-47b0-8385-3406a0090869/attachments/potsdam_classification.png"
+        },
+        {
+          "@id": "#LDComment_Keywords_RGB_images,_Semantic_Segmentation,_UAV,_Urban_Planning"
+        },
+        {
+          "@id": "#LDComment_keyword_[RGB_images]_RGB_images"
+        },
+        {
+          "@id": "#LDComment_keyword_[Semantic_Segmentation]_Semantic_Segmentation"
+        },
+        {
+          "@id": "#LDComment_keyword_[UAV]_UAV"
+        },
+        {
+          "@id": "#LDComment_keyword_[Urban_Planning]_Urban_Planning"
         }
       ],
-      "sdDatePublished": "2026-11-12T14:14:26.5805770",
+      "sdDatePublished": "2026-12-08T17:37:28.8969350",
       "license": {
-        "@id": "#LICENSE"
+        "@id": "LICENSE"
       }
     },
     {
