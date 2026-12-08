@@ -2,9 +2,9 @@
 
 ## 1. Tests and fix
 
-- [ ] 1.1 T1: repro: a plugin yielding two `RecordProcessingError`s and no ARCs leads to a COMPLETED harvest (fails on
+- [x] 1.1 T1: repro: a plugin yielding two `RecordProcessingError`s and no ARCs leads to a COMPLETED harvest (fails on
       `main` once asserting FAILED)
-- [ ] 1.2 T2: after the fix the fake ApiClient sees `fail`, not `complete`
+- [x] 1.2 T2: after the fix the fake ApiClient sees `fail`, not `complete`
 - [ ] 1.3 T3: report: `failed_datasets` 2, `harvested_datasets` 0, two dataset issues plus one repository issue
 - [ ] 1.4 T4: one ERROR log names RDI and reason; a second repository in the same run completes
 - [ ] 1.5 T5: one ARC and one `RecordProcessingError` → COMPLETED (guard)

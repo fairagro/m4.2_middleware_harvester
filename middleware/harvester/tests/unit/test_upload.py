@@ -119,8 +119,8 @@ async def test_repository_error_after_arcs_fails_harvest_and_keeps_harvested_cou
 
 
 @pytest.mark.asyncio
-async def test_record_error_only_completes_harvest() -> None:
-    """A plugin that yields only a record-level error ends with a COMPLETED harvest and one failed dataset."""
+async def test_record_error_only_fails_harvest() -> None:
+    """A plugin that yields only a record-level error and no ARC ends with a FAILED harvest and one failed dataset."""
     config = MagicMock()
     config.repositories = [_make_repo("rdi-a")]
     client = FakeApiClient()
@@ -132,8 +132,29 @@ async def test_record_error_only_completes_harvest() -> None:
     ):
         report = await run_orchestrator(config)
 
-    assert client.outcomes == [("rdi-a", "complete")]
+    assert client.outcomes == [("rdi-a", "fail")]
     assert report.repository_reports[0].failed_datasets == 1
+
+
+@pytest.mark.asyncio
+async def test_all_records_failed_and_no_arcs_fails_the_harvest() -> None:
+    """Several record errors and no submitted ARC (e.g. a source serving a maintenance page) fail the harvest."""
+    config = MagicMock()
+    config.repositories = [_make_repo("rdi-a")]
+    client = FakeApiClient()
+    plugin = _plugin_yielding(
+        RecordProcessingError("page 1 has no JSON-LD", record_id="1", url="https://example.test/1"),
+        RecordProcessingError("page 2 has no JSON-LD", record_id="2", url="https://example.test/2"),
+    )
+
+    with (
+        patch("middleware.harvester.orchestrator.PLUGIN_FACTORIES", {"inspire": plugin}),
+        patch("middleware.harvester.orchestrator.ApiClient", return_value=client),
+    ):
+        await run_orchestrator(config)
+
+    assert client.outcomes == [("rdi-a", "fail")]
+    assert client.submitted == []
 
 
 @pytest.mark.asyncio
