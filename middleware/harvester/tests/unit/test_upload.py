@@ -158,6 +158,32 @@ async def test_all_records_failed_and_no_arcs_fails_the_harvest() -> None:
 
 
 @pytest.mark.asyncio
+async def test_all_records_failed_report_has_record_issues_and_one_repository_issue() -> None:
+    """The report counts the failed records and adds exactly one repository issue saying all records failed."""
+    config = MagicMock()
+    config.repositories = [_make_repo("rdi-a")]
+    plugin = _plugin_yielding(
+        RecordProcessingError("page 1 has no JSON-LD", record_id="1", url="https://example.test/1"),
+        RecordProcessingError("page 2 has no JSON-LD", record_id="2", url="https://example.test/2"),
+    )
+
+    with (
+        patch("middleware.harvester.orchestrator.PLUGIN_FACTORIES", {"inspire": plugin}),
+        patch("middleware.harvester.orchestrator.ApiClient", return_value=FakeApiClient()),
+    ):
+        report = await run_orchestrator(config)
+
+    repo_report = report.repository_reports[0]
+    assert repo_report.failed_datasets == 2
+    assert repo_report.harvested_datasets == 0
+    assert [(f.kind, f.message) for f in repo_report.failures] == [
+        (IssueKind.DATASET, "page 1 has no JSON-LD (record_id=1)"),
+        (IssueKind.DATASET, "page 2 has no JSON-LD (record_id=2)"),
+        (IssueKind.REPOSITORY, "All 2 records failed and no ARC was submitted"),
+    ]
+
+
+@pytest.mark.asyncio
 async def test_repository_error_logged_once_and_other_repositories_complete(caplog: pytest.LogCaptureFixture) -> None:
     """The failed repository gets one upload ERROR log with RDI and reason; the next repository still completes."""
     config = MagicMock()
