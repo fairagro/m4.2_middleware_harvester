@@ -74,12 +74,6 @@
       }
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://doi.org/10.4126/FRL01-006407998",
       "@type": "URI",
       "name": "https://doi.org/10.4126/FRL01-006407998"
@@ -92,9 +86,7 @@
       "@id": "#Process_A_frl_6407998_assay_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://doi.org/10.4126/FRL01-006407998"
       },
@@ -123,7 +115,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/frl_6407998_assay/",
+      "@id": "./assays/frl_6407998_assay/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "frl_6407998_assay",
@@ -189,28 +181,8 @@
       ]
     },
     {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
       "@id": "#Protocol_Data_Collection",
       "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_drug_target_identification,_enzyme_kinetics,_glucose_metabolism,_glycolysis,_malaria,_mathematical_model,_model_workflow,_multi_scale_hierarchical_model,_Plasmodium_falciparum,_systems_biology,_Biowissenschaften;_Biologie",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "drug target identification, enzyme kinetics, glucose metabolism, glycolysis, malaria, mathematical model, model workflow, multi scale hierarchical model, Plasmodium falciparum, systems biology, Biowissenschaften; Biologie",
-      "columnIndex": "0"
     },
     {
       "@id": "#ParameterValue_Data_Origin_Berechnung",
@@ -218,7 +190,7 @@
       "additionalType": "ParameterValue",
       "name": "Data Origin",
       "value": "Berechnung",
-      "columnIndex": "1"
+      "columnIndex": "0"
     },
     {
       "@id": "#ParameterValue_Temporal_Extent_Start:_2014-08-08\r\nEnd:_2017-03-09",
@@ -226,25 +198,18 @@
       "additionalType": "ParameterValue",
       "name": "Temporal Extent",
       "value": "Start: 2014-08-08\r\nEnd: 2017-03-09",
-      "columnIndex": "2"
+      "columnIndex": "1"
     },
     {
       "@id": "#Process_S_frl_6407998_study_Data_Collection_0",
       "@type": "LabProcess",
       "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
+      "object": [],
+      "result": [],
       "executesLabProtocol": {
         "@id": "#Protocol_Data_Collection"
       },
       "parameterValue": [
-        {
-          "@id": "#ParameterValue_Keywords_drug_target_identification,_enzyme_kinetics,_glucose_metabolism,_glycolysis,_malaria,_mathematical_model,_model_workflow,_multi_scale_hierarchical_model,_Plasmodium_falciparum,_systems_biology,_Biowissenschaften;_Biologie"
-        },
         {
           "@id": "#ParameterValue_Data_Origin_Berechnung"
         },
@@ -274,20 +239,20 @@
       "executesLabProtocol": {
         "@id": "#Protocol_Data_Processing"
       },
-      "parameterValue": [
-        {
-          "@id": "#ParameterValue_Processing_Description_Published_research_data_metadata_from_a_Regal_repository"
-        }
-      ]
+      "parameterValue": {
+        "@id": "#ParameterValue_Processing_Description_Published_research_data_metadata_from_a_Regal_repository"
+      }
     },
     {
-      "@id": "studies/frl_6407998_study/",
+      "@id": "./studies/frl_6407998_study/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "frl_6407998_study",
       "datePublished": "2018",
       "description": "The investigation entails the construction and validation of a detailed mathematical model for glycolysis of the malaria parasite Plasmodium falciparum in the blood stage trophozoite form.",
-      "hasPart": [],
+      "hasPart": {
+        "@id": "./assays/frl_6407998_assay/"
+      },
       "name": "Glucose metabolism in Plasmodium falciparum trophozoites",
       "about": [
         {
@@ -314,7 +279,7 @@
       "givenName": "F. du Toit; M. Rautenbach; D. van Niekerk; J. Snoep"
     },
     {
-      "@id": "#Glucose_metabolism_in_Plasmodium_falciparum_trophozoites",
+      "@id": "https://doi.org/10.4126/FRL01-006407998",
       "@type": "ScholarlyArticle",
       "headline": "Glucose metabolism in Plasmodium falciparum trophozoites",
       "identifier": {
@@ -503,15 +468,15 @@
       "description": "The investigation entails the construction and validation of a detailed mathematical model for glycolysis of the malaria parasite Plasmodium falciparum in the blood stage trophozoite form.",
       "hasPart": [
         {
-          "@id": "assays/frl_6407998_assay/"
+          "@id": "./assays/frl_6407998_assay/"
         },
         {
-          "@id": "studies/frl_6407998_study/"
+          "@id": "./studies/frl_6407998_study/"
         }
       ],
       "name": "Glucose metabolism in Plasmodium falciparum trophozoites",
       "citation": {
-        "@id": "#Glucose_metabolism_in_Plasmodium_falciparum_trophozoites"
+        "@id": "https://doi.org/10.4126/FRL01-006407998"
       },
       "comment": [
         {
@@ -590,7 +555,7 @@
           "@id": "#LDComment_Landing_Page_https://repository.publisso.de/resource/frl:6407998"
         }
       ],
-      "sdDatePublished": "2026-11-12T09:26:55.1191410",
+      "sdDatePublished": "2026-12-08T17:21:58.5061870",
       "license": {
         "@id": "LICENSE"
       }
