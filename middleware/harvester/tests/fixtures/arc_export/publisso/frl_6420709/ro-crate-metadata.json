@@ -98,12 +98,6 @@
       }
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://doi.org/10.4126/FRL01-006420709",
       "@type": "URI",
       "name": "https://doi.org/10.4126/FRL01-006420709"
@@ -116,9 +110,7 @@
       "@id": "#Process_A_frl_6420709_assay_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://doi.org/10.4126/FRL01-006420709"
       },
@@ -148,7 +140,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/frl_6420709_assay/",
+      "@id": "./assays/frl_6420709_assay/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "frl_6420709_assay",
@@ -168,28 +160,8 @@
       }
     },
     {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
       "@id": "#Protocol_Data_Collection",
       "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_ammonia_(NH3),_carbon_dioxide_(CO2),_dairy_barn,_high_resolution,_long-term_measurements,_measurement,_naturally_ventilated_dairy_barn,_Agriculture_and_related_technologies,_Natural_resources,_energy_&_environment",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "ammonia (NH3), carbon dioxide (CO2), dairy barn, high resolution, long-term measurements, measurement, naturally ventilated dairy barn, Agriculture and related technologies, Natural resources, energy & environment",
-      "columnIndex": "0"
     },
     {
       "@id": "#ParameterValue_Temporal_Extent_2016-11-01_-_2017-08-30",
@@ -197,29 +169,20 @@
       "additionalType": "ParameterValue",
       "name": "Temporal Extent",
       "value": "2016-11-01 - 2017-08-30",
-      "columnIndex": "1"
+      "columnIndex": "0"
     },
     {
       "@id": "#Process_S_frl_6420709_study_Data_Collection_0",
       "@type": "LabProcess",
       "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
+      "object": [],
+      "result": [],
       "executesLabProtocol": {
         "@id": "#Protocol_Data_Collection"
       },
-      "parameterValue": [
-        {
-          "@id": "#ParameterValue_Keywords_ammonia_(NH3),_carbon_dioxide_(CO2),_dairy_barn,_high_resolution,_long-term_measurements,_measurement,_naturally_ventilated_dairy_barn,_Agriculture_and_related_technologies,_Natural_resources,_energy_&_environment"
-        },
-        {
-          "@id": "#ParameterValue_Temporal_Extent_2016-11-01_-_2017-08-30"
-        }
-      ]
+      "parameterValue": {
+        "@id": "#ParameterValue_Temporal_Extent_2016-11-01_-_2017-08-30"
+      }
     },
     {
       "@id": "#Protocol_Data_Processing",
@@ -242,20 +205,20 @@
       "executesLabProtocol": {
         "@id": "#Protocol_Data_Processing"
       },
-      "parameterValue": [
-        {
-          "@id": "#ParameterValue_Processing_Description_Published_research_data_metadata_from_a_Regal_repository"
-        }
-      ]
+      "parameterValue": {
+        "@id": "#ParameterValue_Processing_Description_Published_research_data_metadata_from_a_Regal_repository"
+      }
     },
     {
-      "@id": "studies/frl_6420709_study/",
+      "@id": "./studies/frl_6420709_study/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "frl_6420709_study",
       "datePublished": "2020",
       "description": "",
-      "hasPart": [],
+      "hasPart": {
+        "@id": "./assays/frl_6420709_assay/"
+      },
       "name": "High resolution long-term measurements of carbon dioxide and ammonia concentrations  in a naturally ventilated dairy barn",
       "about": [
         {
@@ -279,7 +242,7 @@
       "givenName": "D. Janke; D. Willink; S. Hempel; B. Amon; A. Römer; T. Amon"
     },
     {
-      "@id": "#High_resolution_long-term_measurements_of_carbon_dioxide_and_ammonia_concentrations__in_a_naturally_ventilated_dairy_barn",
+      "@id": "https://doi.org/10.4126/FRL01-006420709",
       "@type": "ScholarlyArticle",
       "headline": "High resolution long-term measurements of carbon dioxide and ammonia concentrations  in a naturally ventilated dairy barn",
       "identifier": {
@@ -404,10 +367,10 @@
       "text": "frl:6420709.rdf"
     },
     {
-      "@id": "#LDComment_isPrimaryTopicOf_https://repository.publisso.de/resource/frl:6420709/edit",
+      "@id": "#LDComment_isPrimaryTopicOf_http://localhost:8080/resource/frl:6420709/edit",
       "@type": "Comment",
       "name": "isPrimaryTopicOf",
-      "text": "https://repository.publisso.de/resource/frl:6420709/edit"
+      "text": "http://localhost:8080/resource/frl:6420709/edit"
     },
     {
       "@id": "#LDComment_primaryTopic_frl:6420709",
@@ -456,15 +419,15 @@
       "description": "",
       "hasPart": [
         {
-          "@id": "assays/frl_6420709_assay/"
+          "@id": "./assays/frl_6420709_assay/"
         },
         {
-          "@id": "studies/frl_6420709_study/"
+          "@id": "./studies/frl_6420709_study/"
         }
       ],
       "name": "High resolution long-term measurements of carbon dioxide and ammonia concentrations  in a naturally ventilated dairy barn",
       "citation": {
-        "@id": "#High_resolution_long-term_measurements_of_carbon_dioxide_and_ammonia_concentrations__in_a_naturally_ventilated_dairy_barn"
+        "@id": "https://doi.org/10.4126/FRL01-006420709"
       },
       "comment": [
         {
@@ -525,7 +488,7 @@
           "@id": "#LDComment_isDescribedBy_frl:6420709.rdf"
         },
         {
-          "@id": "#LDComment_isPrimaryTopicOf_https://repository.publisso.de/resource/frl:6420709/edit"
+          "@id": "#LDComment_isPrimaryTopicOf_http://localhost:8080/resource/frl:6420709/edit"
         },
         {
           "@id": "#LDComment_primaryTopic_frl:6420709"
@@ -534,7 +497,7 @@
           "@id": "#LDComment_Landing_Page_https://repository.publisso.de/resource/frl:6420709"
         }
       ],
-      "sdDatePublished": "2026-11-12T09:26:55.0737260",
+      "sdDatePublished": "2026-12-08T17:21:58.5519610",
       "license": {
         "@id": "LICENSE"
       }
