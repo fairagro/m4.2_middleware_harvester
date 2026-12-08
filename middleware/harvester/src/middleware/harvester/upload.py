@@ -41,8 +41,11 @@ async def arc_stream(
 
     Raises the first repository-level plugin error (any ``HarvesterError`` except
     ``RecordProcessingError``) once the plugin stream ends, so ``harvest_arcs`` fails the harvest.
+    The harvest also fails when at least one record failed and no ARC was submitted; that case is
+    recorded as a repository issue.
     """
     plugin_error: HarvesterError | None = None
+    record_failures = 0
     async for item in gen:
         if isinstance(item, SkippedRecord):
             scope.record_skipped()
@@ -50,7 +53,9 @@ async def arc_stream(
             continue
         if isinstance(item, HarvesterError):
             record_plugin_error(item, rdi, scope)
-            if not is_record_error(item):
+            if is_record_error(item):
+                record_failures += 1
+            else:
                 plugin_error = plugin_error or item
             continue
         for message in item.warnings:
@@ -62,6 +67,9 @@ async def arc_stream(
         state.studies += item.studies
         state.assays += item.assays
         yield item.arc_json
+    if plugin_error is None and record_failures and not state.submitted:
+        plugin_error = HarvesterError(f"All {record_failures} records failed and no ARC was submitted")
+        scope.record_repository_issue(str(plugin_error))
     if plugin_error is not None:
         raise ReportedRepositoryError(plugin_error)
 
