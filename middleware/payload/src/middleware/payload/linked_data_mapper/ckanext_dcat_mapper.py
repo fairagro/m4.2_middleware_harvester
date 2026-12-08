@@ -149,13 +149,25 @@ class _CkanextDcatRun:
 
     def _license(self, subject: Node) -> License | None:
         """ARC licence from dataset or distribution ``dcterms:license`` (unique, sorted, joined)."""
-        licenses = list(self.view(subject).texts(DCTERMS.license))
-        for dist in self.view(subject).resources(DCAT.distribution):
-            licenses.extend(dist.texts(DCTERMS.license))
+        dataset = self.view(subject)
+        licenses = self._license_texts(dataset)
+        for dist in dataset.resources(DCAT.distribution):
+            licenses.extend(self._license_texts(dist))
         unique = sorted(set(licenses))
         if not unique:
             return None
         return self.mapper.license("; ".join(unique))
+
+    @staticmethod
+    def _license_texts(view: ResourceView) -> list[str]:
+        """``dcterms:license`` texts; a blank ``dct:LicenseDocument`` yields its title, else its identifier."""
+        texts = view.texts(DCTERMS.license)
+        for document in view.resources(DCTERMS.license):
+            if document.iri is None:
+                label = document.literal(DCTERMS.title) or document.literal(DCTERMS.identifier)
+                if label:
+                    texts.append(str(label))
+        return texts
 
     def _map_investigation(
         self,
