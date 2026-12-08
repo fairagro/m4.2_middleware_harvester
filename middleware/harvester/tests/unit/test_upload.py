@@ -158,6 +158,31 @@ async def test_all_records_failed_and_no_arcs_fails_the_harvest() -> None:
 
 
 @pytest.mark.asyncio
+async def test_record_error_alongside_an_arc_completes_harvest() -> None:
+    """One ARC and one failed record: the harvest stays COMPLETED, with the failed record counted."""
+    config = MagicMock()
+    config.repositories = [_make_repo("rdi-a")]
+    client = FakeApiClient()
+    plugin = _plugin_yielding(
+        RecordProcessingError("bad ISO 19139 record", record_id="rec-1"),
+        HarvestedArc(arc_json="arc-1"),
+    )
+
+    with (
+        patch("middleware.harvester.orchestrator.PLUGIN_FACTORIES", {"inspire": plugin}),
+        patch("middleware.harvester.orchestrator.ApiClient", return_value=client),
+    ):
+        report = await run_orchestrator(config)
+
+    repo_report = report.repository_reports[0]
+    assert client.outcomes == [("rdi-a", "complete")]
+    assert client.submitted == ["arc-1"]
+    assert repo_report.harvested_datasets == 1
+    assert repo_report.failed_datasets == 1
+    assert [f.kind for f in repo_report.failures] == [IssueKind.DATASET]
+
+
+@pytest.mark.asyncio
 async def test_all_records_failed_report_has_record_issues_and_one_repository_issue() -> None:
     """The report counts the failed records and adds exactly one repository issue saying all records failed."""
     config = MagicMock()
