@@ -135,12 +135,6 @@
       "address": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3, D-06466, Germany"
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://doi.org/10.5447/ipk/2011/0",
       "@type": "URI",
       "name": "https://doi.org/10.5447/ipk/2011/0"
@@ -153,9 +147,7 @@
       "@id": "#Process_A_a_case_study_for_efficient_management_of_high_throughput_primary_lab_data_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://doi.org/10.5447/ipk/2011/0"
       },
@@ -163,7 +155,6 @@
         "@id": "#Protocol_Measurement"
       },
       "disambiguatingDescription": [
-        "Comment {Name = \"License\", Value = \"GNU GENERAL PUBLIC LICENSE Version 2, June 1991\"}",
         "Comment {Name = \"Publisher\", Value = \"e!DAL - Plant Genomics and Phenomics Research Data Repository (PGP), IPK Gatersleben\"}",
         "Comment {Name = \"Language\", Value = \"en\"}"
       ]
@@ -184,7 +175,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/",
+      "@id": "./assays/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "a_case_study_for_efficient_management_of_high_throughput_primary_lab_data",
@@ -201,47 +192,6 @@
       },
       "variableMeasured": {
         "@id": "#PV_Data_Collection"
-      }
-    },
-    {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_bioinformatics,_database,_LIMS,_primary_data,_source_code",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "bioinformatics, database, LIMS, primary data, source code",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_a_case_study_for_efficient_management_of_high_throughput_primary_lab_data_Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_bioinformatics,_database,_LIMS,_primary_data,_source_code"
       }
     },
     {
@@ -270,23 +220,20 @@
       }
     },
     {
-      "@id": "studies/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/",
+      "@id": "./studies/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "a_case_study_for_efficient_management_of_high_throughput_primary_lab_data",
       "dateCreated": "2011-09-07",
       "datePublished": "2011-01-01",
       "description": "Source code for the LimsLight primary data management system",
-      "hasPart": [],
+      "hasPart": {
+        "@id": "./assays/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/"
+      },
       "name": "A case study for efficient management of high throughput primary lab data",
-      "about": [
-        {
-          "@id": "#Process_S_a_case_study_for_efficient_management_of_high_throughput_primary_lab_data_Data_Collection_0"
-        },
-        {
-          "@id": "#Process_S_a_case_study_for_efficient_management_of_high_throughput_primary_lab_data_Data_Processing_0"
-        }
-      ]
+      "about": {
+        "@id": "#Process_S_a_case_study_for_efficient_management_of_high_throughput_primary_lab_data_Data_Processing_0"
+      }
     },
     {
       "@id": "10.5447/ipk/2011/0",
@@ -301,7 +248,7 @@
       "givenName": "C. Colmsee; S. Flemming; M. Klapperstück; M. Lange; U. Scholz"
     },
     {
-      "@id": "#A_case_study_for_efficient_management_of_high_throughput_primary_lab_data",
+      "@id": "https://doi.org/10.5447/ipk/2011/0",
       "@type": "ScholarlyArticle",
       "headline": "A case study for efficient management of high throughput primary lab data",
       "identifier": {
@@ -318,10 +265,34 @@
       "text": "bioinformatics, database, LIMS, primary data, source code"
     },
     {
-      "@id": "#LDComment_License_GNU_GENERAL_PUBLIC_LICENSE_Version_2,_June_1991",
+      "@id": "#LDComment_keyword_[bioinformatics]_bioinformatics",
       "@type": "Comment",
-      "name": "License",
-      "text": "GNU GENERAL PUBLIC LICENSE Version 2, June 1991"
+      "name": "keyword [bioinformatics]",
+      "text": "bioinformatics"
+    },
+    {
+      "@id": "#LDComment_keyword_[database]_database",
+      "@type": "Comment",
+      "name": "keyword [database]",
+      "text": "database"
+    },
+    {
+      "@id": "#LDComment_keyword_[LIMS]_LIMS",
+      "@type": "Comment",
+      "name": "keyword [LIMS]",
+      "text": "LIMS"
+    },
+    {
+      "@id": "#LDComment_keyword_[primary_data]_primary_data",
+      "@type": "Comment",
+      "name": "keyword [primary data]",
+      "text": "primary data"
+    },
+    {
+      "@id": "#LDComment_keyword_[source_code]_source_code",
+      "@type": "Comment",
+      "name": "keyword [source code]",
+      "text": "source code"
     },
     {
       "@id": "#LDComment_Language_en",
@@ -356,7 +327,7 @@
       "@id": "./",
       "@type": "Dataset",
       "additionalType": "Investigation",
-      "identifier": "10.5447/ipk/2011/0",
+      "identifier": "doi_org_10_5447_ipk_2011_0",
       "creator": [
         {
           "@id": "http://orcid.org/0000-0003-4387-4923"
@@ -388,22 +359,34 @@
       "description": "Source code for the LimsLight primary data management system",
       "hasPart": [
         {
-          "@id": "assays/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/"
+          "@id": "./assays/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/"
         },
         {
-          "@id": "studies/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/"
+          "@id": "./studies/a_case_study_for_efficient_management_of_high_throughput_primary_lab_data/"
         }
       ],
       "name": "A case study for efficient management of high throughput primary lab data",
       "citation": {
-        "@id": "#A_case_study_for_efficient_management_of_high_throughput_primary_lab_data"
+        "@id": "https://doi.org/10.5447/ipk/2011/0"
       },
       "comment": [
         {
           "@id": "#LDComment_Keywords_bioinformatics,_database,_LIMS,_primary_data,_source_code"
         },
         {
-          "@id": "#LDComment_License_GNU_GENERAL_PUBLIC_LICENSE_Version_2,_June_1991"
+          "@id": "#LDComment_keyword_[bioinformatics]_bioinformatics"
+        },
+        {
+          "@id": "#LDComment_keyword_[database]_database"
+        },
+        {
+          "@id": "#LDComment_keyword_[LIMS]_LIMS"
+        },
+        {
+          "@id": "#LDComment_keyword_[primary_data]_primary_data"
+        },
+        {
+          "@id": "#LDComment_keyword_[source_code]_source_code"
         },
         {
           "@id": "#LDComment_Language_en"
@@ -418,7 +401,7 @@
           "@id": "#LDComment_Publisher_e!DAL_-_Plant_Genomics_and_Phenomics_Research_Data_Repository_(PGP),_IPK_Gatersleben"
         }
       ],
-      "sdDatePublished": "2026-11-11T18:27:12.0052690",
+      "sdDatePublished": "2026-12-08T16:57:39.2141430",
       "license": {
         "@id": "LICENSE"
       }

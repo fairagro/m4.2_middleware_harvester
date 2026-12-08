@@ -49,12 +49,6 @@
       "address": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3, D-06466, Germany"
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://doi.org/10.5447/ipk/2012/1",
       "@type": "URI",
       "name": "https://doi.org/10.5447/ipk/2012/1"
@@ -67,9 +61,7 @@
       "@id": "#Process_A_physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese__Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://doi.org/10.5447/ipk/2012/1"
       },
@@ -77,7 +69,6 @@
         "@id": "#Protocol_Measurement"
       },
       "disambiguatingDescription": [
-        "Comment {Name = \"License\", Value = \"GNU GENERAL PUBLIC LICENSE Version 2, June 1991\"}",
         "Comment {Name = \"Publisher\", Value = \"e!DAL - Plant Genomics and Phenomics Research Data Repository (PGP), IPK Gatersleben\"}",
         "Comment {Name = \"Language\", Value = \"de\"}"
       ]
@@ -98,7 +89,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/",
+      "@id": "./assays/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_",
@@ -115,47 +106,6 @@
       },
       "variableMeasured": {
         "@id": "#PV_Data_Collection"
-      }
-    },
-    {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_Hordeum_vulgare,_Mikrosporen,_Pollen_Embryogenese,_Proteinanalyse",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "Hordeum vulgare, Mikrosporen, Pollen Embryogenese, Proteinanalyse",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese__Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_Hordeum_vulgare,_Mikrosporen,_Pollen_Embryogenese,_Proteinanalyse"
       }
     },
     {
@@ -184,23 +134,20 @@
       }
     },
     {
-      "@id": "studies/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/",
+      "@id": "./studies/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_",
       "dateCreated": "2011-04-30",
       "datePublished": "2012-01-01",
       "description": "Vergleichende Proteinanalyse ('shot gun') zwischen Pollenembryogenese nach Kältestress-Induktion und gametophytischer Entwicklung von Hordeum vulgare. Replikat 1 der Untersuchung. Nach tryptischen Verdaus erfolgte die Trennung auf einer RP18-Säule (BEH 1,7µm, 100 mm x 100 µm) gekoppelt an eine RP-18 Vorsäule (Symmetry 5µm, 20mm x 180 µm) an einer nanoLC-ESI-QTOF-MS/MS (Waters) modifiziert nach Kaspar et al. (2010). Die Auswertung der Daten Eine weitere Auswertung der Chromatogramme wurde mit dem Programm LC-MS Progenesis (Nonlinear, Großbritannien) durchgeführt.",
-      "hasPart": [],
+      "hasPart": {
+        "@id": "./assays/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/"
+      },
       "name": "Physiologische und bioanalytische Untersuchungen während der Pollenembryogenese von Hordeum vulgare. Average Normalised Abundances. Replikat 1",
-      "about": [
-        {
-          "@id": "#Process_S_physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese__Data_Collection_0"
-        },
-        {
-          "@id": "#Process_S_physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese__Data_Processing_0"
-        }
-      ]
+      "about": {
+        "@id": "#Process_S_physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese__Data_Processing_0"
+      }
     },
     {
       "@id": "10.5447/ipk/2012/1",
@@ -215,7 +162,7 @@
       "givenName": "R. Lippmann"
     },
     {
-      "@id": "#Physiologische_und_bioanalytische_Untersuchungen_während_der_Pollenembryogenese_von_Hordeum_vulgare._Average_Normalised_Abundances._Replikat_1",
+      "@id": "https://doi.org/10.5447/ipk/2012/1",
       "@type": "ScholarlyArticle",
       "headline": "Physiologische und bioanalytische Untersuchungen während der Pollenembryogenese von Hordeum vulgare. Average Normalised Abundances. Replikat 1",
       "identifier": {
@@ -232,10 +179,28 @@
       "text": "Hordeum vulgare, Mikrosporen, Pollen Embryogenese, Proteinanalyse"
     },
     {
-      "@id": "#LDComment_License_GNU_GENERAL_PUBLIC_LICENSE_Version_2,_June_1991",
+      "@id": "#LDComment_keyword_[Hordeum_vulgare]_Hordeum_vulgare",
       "@type": "Comment",
-      "name": "License",
-      "text": "GNU GENERAL PUBLIC LICENSE Version 2, June 1991"
+      "name": "keyword [Hordeum vulgare]",
+      "text": "Hordeum vulgare"
+    },
+    {
+      "@id": "#LDComment_keyword_[Mikrosporen]_Mikrosporen",
+      "@type": "Comment",
+      "name": "keyword [Mikrosporen]",
+      "text": "Mikrosporen"
+    },
+    {
+      "@id": "#LDComment_keyword_[Pollen_Embryogenese]_Pollen_Embryogenese",
+      "@type": "Comment",
+      "name": "keyword [Pollen Embryogenese]",
+      "text": "Pollen Embryogenese"
+    },
+    {
+      "@id": "#LDComment_keyword_[Proteinanalyse]_Proteinanalyse",
+      "@type": "Comment",
+      "name": "keyword [Proteinanalyse]",
+      "text": "Proteinanalyse"
     },
     {
       "@id": "#LDComment_Language_de",
@@ -270,7 +235,7 @@
       "@id": "./",
       "@type": "Dataset",
       "additionalType": "Investigation",
-      "identifier": "10.5447/ipk/2012/1",
+      "identifier": "doi_org_10_5447_ipk_2012_1",
       "creator": {
         "@id": "#Person_Rico_Lippmann"
       },
@@ -279,22 +244,31 @@
       "description": "Vergleichende Proteinanalyse ('shot gun') zwischen Pollenembryogenese nach Kältestress-Induktion und gametophytischer Entwicklung von Hordeum vulgare. Replikat 1 der Untersuchung. Nach tryptischen Verdaus erfolgte die Trennung auf einer RP18-Säule (BEH 1,7µm, 100 mm x 100 µm) gekoppelt an eine RP-18 Vorsäule (Symmetry 5µm, 20mm x 180 µm) an einer nanoLC-ESI-QTOF-MS/MS (Waters) modifiziert nach Kaspar et al. (2010). Die Auswertung der Daten Eine weitere Auswertung der Chromatogramme wurde mit dem Programm LC-MS Progenesis (Nonlinear, Großbritannien) durchgeführt.",
       "hasPart": [
         {
-          "@id": "assays/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/"
+          "@id": "./assays/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/"
         },
         {
-          "@id": "studies/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/"
+          "@id": "./studies/physiologische_und_bioanalytische_untersuchungen_w_hrend_der_pollenembryogenese_/"
         }
       ],
       "name": "Physiologische und bioanalytische Untersuchungen während der Pollenembryogenese von Hordeum vulgare. Average Normalised Abundances. Replikat 1",
       "citation": {
-        "@id": "#Physiologische_und_bioanalytische_Untersuchungen_während_der_Pollenembryogenese_von_Hordeum_vulgare._Average_Normalised_Abundances._Replikat_1"
+        "@id": "https://doi.org/10.5447/ipk/2012/1"
       },
       "comment": [
         {
           "@id": "#LDComment_Keywords_Hordeum_vulgare,_Mikrosporen,_Pollen_Embryogenese,_Proteinanalyse"
         },
         {
-          "@id": "#LDComment_License_GNU_GENERAL_PUBLIC_LICENSE_Version_2,_June_1991"
+          "@id": "#LDComment_keyword_[Hordeum_vulgare]_Hordeum_vulgare"
+        },
+        {
+          "@id": "#LDComment_keyword_[Mikrosporen]_Mikrosporen"
+        },
+        {
+          "@id": "#LDComment_keyword_[Pollen_Embryogenese]_Pollen_Embryogenese"
+        },
+        {
+          "@id": "#LDComment_keyword_[Proteinanalyse]_Proteinanalyse"
         },
         {
           "@id": "#LDComment_Language_de"
@@ -309,7 +283,7 @@
           "@id": "#LDComment_Publisher_e!DAL_-_Plant_Genomics_and_Phenomics_Research_Data_Repository_(PGP),_IPK_Gatersleben"
         }
       ],
-      "sdDatePublished": "2026-11-11T18:27:12.1318190",
+      "sdDatePublished": "2026-12-08T16:57:40.1223710",
       "license": {
         "@id": "LICENSE"
       }
