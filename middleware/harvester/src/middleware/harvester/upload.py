@@ -67,6 +67,7 @@ async def arc_stream(
         yield item.arc_json
     if plugin_error is None and record_failures and not state.submitted:
         plugin_error = HarvesterError(f"All {record_failures} records failed and no ARC was submitted")
+        scope.record_repository_issue(str(plugin_error))
     if plugin_error is not None:
         raise ReportedRepositoryError(plugin_error)
 
