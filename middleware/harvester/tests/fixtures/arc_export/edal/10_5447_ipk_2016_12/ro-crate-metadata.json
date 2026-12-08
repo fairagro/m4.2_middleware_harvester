@@ -16,12 +16,6 @@
   ],
   "@graph": [
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://doi.org/10.5447/ipk/2016/12",
       "@type": "URI",
       "name": "https://doi.org/10.5447/ipk/2016/12"
@@ -34,9 +28,7 @@
       "@id": "#Process_A_assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://doi.org/10.5447/ipk/2016/12"
       },
@@ -44,7 +36,6 @@
         "@id": "#Protocol_Measurement"
       },
       "disambiguatingDescription": [
-        "Comment {Name = \"License\", Value = \"https://creativecommons.org/licenses/by/4.0/legalcode\"}",
         "Comment {Name = \"Publisher\", Value = \"e!DAL - Plant Genomics and Phenomics Research Data Repository (PGP), IPK Gatersleben\"}",
         "Comment {Name = \"Language\", Value = \"en\"}"
       ]
@@ -65,7 +56,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/",
+      "@id": "./assays/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming",
@@ -82,47 +73,6 @@
       },
       "variableMeasured": {
         "@id": "#PV_Data_Collection"
-      }
-    },
-    {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_barley,_genome_annotation,_genome_assembly,_Hordeum_vulgare,_next-generation_sequencing,_sequence_resource",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "barley, genome annotation, genome assembly, Hordeum vulgare, next-generation sequencing, sequence resource",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming_Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_barley,_genome_annotation,_genome_assembly,_Hordeum_vulgare,_next-generation_sequencing,_sequence_resource"
       }
     },
     {
@@ -151,23 +101,20 @@
       }
     },
     {
-      "@id": "studies/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/",
+      "@id": "./studies/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming",
       "dateCreated": "2016-06-24",
       "datePublished": "2016-06-29",
       "description": "Individual barley BAC assemblies after removal of contaminant sequences.\nIf necessary, sequence identifiers were changed to conform to a uniform pattern (e.g.  HVVMRXALLEA0018H22_C1, ..., \nHVVMRXALLEA0018H22_Cn).  Each contig/scaffold sequence is printed on a single line without breaks.",
-      "hasPart": [],
+      "hasPart": {
+        "@id": "./assays/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/"
+      },
       "name": "Assemblies of individual barley BACs after contamination removal and renaming",
-      "about": [
-        {
-          "@id": "#Process_S_assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming_Data_Collection_0"
-        },
-        {
-          "@id": "#Process_S_assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming_Data_Processing_0"
-        }
-      ]
+      "about": {
+        "@id": "#Process_S_assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming_Data_Processing_0"
+      }
     },
     {
       "@id": "10.5447/ipk/2016/12",
@@ -177,7 +124,7 @@
       "propertyID": "http://purl.obolibrary.org/obo/OBI_0002110"
     },
     {
-      "@id": "#Assemblies_of_individual_barley_BACs_after_contamination_removal_and_renaming",
+      "@id": "https://doi.org/10.5447/ipk/2016/12",
       "@type": "ScholarlyArticle",
       "headline": "Assemblies of individual barley BACs after contamination removal and renaming",
       "identifier": {
@@ -197,10 +144,40 @@
       "text": "barley, genome annotation, genome assembly, Hordeum vulgare, next-generation sequencing, sequence resource"
     },
     {
-      "@id": "#LDComment_License_https://creativecommons.org/licenses/by/4.0/legalcode",
+      "@id": "#LDComment_keyword_[barley]_barley",
       "@type": "Comment",
-      "name": "License",
-      "text": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      "name": "keyword [barley]",
+      "text": "barley"
+    },
+    {
+      "@id": "#LDComment_keyword_[genome_annotation]_genome_annotation",
+      "@type": "Comment",
+      "name": "keyword [genome annotation]",
+      "text": "genome annotation"
+    },
+    {
+      "@id": "#LDComment_keyword_[genome_assembly]_genome_assembly",
+      "@type": "Comment",
+      "name": "keyword [genome assembly]",
+      "text": "genome assembly"
+    },
+    {
+      "@id": "#LDComment_keyword_[Hordeum_vulgare]_Hordeum_vulgare",
+      "@type": "Comment",
+      "name": "keyword [Hordeum vulgare]",
+      "text": "Hordeum vulgare"
+    },
+    {
+      "@id": "#LDComment_keyword_[next-generation_sequencing]_next-generation_sequencing",
+      "@type": "Comment",
+      "name": "keyword [next-generation sequencing]",
+      "text": "next-generation sequencing"
+    },
+    {
+      "@id": "#LDComment_keyword_[sequence_resource]_sequence_resource",
+      "@type": "Comment",
+      "name": "keyword [sequence resource]",
+      "text": "sequence resource"
     },
     {
       "@id": "#LDComment_Language_en",
@@ -235,21 +212,21 @@
       "@id": "./",
       "@type": "Dataset",
       "additionalType": "Investigation",
-      "identifier": "10.5447/ipk/2016/12",
+      "identifier": "doi_org_10_5447_ipk_2016_12",
       "dateCreated": "2016-06-24",
       "datePublished": "2016-06-29",
       "description": "Individual barley BAC assemblies after removal of contaminant sequences.\nIf necessary, sequence identifiers were changed to conform to a uniform pattern (e.g.  HVVMRXALLEA0018H22_C1, ..., \nHVVMRXALLEA0018H22_Cn).  Each contig/scaffold sequence is printed on a single line without breaks.",
       "hasPart": [
         {
-          "@id": "assays/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/"
+          "@id": "./assays/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/"
         },
         {
-          "@id": "studies/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/"
+          "@id": "./studies/assemblies_of_individual_barley_bacs_after_contamination_removal_and_renaming/"
         }
       ],
       "name": "Assemblies of individual barley BACs after contamination removal and renaming",
       "citation": {
-        "@id": "#Assemblies_of_individual_barley_BACs_after_contamination_removal_and_renaming"
+        "@id": "https://doi.org/10.5447/ipk/2016/12"
       },
       "comment": [
         {
@@ -259,7 +236,22 @@
           "@id": "#LDComment_Keywords_barley,_genome_annotation,_genome_assembly,_Hordeum_vulgare,_next-generation_sequencing,_sequence_resource"
         },
         {
-          "@id": "#LDComment_License_https://creativecommons.org/licenses/by/4.0/legalcode"
+          "@id": "#LDComment_keyword_[barley]_barley"
+        },
+        {
+          "@id": "#LDComment_keyword_[genome_annotation]_genome_annotation"
+        },
+        {
+          "@id": "#LDComment_keyword_[genome_assembly]_genome_assembly"
+        },
+        {
+          "@id": "#LDComment_keyword_[Hordeum_vulgare]_Hordeum_vulgare"
+        },
+        {
+          "@id": "#LDComment_keyword_[next-generation_sequencing]_next-generation_sequencing"
+        },
+        {
+          "@id": "#LDComment_keyword_[sequence_resource]_sequence_resource"
         },
         {
           "@id": "#LDComment_Language_en"
@@ -274,7 +266,7 @@
           "@id": "#LDComment_Publisher_e!DAL_-_Plant_Genomics_and_Phenomics_Research_Data_Repository_(PGP),_IPK_Gatersleben"
         }
       ],
-      "sdDatePublished": "2026-11-11T18:27:12.0893060",
+      "sdDatePublished": "2026-12-08T16:57:40.4808720",
       "license": {
         "@id": "LICENSE"
       }
