@@ -184,6 +184,36 @@ async def test_all_records_failed_report_has_record_issues_and_one_repository_is
 
 
 @pytest.mark.asyncio
+async def test_all_records_failed_logged_once_and_other_repositories_complete(caplog: pytest.LogCaptureFixture) -> None:
+    """The all-records-failed repository gets one upload ERROR log with RDI and reason; the next one completes."""
+    config = MagicMock()
+    config.repositories = [_make_repo("rdi-a", "inspire"), _make_repo("rdi-b", "generic")]
+    client = FakeApiClient()
+    factories = {
+        "inspire": _plugin_yielding(
+            RecordProcessingError("page 1 has no JSON-LD", record_id="1"),
+            RecordProcessingError("page 2 has no JSON-LD", record_id="2"),
+        ),
+        "generic": _plugin_yielding(HarvestedArc(arc_json="arc-b")),
+    }
+
+    with (
+        caplog.at_level(logging.ERROR, logger="middleware.harvester.upload"),
+        patch("middleware.harvester.orchestrator.PLUGIN_FACTORIES", factories),
+        patch("middleware.harvester.orchestrator.ApiClient", return_value=client),
+    ):
+        await run_orchestrator(config)
+
+    upload_errors = [
+        r.getMessage() for r in caplog.records if r.name == "middleware.harvester.upload" and r.levelno == logging.ERROR
+    ]
+    assert len(upload_errors) == 1
+    assert "rdi-a" in upload_errors[0]
+    assert "All 2 records failed" in upload_errors[0]
+    assert sorted(client.outcomes) == [("rdi-a", "fail"), ("rdi-b", "complete")]
+
+
+@pytest.mark.asyncio
 async def test_repository_error_logged_once_and_other_repositories_complete(caplog: pytest.LogCaptureFixture) -> None:
     """The failed repository gets one upload ERROR log with RDI and reason; the next repository still completes."""
     config = MagicMock()
