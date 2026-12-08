@@ -183,6 +183,31 @@ async def test_record_error_alongside_an_arc_completes_harvest() -> None:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "items",
+    [
+        pytest.param((), id="empty-source"),
+        pytest.param((SkippedRecord("Duplicate entry skipped", "https://example.test/dup"),), id="skipped-only"),
+    ],
+)
+async def test_no_arcs_and_no_record_errors_completes_harvest(items: tuple[SkippedRecord, ...]) -> None:
+    """An empty source, or one with skipped records only, still ends COMPLETED."""
+    config = MagicMock()
+    config.repositories = [_make_repo("rdi-a")]
+    client = FakeApiClient()
+
+    with (
+        patch("middleware.harvester.orchestrator.PLUGIN_FACTORIES", {"inspire": _plugin_yielding(*items)}),
+        patch("middleware.harvester.orchestrator.ApiClient", return_value=client),
+    ):
+        report = await run_orchestrator(config)
+
+    assert client.outcomes == [("rdi-a", "complete")]
+    assert report.repository_reports[0].failed_datasets == 0
+    assert report.repository_reports[0].failures == ()
+
+
+@pytest.mark.asyncio
 async def test_all_records_failed_report_has_record_issues_and_one_repository_issue() -> None:
     """The report counts the failed records and adds exactly one repository issue saying all records failed."""
     config = MagicMock()
