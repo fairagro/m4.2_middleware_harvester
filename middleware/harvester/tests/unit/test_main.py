@@ -14,7 +14,7 @@ import pytest
 from arctrl import ARC, ArcAssay, ArcInvestigation, ArcStudy  # type: ignore[import-untyped]
 
 from middleware.api_client.api_client import ApiClientError
-from middleware.contracts.errors import HarvesterError, SkippedRecord
+from middleware.contracts.errors import HarvesterError, RecordProcessingError, SkippedRecord
 from middleware.contracts.plugin_base import HarvestedArc
 from middleware.harvester.main import main
 from middleware.harvester.orchestrator import run_orchestrator, run_repository
@@ -267,6 +267,51 @@ async def test_harvester_error_yields_logged_and_skipped() -> None:
     assert report.repository_reports[0].failed_datasets == 0
     assert len(report.repository_reports[0].failures) == 1
     assert report.repository_reports[0].failures[0].kind is IssueKind.REPOSITORY
+
+
+@pytest.mark.asyncio
+async def test_all_records_failed_and_no_arcs_fails_the_harvest() -> None:
+    """A stream of only record errors (no ARC submitted) must end the API harvest as failed, not completed."""
+    repos = [_make_repo()]
+    mock_config = MagicMock()
+    mock_config.repositories = repos
+    mock_config.api_client = MagicMock()
+
+    class AllRecordsFailedPlugin:
+        def __init__(self, config: object, _mapper_config: object | None = None) -> None:
+            self._config = config
+
+        async def run(self) -> AsyncGenerator[HarvestedArc | HarvesterError, None]:  # noqa: PLR6301
+            yield RecordProcessingError("page 1 has no JSON-LD", record_id="1", url="https://example.test/1")
+            yield RecordProcessingError("page 2 has no JSON-LD", record_id="2", url="https://example.test/2")
+
+        async def get_expected_datasets(self) -> int | None:  # noqa: PLR6301
+            return None
+
+    mock_client = _make_mock_client()
+    outcome: list[str] = []
+
+    async def harvest_arcs_like_api_client(*, arcs: AsyncIterable[str], **_kwargs: object) -> MagicMock:
+        # ApiClient.harvest_arcs completes the harvest when the stream ends and fails it when the stream raises.
+        try:
+            async for _ in arcs:
+                pass
+        except Exception:
+            outcome.append("failed")
+            raise
+        outcome.append("completed")
+        result: MagicMock = mock_client.harvest_arcs.return_value  # type: ignore[assignment]
+        return result
+
+    mock_client.harvest_arcs.side_effect = harvest_arcs_like_api_client
+
+    with (
+        patch("middleware.harvester.orchestrator.PLUGIN_FACTORIES", {"inspire": AllRecordsFailedPlugin}),
+        patch("middleware.harvester.orchestrator.ApiClient", return_value=mock_client),
+    ):
+        await run_orchestrator(mock_config)
+
+    assert outcome == ["failed"]
 
 
 @pytest.mark.asyncio
