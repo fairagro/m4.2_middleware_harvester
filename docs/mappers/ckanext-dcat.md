@@ -45,6 +45,7 @@ Namespaces: `dcat:` (`http://www.w3.org/ns/dcat#`), `dcterms:`, `foaf:`, `vcard:
 | **`dcat:keyword`**                                 | Keywords                        | Shared Investigation keyword Comments (#603): aggregate `Keywords` (`", "`-joined) + per-term `keyword [<label>]`                                                                                                                                                                                    |
 | **`dcterms:language`**                             | Languages                       | `Investigation.Comment("Language")` (semicolon-joined)                                                                                                                                                                                                                                               |
 | **`dcterms:publisher`**                            | Publisher org                   | `Investigation.Comment("Publisher")` via `foaf:name` (see Org labels)                                                                                                                                                                                                                                |
+| **`dcterms:creator`**                              | Creator                         | `Investigation.Contacts`: `foaf:name` split into given/family name, `foaf:mbox` as e-mail, role `author`; a name without given name becomes `Comment("Creator Organization")` (see Contacts)                                                                                                         |
 | **`dcat:contactPoint`**                            | Contact                         | `Investigation.Comment("Contact Point")` via `vcard:fn` (see Org labels)                                                                                                                                                                                                                             |
 | **`dcterms:spatial`**                              | Spatial extent                  | `Investigation.Comment("Spatial Extent")`: WKT of the location (see Spatial Extent), else fixed text pointing at the RDI                                                                                                                                                                             |
 | **`dcterms:license`** (dataset or distribution)    | Licence                         | `ARC.License` via `LinkedDataMapper.license` (unique values sorted, `"; "`-joined); a blank `dct:LicenseDocument` contributes its `dct:title`, else its `dct:identifier`; ARCtrl default when absent or when the blank node has neither; no Investigation / Assay `Comment("License")` (#530 / #672) |
@@ -58,8 +59,11 @@ location has no WKT literal, or the (joined) WKT is longer than `mapper.ckanext_
 record)." and, for the over-cap case, a WARNING names the dataset and the length. A dataset without `dcterms:spatial`
 has no comment.
 
-**Contacts.** `Investigation.Contacts` stays empty today (ckanext-dcat exposes org-level publisher/contactPoint only).
-`require_nonempty_person_given_names` still runs for parity / future Person creators.
+**Contacts.** Each `dcterms:creator` with a `foaf:name` becomes an `Investigation.Contacts` entry with role `author`
+(#528). The name is split with the shared display-name splitter; `foaf:mbox` gives the e-mail without `mailto:`. A name
+that yields no given name (`FAO`) is an organisation: it becomes `Comment("Creator Organization")` and no contact, so
+the record still maps. Organisations typed as `foaf:Person` with several words, and reversed name order, are not
+detected; they go to the provider as feedback. A dataset without `dcterms:creator` has no contacts.
 
 ## Study
 

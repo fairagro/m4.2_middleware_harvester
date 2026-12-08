@@ -24,6 +24,7 @@ from arctrl import (  # type: ignore[import-untyped]
     CompositeHeader,
     IOType,
     OntologyAnnotation,
+    Person,
 )
 from arctrl.py.Core.ontology_source_reference import OntologySourceReference  # type: ignore[import-untyped]
 from arctrl.py.license import License  # type: ignore[import-untyped]
@@ -36,7 +37,12 @@ from middleware.payload.keyword_comments import add_keyword_comments
 from middleware.payload.linked_data_mapper.linked_data_mapper import LinkedDataMapper, MappingContext
 from middleware.payload.linked_data_mapper.stable_graph import ResourceView, StableGraph
 from middleware.payload.mapper_config import DEFAULT_SPATIAL_EXTENT_MAX_CHARS, MapperConfig, MapperType
-from middleware.payload.person_contacts import require_nonempty_person_given_names
+from middleware.payload.person_contacts import (
+    add_contact,
+    add_creator_organization,
+    require_nonempty_person_given_names,
+)
+from middleware.payload.person_names import split_display_name
 from middleware.payload.placeholders import PlaceholderConfig
 
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
@@ -178,13 +184,26 @@ class _CkanextDcatRun:
             description=description,
             public_release_date=self._release_date(subject),
         )
-        # No Person-level creator in ckanext-dcat output today (only org-level
-        # publisher/contactPoint) -- Contacts stays empty; call kept for parity
-        # / future-proofing if a DCAT-AP source ever adds foaf:Agent creators.
+        self._add_creator_contacts(inv, subject)
         require_nonempty_person_given_names(inv)
         self._add_investigation_comments(inv, subject, warnings=warnings)
         self._add_ontology_sources(inv)
         return inv
+
+    def _add_creator_contacts(self, inv: ArcInvestigation, subject: Node) -> None:
+        """``dcterms:creator`` → ``author`` contact; no given name → ``Creator Organization`` comment."""
+        for creator in self.view(subject).resources(DCTERMS.creator):
+            name = creator.text(FOAF.name)
+            if not name:
+                continue
+            parts = split_display_name(name)
+            if parts.given is None:
+                add_creator_organization(inv, name)
+                continue
+            mbox = creator.object_node(FOAF.mbox)
+            email = str(mbox).removeprefix("mailto:") if mbox is not None else None
+            person = Person.create(first_name=parts.given, last_name=parts.family, email=email)
+            add_contact(inv, person, "author")
 
     def _release_date(self, subject: Node) -> str | None:
         """RO-Crate ``datePublished``: ``dcterms:issued``, else ``dcterms:modified``."""

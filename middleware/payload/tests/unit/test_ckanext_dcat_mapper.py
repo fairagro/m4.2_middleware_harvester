@@ -129,6 +129,61 @@ def test_ckanext_dcat_mapper_maps_publisher_org_name() -> None:
     assert _comment_text(arc_json, "Publisher") == "WZW - Lehrstuhl für Bodenkunde"
 
 
+def test_ckanext_dcat_mapper_maps_creator_person_to_author_contact() -> None:
+    """#528: a ``dct:creator`` ``foaf:Person`` becomes an ARC contact with the ``author`` role."""
+    graph = _base_graph()
+    creator = BNode()
+    graph.add((SUBJECT, DCTERMS.creator, creator))
+    graph.add((creator, RDF.type, FOAF.Person))
+    graph.add((creator, FOAF.name, Literal("Sebastian Burkhart")))
+    graph.add((creator, FOAF.mbox, URIRef("mailto:sebastian.burkhart@hswt.de")))
+
+    arc = ARC.from_rocrate_json_string(_mapped_arc_json(graph))
+
+    contacts = list(arc.Contacts)
+    assert len(contacts) == 1
+    assert (contacts[0].FirstName, contacts[0].LastName) == ("Sebastian", "Burkhart")
+    assert contacts[0].EMail == "sebastian.burkhart@hswt.de"
+    assert [role.Name for role in contacts[0].Roles] == ["author"]
+
+
+def test_ckanext_dcat_mapper_creator_without_mbox_has_no_email() -> None:
+    graph = _base_graph()
+    creator = BNode()
+    graph.add((SUBJECT, DCTERMS.creator, creator))
+    graph.add((creator, RDF.type, FOAF.Person))
+    graph.add((creator, FOAF.name, Literal("Sebastian Burkhart")))
+
+    arc = ARC.from_rocrate_json_string(_mapped_arc_json(graph))
+
+    contacts = list(arc.Contacts)
+    assert len(contacts) == 1
+    assert (contacts[0].FirstName, contacts[0].LastName) == ("Sebastian", "Burkhart")
+    assert not contacts[0].EMail
+
+
+def test_ckanext_dcat_mapper_one_word_creator_becomes_creator_organization_comment() -> None:
+    """A creator without a given name (``FAO``) is an organisation: Comment, not contact; record still maps."""
+    graph = _base_graph()
+    creator = BNode()
+    graph.add((SUBJECT, DCTERMS.creator, creator))
+    graph.add((creator, RDF.type, FOAF.Person))
+    graph.add((creator, FOAF.name, Literal("FAO")))
+    graph.add((creator, FOAF.mbox, URIRef("mailto:faostat@fao.org")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert not list(ARC.from_rocrate_json_string(arc_json).Contacts)
+    assert _comment_text(arc_json, "Creator Organization") == "FAO"
+
+
+def test_ckanext_dcat_mapper_dataset_without_creator_has_no_contacts() -> None:
+    arc_json = _mapped_arc_json(_base_graph())
+
+    assert not list(ARC.from_rocrate_json_string(arc_json).Contacts)
+    assert _comment_text(arc_json, "Creator Organization") is None
+
+
 def test_ckanext_dcat_mapper_unwraps_ckan_raw_json_contact_point() -> None:
     """ckanext-dcat sometimes serializes CKAN's raw maintainer JSON string as vcard:fn."""
     graph = _base_graph()
