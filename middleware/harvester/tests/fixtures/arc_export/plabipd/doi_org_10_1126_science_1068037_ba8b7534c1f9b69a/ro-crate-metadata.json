@@ -62,12 +62,6 @@
       }
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://doi.org/10.1126/science.1068037",
       "@type": "URI",
       "name": "https://doi.org/10.1126/science.1068037"
@@ -80,19 +74,14 @@
       "@id": "#Process_A_a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://doi.org/10.1126/science.1068037"
       },
       "executesLabProtocol": {
         "@id": "#Protocol_Measurement"
       },
-      "disambiguatingDescription": [
-        "Comment {Name = \"License\", Value = \"https://creativecommons.org/licenses/by/4.0/\"}",
-        "Comment {Name = \"Publisher\", Value = \"Forschungszentrum Juelich GmbH, IBG-4 Bioinformatics, Wilhelm-Johnen-Str., D-52428 Juelich, Germany\"}"
-      ]
+      "disambiguatingDescription": "Comment {Name = \"Publisher\", Value = \"Forschungszentrum Juelich GmbH, IBG-4 Bioinformatics, Wilhelm-Johnen-Str., D-52428 Juelich, Germany\"}"
     },
     {
       "@id": "#OA_Data_Repository",
@@ -110,7 +99,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/",
+      "@id": "./assays/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica",
@@ -127,47 +116,6 @@
       },
       "variableMeasured": {
         "@id": "#PV_Data_Collection"
-      }
-    },
-    {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_Oryza_sativa_ssp._indica,_monocotyledon,_2,_Indian_rice",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "Oryza sativa ssp. indica, monocotyledon, 2, Indian rice",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica_Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_Oryza_sativa_ssp._indica,_monocotyledon,_2,_Indian_rice"
       }
     },
     {
@@ -196,22 +144,19 @@
       }
     },
     {
-      "@id": "studies/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/",
+      "@id": "./studies/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica",
       "datePublished": "2002-04-05",
       "description": "Genomic dataset for Oryza sativa ssp. indica. Commonly known as Indian rice. Genome size: 430 Mb. Originally published in: Science. 2002 Apr 5 296(5565): 79-92.",
-      "hasPart": [],
+      "hasPart": {
+        "@id": "./assays/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/"
+      },
       "name": "A draft sequence of the rice genome (Oryza sativa L. ssp. indica).",
-      "about": [
-        {
-          "@id": "#Process_S_a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica_Data_Collection_0"
-        },
-        {
-          "@id": "#Process_S_a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica_Data_Processing_0"
-        }
-      ]
+      "about": {
+        "@id": "#Process_S_a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica_Data_Processing_0"
+      }
     },
     {
       "@id": "10.1126/science.1068037",
@@ -226,7 +171,7 @@
       "givenName": "S. Hu; H. Yang; J. Yu"
     },
     {
-      "@id": "#A_draft_sequence_of_the_rice_genome_(Oryza_sativa_L._ssp._indica).",
+      "@id": "https://doi.org/10.1126/science.1068037",
       "@type": "ScholarlyArticle",
       "headline": "A draft sequence of the rice genome (Oryza sativa L. ssp. indica).",
       "identifier": {
@@ -249,10 +194,10 @@
       "text": "Oryza sativa ssp. indica, monocotyledon, 2, Indian rice"
     },
     {
-      "@id": "#LDComment_License_https://creativecommons.org/licenses/by/4.0/",
+      "@id": "#LDComment_keyword_[Oryza_sativa_ssp._indica,_monocotyledon,_2,_Indian_rice]_Oryza_sativa_ssp._indica,_monocotyledon,_2,_Indian_rice",
       "@type": "Comment",
-      "name": "License",
-      "text": "https://creativecommons.org/licenses/by/4.0/"
+      "name": "keyword [Oryza sativa ssp. indica, monocotyledon, 2, Indian rice]",
+      "text": "Oryza sativa ssp. indica, monocotyledon, 2, Indian rice"
     },
     {
       "@id": "#LDComment_Publisher_Forschungszentrum_Juelich_GmbH,_IBG-4_Bioinformatics,_Wilhelm-Johnen-Str.,_D-52428_Juelich,_Germany",
@@ -285,16 +230,16 @@
       "description": "Genomic dataset for Oryza sativa ssp. indica. Commonly known as Indian rice. Genome size: 430 Mb. Originally published in: Science. 2002 Apr 5 296(5565): 79-92.",
       "hasPart": [
         {
-          "@id": "assays/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/"
+          "@id": "./assays/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/"
         },
         {
-          "@id": "studies/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/"
+          "@id": "./studies/a_draft_sequence_of_the_rice_genome_oryza_sativa_l_ssp_indica/"
         }
       ],
       "name": "A draft sequence of the rice genome (Oryza sativa L. ssp. indica).",
       "citation": [
         {
-          "@id": "#A_draft_sequence_of_the_rice_genome_(Oryza_sativa_L._ssp._indica)."
+          "@id": "https://doi.org/10.1126/science.1068037"
         },
         {
           "@id": "#Science._2002_Apr_5_296(5565):_79-92."
@@ -305,13 +250,13 @@
           "@id": "#LDComment_Keywords_Oryza_sativa_ssp._indica,_monocotyledon,_2,_Indian_rice"
         },
         {
-          "@id": "#LDComment_License_https://creativecommons.org/licenses/by/4.0/"
+          "@id": "#LDComment_keyword_[Oryza_sativa_ssp._indica,_monocotyledon,_2,_Indian_rice]_Oryza_sativa_ssp._indica,_monocotyledon,_2,_Indian_rice"
         },
         {
           "@id": "#LDComment_Publisher_Forschungszentrum_Juelich_GmbH,_IBG-4_Bioinformatics,_Wilhelm-Johnen-Str.,_D-52428_Juelich,_Germany"
         }
       ],
-      "sdDatePublished": "2026-11-12T12:13:26.0888400",
+      "sdDatePublished": "2026-12-08T17:06:43.7582650",
       "license": {
         "@id": "LICENSE"
       }
