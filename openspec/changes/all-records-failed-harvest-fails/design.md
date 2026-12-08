@@ -2,9 +2,9 @@
 
 ## Context
 
-See proposal.md - Why. The upload path already fails the API harvest when a repository-level error was recorded
-(#546): the filtered ARC stream raises after the plugin stream ends, so the API client fails the harvest instead of
-completing it.
+See proposal.md - Why. The upload path already fails the API harvest when a repository-level error was recorded (#546):
+the filtered ARC stream raises after the plugin stream ends, so the API client fails the harvest instead of completing
+it.
 
 ## Decisions
 

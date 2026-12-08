@@ -10,9 +10,9 @@ the RDI and the reason, and SHALL add the harvest id when the API client exposes
 repositories MUST continue. Record-level errors alone MUST NOT fail the harvest when at least one ARC was submitted.
 
 When a plugin submits no ARC and yields at least one `RecordProcessingError` and no repository-level error, the system
-MUST end that repository's API harvest as FAILED. The repository scope MUST keep one dataset issue per record failure and
-MUST hold exactly one repository issue stating that all records failed. The system MUST log the failure once at ERROR
-with the RDI and the reason; other repositories MUST continue. A run with no submitted ARC and no error MUST still
+MUST end that repository's API harvest as FAILED. The repository scope MUST keep one dataset issue per record failure
+and MUST hold exactly one repository issue stating that all records failed. The system MUST log the failure once at
+ERROR with the RDI and the reason; other repositories MUST continue. A run with no submitted ARC and no error MUST still
 complete.
 
 #### Scenario: Repository error with no ARCs submitted
