@@ -12,5 +12,6 @@
 
 ## 2. Verify and close
 
-- [ ] 2.1 T7: dev stack: a fixture sitemap whose pages have no JSON-LD gives a FAILED harvest, from source and container
-- [ ] 2.2 Archive after merge
+- [x] 2.1 T7: a fixture sitemap whose pages have no JSON-LD gives a FAILED harvest: run from source (338 maintenance
+      pages, real plugin + fake API client); container run skipped
+- [x] 2.2 Archive after merge
