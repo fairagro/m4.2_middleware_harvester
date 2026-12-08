@@ -87,12 +87,6 @@
       }
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://www.openagrar.de/receive/openagrar_mods_00108436",
       "@type": "URI",
       "name": "https://www.openagrar.de/receive/openagrar_mods_00108436"
@@ -105,9 +99,7 @@
       "@id": "#Process_A_r_usle_c_factor_datasets_for_germany_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://www.openagrar.de/receive/openagrar_mods_00108436"
       },
@@ -132,7 +124,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/r_usle_c_factor_datasets_for_germany/",
+      "@id": "./assays/r_usle_c_factor_datasets_for_germany/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "r_usle_c_factor_datasets_for_germany",
@@ -152,57 +144,15 @@
       }
     },
     {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_soil_erosion_modelling,_C_factor,_crop_rotation,_remote_sensing",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "soil erosion modelling, C factor, crop rotation, remote sensing",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_r_usle_c_factor_datasets_for_germany_Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_soil_erosion_modelling,_C_factor,_crop_rotation,_remote_sensing"
-      }
-    },
-    {
-      "@id": "studies/r_usle_c_factor_datasets_for_germany/",
+      "@id": "./studies/r_usle_c_factor_datasets_for_germany/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "r_usle_c_factor_datasets_for_germany",
       "description": "This dataset contains maps (vector and raster data) of the crop cover and management factor (C factor) of the (Revised) Universal Soil Loss Equation (R)USLE for German cropland and different time-intervalls. Mean C factors for German municipalities based on agricultural statistic data (vector data) Vector data for German municipalities with fixed extend of the year 2010 based on data from the Thünen Agraratlas (https://zenodo.org/records/14197441) Available years: 1999, 2003, 2007, 2010, 2016, 2020 File: c1000_municipalities_germany.gpkg Fields: AGS_2010: Official municipality code (Amtilicher Gemeindeschlüssel: AGS) for German municipalities of the year 2010 (Information on Destatis (Federal Statistical Office of Germany) on AGS) MUN_NAME: Name of the municipality c1000_1999: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2003: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2007: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2010: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2016: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2020: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 Units: Mean c1000 (C factor * 1000) for cropland in German municipalities. NoData for municipalities with cropland <50 ha. The vector datasets are available as xxx C factors for German Cropland based on five-year crop sequences derived from crop type maps (raster data) Raster data in 10 x 10 m resolution for German cropland Derived from National-scale crop type maps for Germany (https://zenodo.org/records/10640528, https://zenodo.org/records/10645427, https://zenodo.org/records/15309479) Available time intervals: 2017 - 2021; 2018 - 2022; 2019 - 2023 Files: c1000_2017_2021.tif c1000_2018_2022.tif c1000_2019_2023.tif Units: c1000 (C factor * 1000) for the crop sequencen of all cropland raster cells within the given time intervals The raster datasets are available as cloud optimized GeoTiffs (COG). The rasters can be directly be accessed in QGIS, R, Python or any supported software of your choice using the URLs (right click on the file -> “copy link address”). The method for creating the C factor datasets is described in detail in https://doi.org/10.1016/j.iswcr.2025.06.002",
-      "hasPart": [],
-      "name": "(R)USLE C Factor Datasets for Germany",
-      "about": {
-        "@id": "#Process_S_r_usle_c_factor_datasets_for_germany_Data_Collection_0"
-      }
+      "hasPart": {
+        "@id": "./assays/r_usle_c_factor_datasets_for_germany/"
+      },
+      "name": "(R)USLE C Factor Datasets for Germany"
     },
     {
       "@id": "10.5281/zenodo.13951344",
@@ -217,7 +167,7 @@
       "givenName": "B. Steinhoff-Knopp; S. Neuenfeldt; S. Erasmi; P. Saggau"
     },
     {
-      "@id": "#(R)USLE_C_Factor_Datasets_for_Germany",
+      "@id": "https://doi.org/10.5281/zenodo.13951344",
       "@type": "ScholarlyArticle",
       "headline": "(R)USLE C Factor Datasets for Germany",
       "identifier": {
@@ -238,6 +188,36 @@
       "@type": "Comment",
       "name": "Language",
       "text": "en"
+    },
+    {
+      "@id": "#LDComment_Keywords_C_factor,_crop_rotation,_remote_sensing,_soil_erosion_modelling",
+      "@type": "Comment",
+      "name": "Keywords",
+      "text": "C factor, crop rotation, remote sensing, soil erosion modelling"
+    },
+    {
+      "@id": "#LDComment_keyword_[C_factor]_C_factor",
+      "@type": "Comment",
+      "name": "keyword [C factor]",
+      "text": "C factor"
+    },
+    {
+      "@id": "#LDComment_keyword_[crop_rotation]_crop_rotation",
+      "@type": "Comment",
+      "name": "keyword [crop rotation]",
+      "text": "crop rotation"
+    },
+    {
+      "@id": "#LDComment_keyword_[remote_sensing]_remote_sensing",
+      "@type": "Comment",
+      "name": "keyword [remote sensing]",
+      "text": "remote sensing"
+    },
+    {
+      "@id": "#LDComment_keyword_[soil_erosion_modelling]_soil_erosion_modelling",
+      "@type": "Comment",
+      "name": "keyword [soil erosion modelling]",
+      "text": "soil erosion modelling"
     },
     {
       "@id": "LICENSE",
@@ -268,15 +248,15 @@
       "description": "This dataset contains maps (vector and raster data) of the crop cover and management factor (C factor) of the (Revised) Universal Soil Loss Equation (R)USLE for German cropland and different time-intervalls. Mean C factors for German municipalities based on agricultural statistic data (vector data) Vector data for German municipalities with fixed extend of the year 2010 based on data from the Thünen Agraratlas (https://zenodo.org/records/14197441) Available years: 1999, 2003, 2007, 2010, 2016, 2020 File: c1000_municipalities_germany.gpkg Fields: AGS_2010: Official municipality code (Amtilicher Gemeindeschlüssel: AGS) for German municipalities of the year 2010 (Information on Destatis (Federal Statistical Office of Germany) on AGS) MUN_NAME: Name of the municipality c1000_1999: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2003: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2007: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2010: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2016: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 c1000_2020: Mean c1000 (C factor * 1000) for cropland in German municipalities in the year 1999 Units: Mean c1000 (C factor * 1000) for cropland in German municipalities. NoData for municipalities with cropland <50 ha. The vector datasets are available as xxx C factors for German Cropland based on five-year crop sequences derived from crop type maps (raster data) Raster data in 10 x 10 m resolution for German cropland Derived from National-scale crop type maps for Germany (https://zenodo.org/records/10640528, https://zenodo.org/records/10645427, https://zenodo.org/records/15309479) Available time intervals: 2017 - 2021; 2018 - 2022; 2019 - 2023 Files: c1000_2017_2021.tif c1000_2018_2022.tif c1000_2019_2023.tif Units: c1000 (C factor * 1000) for the crop sequencen of all cropland raster cells within the given time intervals The raster datasets are available as cloud optimized GeoTiffs (COG). The rasters can be directly be accessed in QGIS, R, Python or any supported software of your choice using the URLs (right click on the file -> “copy link address”). The method for creating the C factor datasets is described in detail in https://doi.org/10.1016/j.iswcr.2025.06.002",
       "hasPart": [
         {
-          "@id": "assays/r_usle_c_factor_datasets_for_germany/"
+          "@id": "./assays/r_usle_c_factor_datasets_for_germany/"
         },
         {
-          "@id": "studies/r_usle_c_factor_datasets_for_germany/"
+          "@id": "./studies/r_usle_c_factor_datasets_for_germany/"
         }
       ],
       "name": "(R)USLE C Factor Datasets for Germany",
       "citation": {
-        "@id": "#(R)USLE_C_Factor_Datasets_for_Germany"
+        "@id": "https://doi.org/10.5281/zenodo.13951344"
       },
       "comment": [
         {
@@ -284,9 +264,24 @@
         },
         {
           "@id": "#LDComment_Language_en"
+        },
+        {
+          "@id": "#LDComment_Keywords_C_factor,_crop_rotation,_remote_sensing,_soil_erosion_modelling"
+        },
+        {
+          "@id": "#LDComment_keyword_[C_factor]_C_factor"
+        },
+        {
+          "@id": "#LDComment_keyword_[crop_rotation]_crop_rotation"
+        },
+        {
+          "@id": "#LDComment_keyword_[remote_sensing]_remote_sensing"
+        },
+        {
+          "@id": "#LDComment_keyword_[soil_erosion_modelling]_soil_erosion_modelling"
         }
       ],
-      "sdDatePublished": "2026-11-12T13:37:46.2336320",
+      "sdDatePublished": "2026-12-08T18:03:37.4307810",
       "license": {
         "@id": "LICENSE"
       }

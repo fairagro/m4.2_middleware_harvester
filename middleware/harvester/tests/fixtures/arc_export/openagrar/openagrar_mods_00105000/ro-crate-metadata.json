@@ -138,12 +138,6 @@
       "disambiguatingDescription": "Comment {Name = \"GND\", Value = \"1014430453\"}"
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://www.openagrar.de/receive/openagrar_mods_00105000",
       "@type": "URI",
       "name": "https://www.openagrar.de/receive/openagrar_mods_00105000"
@@ -156,9 +150,7 @@
       "@id": "#Process_A_the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://www.openagrar.de/receive/openagrar_mods_00105000"
       },
@@ -183,7 +175,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/",
+      "@id": "./assays/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa",
@@ -203,57 +195,15 @@
       }
     },
     {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_16S_rRNA_gene,_continuous_cropping,_crop_yield,_Gaeumannomyces_tritici,_microbiome,_monocropping,_PGPR,_rhizosphere",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "16S rRNA gene, continuous cropping, crop yield, Gaeumannomyces tritici, microbiome, monocropping, PGPR, rhizosphere",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa_Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_16S_rRNA_gene,_continuous_cropping,_crop_yield,_Gaeumannomyces_tritici,_microbiome,_monocropping,_PGPR,_rhizosphere"
-      }
-    },
-    {
-      "@id": "studies/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/",
+      "@id": "./studies/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa",
       "description": "Continuous wheat cropping often leads to yield decline, with suspected causes including increased pathogen susceptibility, decreased root growth, or low nutrient use efficiency, though the exact causes remain unknown. Here, we investigated soil and root-associated bacterial and archaeal communities in wheat under rotation versus continuous cultivation, monitored fungal pathogen presence, and used beneficial bacteria to mitigate Gaeumannomyces tritici (Ggt) symptoms in greenhouse experiments. Sampling was conducted at two field sites with different soil textures over two years and at two plant developmental stages, capturing site-specific and seasonal fluctuations. By cultivation, 767 bacterial isolates were screened for plant-beneficial traits. Amplicon sequencing revealed minor effects on community structure due to wheat rotational position but pronounced effects related to site, year, and microhabitat. Rhizoplane isolates with plant-beneficial traits were mainly Flavobacterium, Microbacterium, Pedobacter, Pseudomonas, Stenotrophomonas, and Variovorax. Continuous wheat rotations showed the highest proportion of bacteria with fungal antagonistic potential, indicating plant roots’ recruitment of beneficial bacteria. Introducing Ggt in the greenhouse experiment altered the bacterial and archaeal community, confirming field study results and demonstrating that applying beneficial bacteria early in the season at the seedling stage can control Ggt and improve plant growth. This study highlights the dynamic nature of wheat's below-ground bacterial and archaeal community, influenced by soil type, season, and microhabitat, with wheat rotation playing a minor role. In addition, it confirms the potential of selected Bacillus and Pseudomonas isolates, whether used individually or in consortia, for microbe-assisted mitigation of yield decline in intensive wheat production.",
-      "hasPart": [],
-      "name": "The microbiome of continuous wheat rotations: minor shifts in bacterial and archaeal communities but a source for functionally active plant-beneficial bacteria",
-      "about": {
-        "@id": "#Process_S_the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa_Data_Collection_0"
-      }
+      "hasPart": {
+        "@id": "./assays/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/"
+      },
+      "name": "The microbiome of continuous wheat rotations: minor shifts in bacterial and archaeal communities but a source for functionally active plant-beneficial bacteria"
     },
     {
       "@id": "10.1094/PBIOMES-05-24-0054-R",
@@ -268,7 +218,7 @@
       "givenName": "A. Braun-Kiewnick; A. Giongo; M. Zamberlan; P. Pluta; H. Koch; H. Kage; K. Smalla; D. Babin"
     },
     {
-      "@id": "#The_microbiome_of_continuous_wheat_rotations:_minor_shifts_in_bacterial_and_archaeal_communities_but_a_source_for_functionally_active_plant-beneficial_bacteria",
+      "@id": "https://doi.org/10.1094/PBIOMES-05-24-0054-R",
       "@type": "ScholarlyArticle",
       "headline": "The microbiome of continuous wheat rotations: minor shifts in bacterial and archaeal communities but a source for functionally active plant-beneficial bacteria",
       "identifier": {
@@ -289,6 +239,60 @@
       "@type": "Comment",
       "name": "Language",
       "text": "en"
+    },
+    {
+      "@id": "#LDComment_Keywords_16S_rRNA_gene,_continuous_cropping,_crop_yield,_Gaeumannomyces_tritici,_microbiome,_monocropping,_PGPR,_rhizosphere",
+      "@type": "Comment",
+      "name": "Keywords",
+      "text": "16S rRNA gene, continuous cropping, crop yield, Gaeumannomyces tritici, microbiome, monocropping, PGPR, rhizosphere"
+    },
+    {
+      "@id": "#LDComment_keyword_[16S_rRNA_gene]_16S_rRNA_gene",
+      "@type": "Comment",
+      "name": "keyword [16S rRNA gene]",
+      "text": "16S rRNA gene"
+    },
+    {
+      "@id": "#LDComment_keyword_[continuous_cropping]_continuous_cropping",
+      "@type": "Comment",
+      "name": "keyword [continuous cropping]",
+      "text": "continuous cropping"
+    },
+    {
+      "@id": "#LDComment_keyword_[crop_yield]_crop_yield",
+      "@type": "Comment",
+      "name": "keyword [crop yield]",
+      "text": "crop yield"
+    },
+    {
+      "@id": "#LDComment_keyword_[Gaeumannomyces_tritici]_Gaeumannomyces_tritici",
+      "@type": "Comment",
+      "name": "keyword [Gaeumannomyces tritici]",
+      "text": "Gaeumannomyces tritici"
+    },
+    {
+      "@id": "#LDComment_keyword_[microbiome]_microbiome",
+      "@type": "Comment",
+      "name": "keyword [microbiome]",
+      "text": "microbiome"
+    },
+    {
+      "@id": "#LDComment_keyword_[monocropping]_monocropping",
+      "@type": "Comment",
+      "name": "keyword [monocropping]",
+      "text": "monocropping"
+    },
+    {
+      "@id": "#LDComment_keyword_[PGPR]_PGPR",
+      "@type": "Comment",
+      "name": "keyword [PGPR]",
+      "text": "PGPR"
+    },
+    {
+      "@id": "#LDComment_keyword_[rhizosphere]_rhizosphere",
+      "@type": "Comment",
+      "name": "keyword [rhizosphere]",
+      "text": "rhizosphere"
     },
     {
       "@id": "LICENSE",
@@ -331,15 +335,15 @@
       "description": "Continuous wheat cropping often leads to yield decline, with suspected causes including increased pathogen susceptibility, decreased root growth, or low nutrient use efficiency, though the exact causes remain unknown. Here, we investigated soil and root-associated bacterial and archaeal communities in wheat under rotation versus continuous cultivation, monitored fungal pathogen presence, and used beneficial bacteria to mitigate Gaeumannomyces tritici (Ggt) symptoms in greenhouse experiments. Sampling was conducted at two field sites with different soil textures over two years and at two plant developmental stages, capturing site-specific and seasonal fluctuations. By cultivation, 767 bacterial isolates were screened for plant-beneficial traits. Amplicon sequencing revealed minor effects on community structure due to wheat rotational position but pronounced effects related to site, year, and microhabitat. Rhizoplane isolates with plant-beneficial traits were mainly Flavobacterium, Microbacterium, Pedobacter, Pseudomonas, Stenotrophomonas, and Variovorax. Continuous wheat rotations showed the highest proportion of bacteria with fungal antagonistic potential, indicating plant roots’ recruitment of beneficial bacteria. Introducing Ggt in the greenhouse experiment altered the bacterial and archaeal community, confirming field study results and demonstrating that applying beneficial bacteria early in the season at the seedling stage can control Ggt and improve plant growth. This study highlights the dynamic nature of wheat's below-ground bacterial and archaeal community, influenced by soil type, season, and microhabitat, with wheat rotation playing a minor role. In addition, it confirms the potential of selected Bacillus and Pseudomonas isolates, whether used individually or in consortia, for microbe-assisted mitigation of yield decline in intensive wheat production.",
       "hasPart": [
         {
-          "@id": "assays/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/"
+          "@id": "./assays/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/"
         },
         {
-          "@id": "studies/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/"
+          "@id": "./studies/the_microbiome_of_continuous_wheat_rotations_minor_shifts_in_bacterial_and_archa/"
         }
       ],
       "name": "The microbiome of continuous wheat rotations: minor shifts in bacterial and archaeal communities but a source for functionally active plant-beneficial bacteria",
       "citation": {
-        "@id": "#The_microbiome_of_continuous_wheat_rotations:_minor_shifts_in_bacterial_and_archaeal_communities_but_a_source_for_functionally_active_plant-beneficial_bacteria"
+        "@id": "https://doi.org/10.1094/PBIOMES-05-24-0054-R"
       },
       "comment": [
         {
@@ -347,9 +351,36 @@
         },
         {
           "@id": "#LDComment_Language_en"
+        },
+        {
+          "@id": "#LDComment_Keywords_16S_rRNA_gene,_continuous_cropping,_crop_yield,_Gaeumannomyces_tritici,_microbiome,_monocropping,_PGPR,_rhizosphere"
+        },
+        {
+          "@id": "#LDComment_keyword_[16S_rRNA_gene]_16S_rRNA_gene"
+        },
+        {
+          "@id": "#LDComment_keyword_[continuous_cropping]_continuous_cropping"
+        },
+        {
+          "@id": "#LDComment_keyword_[crop_yield]_crop_yield"
+        },
+        {
+          "@id": "#LDComment_keyword_[Gaeumannomyces_tritici]_Gaeumannomyces_tritici"
+        },
+        {
+          "@id": "#LDComment_keyword_[microbiome]_microbiome"
+        },
+        {
+          "@id": "#LDComment_keyword_[monocropping]_monocropping"
+        },
+        {
+          "@id": "#LDComment_keyword_[PGPR]_PGPR"
+        },
+        {
+          "@id": "#LDComment_keyword_[rhizosphere]_rhizosphere"
         }
       ],
-      "sdDatePublished": "2026-11-12T13:37:46.7338430",
+      "sdDatePublished": "2026-12-08T18:03:37.9440590",
       "license": {
         "@id": "LICENSE"
       }
