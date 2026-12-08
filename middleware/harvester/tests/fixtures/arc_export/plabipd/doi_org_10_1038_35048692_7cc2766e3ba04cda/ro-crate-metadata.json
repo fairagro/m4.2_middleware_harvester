@@ -16,12 +16,6 @@
   ],
   "@graph": [
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://doi.org/10.1038/35048692",
       "@type": "URI",
       "name": "https://doi.org/10.1038/35048692"
@@ -34,19 +28,14 @@
       "@id": "#Process_A_analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://doi.org/10.1038/35048692"
       },
       "executesLabProtocol": {
         "@id": "#Protocol_Measurement"
       },
-      "disambiguatingDescription": [
-        "Comment {Name = \"License\", Value = \"https://creativecommons.org/licenses/by/4.0/\"}",
-        "Comment {Name = \"Publisher\", Value = \"Forschungszentrum Juelich GmbH, IBG-4 Bioinformatics, Wilhelm-Johnen-Str., D-52428 Juelich, Germany\"}"
-      ]
+      "disambiguatingDescription": "Comment {Name = \"Publisher\", Value = \"Forschungszentrum Juelich GmbH, IBG-4 Bioinformatics, Wilhelm-Johnen-Str., D-52428 Juelich, Germany\"}"
     },
     {
       "@id": "#OA_Data_Repository",
@@ -64,7 +53,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/",
+      "@id": "./assays/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana",
@@ -81,47 +70,6 @@
       },
       "variableMeasured": {
         "@id": "#PV_Data_Collection"
-      }
-    },
-    {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_Arabidopsis_thaliana,_rosid,_1,_Thale_cress",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "Arabidopsis thaliana, rosid, 1, Thale cress",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana_Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_Arabidopsis_thaliana,_rosid,_1,_Thale_cress"
       }
     },
     {
@@ -150,22 +98,19 @@
       }
     },
     {
-      "@id": "studies/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/",
+      "@id": "./studies/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana",
       "datePublished": "2000-12-14",
       "description": "Genomic dataset for Arabidopsis thaliana. Commonly known as Thale cress. Genome size: 130 Mb. Originally published in: Nature. 2000 Dec 14 408(6814):796-815.",
-      "hasPart": [],
+      "hasPart": {
+        "@id": "./assays/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/"
+      },
       "name": "Analysis of the genome sequence of the flowering plant Arabidopsis thaliana.",
-      "about": [
-        {
-          "@id": "#Process_S_analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana_Data_Collection_0"
-        },
-        {
-          "@id": "#Process_S_analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana_Data_Processing_0"
-        }
-      ]
+      "about": {
+        "@id": "#Process_S_analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana_Data_Processing_0"
+      }
     },
     {
       "@id": "10.1038/35048692",
@@ -175,7 +120,7 @@
       "propertyID": "http://purl.obolibrary.org/obo/OBI_0002110"
     },
     {
-      "@id": "#Analysis_of_the_genome_sequence_of_the_flowering_plant_Arabidopsis_thaliana.",
+      "@id": "https://doi.org/10.1038/35048692",
       "@type": "ScholarlyArticle",
       "headline": "Analysis of the genome sequence of the flowering plant Arabidopsis thaliana.",
       "identifier": {
@@ -201,10 +146,10 @@
       "text": "Arabidopsis thaliana, rosid, 1, Thale cress"
     },
     {
-      "@id": "#LDComment_License_https://creativecommons.org/licenses/by/4.0/",
+      "@id": "#LDComment_keyword_[Arabidopsis_thaliana,_rosid,_1,_Thale_cress]_Arabidopsis_thaliana,_rosid,_1,_Thale_cress",
       "@type": "Comment",
-      "name": "License",
-      "text": "https://creativecommons.org/licenses/by/4.0/"
+      "name": "keyword [Arabidopsis thaliana, rosid, 1, Thale cress]",
+      "text": "Arabidopsis thaliana, rosid, 1, Thale cress"
     },
     {
       "@id": "#LDComment_Publisher_Forschungszentrum_Juelich_GmbH,_IBG-4_Bioinformatics,_Wilhelm-Johnen-Str.,_D-52428_Juelich,_Germany",
@@ -226,16 +171,16 @@
       "description": "Genomic dataset for Arabidopsis thaliana. Commonly known as Thale cress. Genome size: 130 Mb. Originally published in: Nature. 2000 Dec 14 408(6814):796-815.",
       "hasPart": [
         {
-          "@id": "assays/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/"
+          "@id": "./assays/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/"
         },
         {
-          "@id": "studies/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/"
+          "@id": "./studies/analysis_of_the_genome_sequence_of_the_flowering_plant_arabidopsis_thaliana/"
         }
       ],
       "name": "Analysis of the genome sequence of the flowering plant Arabidopsis thaliana.",
       "citation": [
         {
-          "@id": "#Analysis_of_the_genome_sequence_of_the_flowering_plant_Arabidopsis_thaliana."
+          "@id": "https://doi.org/10.1038/35048692"
         },
         {
           "@id": "#Nature._2000_Dec_14_408(6814):796-815."
@@ -249,13 +194,13 @@
           "@id": "#LDComment_Keywords_Arabidopsis_thaliana,_rosid,_1,_Thale_cress"
         },
         {
-          "@id": "#LDComment_License_https://creativecommons.org/licenses/by/4.0/"
+          "@id": "#LDComment_keyword_[Arabidopsis_thaliana,_rosid,_1,_Thale_cress]_Arabidopsis_thaliana,_rosid,_1,_Thale_cress"
         },
         {
           "@id": "#LDComment_Publisher_Forschungszentrum_Juelich_GmbH,_IBG-4_Bioinformatics,_Wilhelm-Johnen-Str.,_D-52428_Juelich,_Germany"
         }
       ],
-      "sdDatePublished": "2026-11-12T12:13:26.0285620",
+      "sdDatePublished": "2026-12-08T17:06:43.7261900",
       "license": {
         "@id": "LICENSE"
       }

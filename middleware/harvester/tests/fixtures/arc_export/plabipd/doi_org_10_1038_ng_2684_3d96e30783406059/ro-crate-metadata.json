@@ -62,12 +62,6 @@
       }
     },
     {
-      "@id": "#Source_Dataset_Source",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Dataset Source"
-    },
-    {
       "@id": "URI=https://doi.org/10.1038/ng.2684",
       "@type": "URI",
       "name": "https://doi.org/10.1038/ng.2684"
@@ -80,19 +74,14 @@
       "@id": "#Process_A_an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc_Measurement_0",
       "@type": "LabProcess",
       "name": "Measurement_0",
-      "object": {
-        "@id": "#Source_Dataset_Source"
-      },
+      "object": [],
       "result": {
         "@id": "URI=https://doi.org/10.1038/ng.2684"
       },
       "executesLabProtocol": {
         "@id": "#Protocol_Measurement"
       },
-      "disambiguatingDescription": [
-        "Comment {Name = \"License\", Value = \"https://creativecommons.org/licenses/by/4.0/\"}",
-        "Comment {Name = \"Publisher\", Value = \"Forschungszentrum Juelich GmbH, IBG-4 Bioinformatics, Wilhelm-Johnen-Str., D-52428 Juelich, Germany\"}"
-      ]
+      "disambiguatingDescription": "Comment {Name = \"Publisher\", Value = \"Forschungszentrum Juelich GmbH, IBG-4 Bioinformatics, Wilhelm-Johnen-Str., D-52428 Juelich, Germany\"}"
     },
     {
       "@id": "#OA_Data_Repository",
@@ -110,7 +99,7 @@
       "name": "Data Collection"
     },
     {
-      "@id": "assays/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/",
+      "@id": "./assays/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/",
       "@type": "Dataset",
       "additionalType": "Assay",
       "identifier": "an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc",
@@ -127,47 +116,6 @@
       },
       "variableMeasured": {
         "@id": "#PV_Data_Collection"
-      }
-    },
-    {
-      "@id": "#Source_Research_Subject",
-      "@type": "Sample",
-      "additionalType": "Source",
-      "name": "Research Subject"
-    },
-    {
-      "@id": "#Sample_",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": ""
-    },
-    {
-      "@id": "#Protocol_Data_Collection",
-      "@type": "LabProtocol"
-    },
-    {
-      "@id": "#ParameterValue_Keywords_Sisymbrium_irio,_rosid,_1,_London_rocket",
-      "@type": "PropertyValue",
-      "additionalType": "ParameterValue",
-      "name": "Keywords",
-      "value": "Sisymbrium irio, rosid, 1, London rocket",
-      "columnIndex": "0"
-    },
-    {
-      "@id": "#Process_S_an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc_Data_Collection_0",
-      "@type": "LabProcess",
-      "name": "Data Collection_0",
-      "object": {
-        "@id": "#Source_Research_Subject"
-      },
-      "result": {
-        "@id": "#Sample_"
-      },
-      "executesLabProtocol": {
-        "@id": "#Protocol_Data_Collection"
-      },
-      "parameterValue": {
-        "@id": "#ParameterValue_Keywords_Sisymbrium_irio,_rosid,_1,_London_rocket"
       }
     },
     {
@@ -196,22 +144,19 @@
       }
     },
     {
-      "@id": "studies/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/",
+      "@id": "./studies/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/",
       "@type": "Dataset",
       "additionalType": "Study",
       "identifier": "an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc",
       "datePublished": "2013-06-30",
       "description": "Genomic dataset for Sisymbrium irio. Commonly known as London rocket. Genome size: 260 Mb. Originally published in: Nat Genet. 2013 Aug 45(8): 891-8. Epub 2013 Jun 30.",
-      "hasPart": [],
+      "hasPart": {
+        "@id": "./assays/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/"
+      },
       "name": "An atlas of over 90,000 conserved noncoding sequences provides insight into crucifer regulatory regions.",
-      "about": [
-        {
-          "@id": "#Process_S_an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc_Data_Collection_0"
-        },
-        {
-          "@id": "#Process_S_an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc_Data_Processing_0"
-        }
-      ]
+      "about": {
+        "@id": "#Process_S_an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc_Data_Processing_0"
+      }
     },
     {
       "@id": "10.1038/ng.2684",
@@ -226,7 +171,7 @@
       "givenName": "M. Blanchette; A. Haudry; A. Platts"
     },
     {
-      "@id": "#An_atlas_of_over_90,000_conserved_noncoding_sequences_provides_insight_into_crucifer_regulatory_regions.",
+      "@id": "https://doi.org/10.1038/ng.2684",
       "@type": "ScholarlyArticle",
       "headline": "An atlas of over 90,000 conserved noncoding sequences provides insight into crucifer regulatory regions.",
       "identifier": {
@@ -249,10 +194,10 @@
       "text": "Sisymbrium irio, rosid, 1, London rocket"
     },
     {
-      "@id": "#LDComment_License_https://creativecommons.org/licenses/by/4.0/",
+      "@id": "#LDComment_keyword_[Sisymbrium_irio,_rosid,_1,_London_rocket]_Sisymbrium_irio,_rosid,_1,_London_rocket",
       "@type": "Comment",
-      "name": "License",
-      "text": "https://creativecommons.org/licenses/by/4.0/"
+      "name": "keyword [Sisymbrium irio, rosid, 1, London rocket]",
+      "text": "Sisymbrium irio, rosid, 1, London rocket"
     },
     {
       "@id": "#LDComment_Publisher_Forschungszentrum_Juelich_GmbH,_IBG-4_Bioinformatics,_Wilhelm-Johnen-Str.,_D-52428_Juelich,_Germany",
@@ -285,16 +230,16 @@
       "description": "Genomic dataset for Sisymbrium irio. Commonly known as London rocket. Genome size: 260 Mb. Originally published in: Nat Genet. 2013 Aug 45(8): 891-8. Epub 2013 Jun 30.",
       "hasPart": [
         {
-          "@id": "assays/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/"
+          "@id": "./assays/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/"
         },
         {
-          "@id": "studies/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/"
+          "@id": "./studies/an_atlas_of_over_90_000_conserved_noncoding_sequences_provides_insight_into_cruc/"
         }
       ],
       "name": "An atlas of over 90,000 conserved noncoding sequences provides insight into crucifer regulatory regions.",
       "citation": [
         {
-          "@id": "#An_atlas_of_over_90,000_conserved_noncoding_sequences_provides_insight_into_crucifer_regulatory_regions."
+          "@id": "https://doi.org/10.1038/ng.2684"
         },
         {
           "@id": "#Nat_Genet._2013_Aug_45(8):_891-8._Epub_2013_Jun_30."
@@ -305,13 +250,13 @@
           "@id": "#LDComment_Keywords_Sisymbrium_irio,_rosid,_1,_London_rocket"
         },
         {
-          "@id": "#LDComment_License_https://creativecommons.org/licenses/by/4.0/"
+          "@id": "#LDComment_keyword_[Sisymbrium_irio,_rosid,_1,_London_rocket]_Sisymbrium_irio,_rosid,_1,_London_rocket"
         },
         {
           "@id": "#LDComment_Publisher_Forschungszentrum_Juelich_GmbH,_IBG-4_Bioinformatics,_Wilhelm-Johnen-Str.,_D-52428_Juelich,_Germany"
         }
       ],
-      "sdDatePublished": "2026-11-12T12:13:26.1705380",
+      "sdDatePublished": "2026-12-08T17:06:43.8250830",
       "license": {
         "@id": "LICENSE"
       }
