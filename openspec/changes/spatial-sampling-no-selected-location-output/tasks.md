@@ -2,7 +2,7 @@
 
 ## 1. Tests and fix
 
-- [ ] 1.1 T1: a minimal geographic INSPIRE record with a bounding box maps with no `Output [Sample Name]` in Spatial
+- [x] 1.1 T1: a minimal geographic INSPIRE record with a bounding box maps with no `Output [Sample Name]` in Spatial
       Sampling, no Input column in Data Acquisition and no `#Sample_Selected_Location`; parameters kept (repro; fails
       on `main`)
 - [ ] 1.2 T2: the same for a minimal Regal record with recording location and coordinates
