@@ -3,10 +3,10 @@
 ## Why
 
 #353 removes invented entities from harvested ARCs. The INSPIRE, Regal and PhenoROAM mappers still end their Study
-`Spatial Sampling` table with a hardcoded `Output [Sample Name] = "Selected Location"` (Regal: `"Selected Location(s)"`).
-No source record contains that value. arctrl serialises it as a `#Sample_Selected_Location` entity, so every BonaRes,
-DWD, Thünen, Publisso and PhenoROAM ARC with spatial information carries the same made-up sample, and the INSPIRE
-`Data Acquisition` table takes it as input.
+`Spatial Sampling` table with a hardcoded `Output [Sample Name] = "Selected Location"` (Regal:
+`"Selected Location(s)"`). No source record contains that value. arctrl serialises it as a `#Sample_Selected_Location`
+entity, so every BonaRes, DWD, Thünen, Publisso and PhenoROAM ARC with spatial information carries the same made-up
+sample, and the INSPIRE `Data Acquisition` table takes it as input.
 
 ## What Changes
 

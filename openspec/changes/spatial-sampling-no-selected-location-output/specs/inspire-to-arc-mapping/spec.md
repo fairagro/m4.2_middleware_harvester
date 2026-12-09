@@ -63,8 +63,8 @@ annotation table's `Output [URI]` column is governed by the requirement "Assay o
 
 The INSPIRE Study `Spatial Sampling` table MUST NOT contain an `Input [Source Name]` or an `Output [Sample Name]`
 column, because no source field names a source material or a sample. Its parameter columns (`Bounding Box`,
-`Coordinate Reference System`, spatial resolution) MUST be unchanged, and the table MUST still be omitted when the record
-has no spatial information.
+`Coordinate Reference System`, spatial resolution) MUST be unchanged, and the table MUST still be omitted when the
+record has no spatial information.
 
 #### Scenario: Record with spatial information mapped without an invented source
 
