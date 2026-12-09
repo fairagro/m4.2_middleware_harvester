@@ -9,4 +9,4 @@
 
 ## 2. Close
 
-- [ ] 2.1 Archive this change after merge.
+- [x] 2.1 Archive this change after merge.
