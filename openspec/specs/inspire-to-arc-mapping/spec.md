@@ -283,52 +283,6 @@ citation `CI_Date` of type `revision`. `gmd:dateStamp` MUST NOT be used; without
 - **WHEN** a record has `dateStamp` 2026-08-18 and no revision date
 - **THEN** the RO-Crate root MUST NOT have `dateModified`
 
-### Requirement: Study protocols MUST NOT invent Data entities
-
-The INSPIRE Study protocol tables (Data Acquisition, Data Processing) MUST NOT contain `Input [Data]` or `Output [Data]`
-columns whose values are not present in the `InspireRecord`. The Data Acquisition table MUST have its `Input [Sample]`
-"Selected Location" column only when the Spatial Sampling protocol is emitted for the record, because that protocol
-produces the sample. Their parameter columns MUST still be emitted. A Data Processing table MUST NOT be emitted when it
-would carry no value from the record. The Assay annotation table's `Output [URI]` column is governed by the requirement
-"Assay output URI MUST NOT be invented".
-
-#### Scenario: No fabricated File entities
-
-- **WHEN** a BonaRes-style record with temporal extent, creation dates and lineage is mapped to an ARC
-- **THEN** the RO-Crate `@graph` contains no `studies/*/resources/Raw Data` or `studies/*/resources/Processed Data` File
-  entities
-
-#### Scenario: Protocol parameters are kept
-
-- **WHEN** the same record is mapped
-- **THEN** the Data Acquisition and Data Processing protocols still carry Temporal Extent, Acquisition Date, Processing
-  Description, Conformance, Output Format and Processing Date parameters where the record has them
-
-#### Scenario: No dangling Selected Location for non-geographic records
-
-- **WHEN** a `nonGeographicDataset` record with a temporal extent is mapped
-- **THEN** the Data Acquisition table has no Input column and the RO-Crate `@graph` has no "Selected Location" Sample
-
-#### Scenario: No dangling Selected Location without spatial info
-
-- **WHEN** a geographic record without bounding box, CRS or resolution is mapped
-- **THEN** no Spatial Sampling protocol is emitted and the Data Acquisition table has no Input column
-
-#### Scenario: Selected Location kept when Spatial Sampling exists
-
-- **WHEN** a geographic record with a bounding box is mapped
-- **THEN** Spatial Sampling outputs "Selected Location" and the Data Acquisition table takes it as Input
-
-#### Scenario: No processing protocol without processing metadata
-
-- **WHEN** a record's only processing-related value is a creation date
-- **THEN** no Data Processing protocol is emitted
-
-#### Scenario: Assay output unchanged
-
-- **WHEN** a record with a `dataSetURI` or online resources is mapped
-- **THEN** the Assay annotation table's `Output [URI]` column has the same value as before this change
-
 ### Requirement: Assay output URI MUST NOT be invented
 
 The INSPIRE Assay annotation table MUST have an `Output [URI]` column only when the `InspireRecord` has a `dataSetURI`
@@ -470,22 +424,68 @@ contract and the conversion from `EX_GeographicBoundingBox`.
 
 ### Requirement: Spatial Sampling table MUST NOT invent a source
 
-The INSPIRE Study `Spatial Sampling` table MUST NOT contain an `Input [Source Name]` column, because no source field
-names a source material. Its parameter columns (`Bounding Box`, `Coordinate Reference System`, spatial resolution) and
-its `Selected Location` output MUST be unchanged, and the table MUST still be omitted when the record has no spatial
-information.
+The INSPIRE Study `Spatial Sampling` table MUST NOT contain an `Input [Source Name]` or an `Output [Sample Name]`
+column, because no source field names a source material or a sample. Its parameter columns (`Bounding Box`,
+`Coordinate Reference System`, spatial resolution) MUST be unchanged, and the table MUST still be omitted when the
+record has no spatial information.
 
 #### Scenario: Record with spatial information mapped without an invented source
 
 - **GIVEN** a geographic INSPIRE record with a bounding box (BonaRes)
 - **WHEN** it is mapped
-- **THEN** the `Spatial Sampling` table has no `Input [Source Name]` column, the RO-Crate `@graph` has no
-  `#Source_Geographic_Region` entity, and its parameter columns (`Bounding Box`, `Coordinate Reference System`, spatial
-  resolution) keep their values
-- **AND** the `Data Acquisition` table still takes `Selected Location` as input
+- **THEN** the `Spatial Sampling` table has no `Input [Source Name]` and no `Output [Sample Name]` column, the RO-Crate
+  `@graph` has no `#Source_Geographic_Region` and no `#Sample_Selected_Location` entity, and its parameter columns
+  (`Bounding Box`, `Coordinate Reference System`, spatial resolution) keep their values
+- **AND** the `Data Acquisition` table has no Input column and keeps its parameters
 
 #### Scenario: Record without spatial information has no Spatial Sampling table
 
 - **GIVEN** an INSPIRE record without spatial information
 - **WHEN** it is mapped
 - **THEN** the Study has no `Spatial Sampling` table
+
+### Requirement: Study protocols MUST NOT invent Data entities or samples
+
+The INSPIRE Study protocol tables (Data Acquisition, Data Processing) MUST NOT contain `Input [Data]` or `Output [Data]`
+columns whose values are not present in the `InspireRecord`. The Data Acquisition table MUST NOT have an
+`Input [Sample Name]` column, because no protocol produces a sample from the record. Their parameter columns MUST still
+be emitted. A Data Processing table MUST NOT be emitted when it would carry no value from the record. The Assay
+annotation table's `Output [URI]` column is governed by the requirement "Assay output URI MUST NOT be invented".
+
+#### Scenario: No fabricated File entities
+
+- **WHEN** a BonaRes-style record with temporal extent, creation dates and lineage is mapped to an ARC
+- **THEN** the RO-Crate `@graph` contains no `studies/*/resources/Raw Data` or `studies/*/resources/Processed Data` File
+  entities
+
+#### Scenario: Protocol parameters are kept
+
+- **WHEN** the same record is mapped
+- **THEN** the Data Acquisition and Data Processing protocols still carry Temporal Extent, Acquisition Date, Processing
+  Description, Conformance, Output Format and Processing Date parameters where the record has them
+
+#### Scenario: No Selected Location input for non-geographic records
+
+- **WHEN** a `nonGeographicDataset` record with a temporal extent is mapped
+- **THEN** the Data Acquisition table has no Input column and the RO-Crate `@graph` has no "Selected Location" Sample
+
+#### Scenario: No Selected Location input without spatial info
+
+- **WHEN** a geographic record without bounding box, CRS or resolution is mapped
+- **THEN** no Spatial Sampling protocol is emitted and the Data Acquisition table has no Input column
+
+#### Scenario: No Selected Location input when Spatial Sampling exists
+
+- **WHEN** a geographic record with a bounding box and a temporal extent is mapped
+- **THEN** Spatial Sampling is emitted with no Output column, the Data Acquisition table has no Input column, and the
+  RO-Crate `@graph` has no "Selected Location" Sample
+
+#### Scenario: No processing protocol without processing metadata
+
+- **WHEN** a record's only processing-related value is a creation date
+- **THEN** no Data Processing protocol is emitted
+
+#### Scenario: Assay output unchanged
+
+- **WHEN** a record with a `dataSetURI` or online resources is mapped
+- **THEN** the Assay annotation table's `Output [URI]` column has the same value as before this change
