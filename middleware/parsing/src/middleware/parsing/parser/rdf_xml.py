@@ -5,8 +5,8 @@ from __future__ import annotations
 import asyncio
 from typing import ClassVar, override
 
-from defusedxml import DefusedXmlException
-from defusedxml.ElementTree import fromstring as safe_fromstring
+from defusedxml import DefusedXmlException  # type: ignore[import-untyped]
+from defusedxml.ElementTree import fromstring as safe_fromstring  # type: ignore[import-untyped]
 from rdflib import Graph
 
 from middleware.contracts.nice_http_client import NiceHttpClient
