@@ -6,7 +6,10 @@ import asyncio
 from typing import ClassVar, override
 
 from defusedxml import DefusedXmlException  # type: ignore[import-untyped]
-from defusedxml.ElementTree import fromstring as safe_fromstring  # type: ignore[import-untyped]
+from defusedxml.ElementTree import (  # type: ignore[import-untyped]
+    ParseError,
+    fromstring as safe_fromstring,
+)
 from rdflib import Graph
 
 from middleware.contracts.nice_http_client import NiceHttpClient
@@ -43,7 +46,7 @@ class RdfXmlParser(PayloadParser):
             safe_fromstring(xml, forbid_dtd=True)
         except DefusedXmlException as exc:
             raise ParserError(f"Rejected RDF/XML with DTD for {discovery_result.identifier}: {exc}") from exc
-        except Exception:  # noqa: BLE001, S110
+        except ParseError:
             pass  # malformed XML is reported by the rdflib parse below
 
         graph = Graph()
