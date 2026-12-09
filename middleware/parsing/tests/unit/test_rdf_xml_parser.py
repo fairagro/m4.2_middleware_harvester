@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 
 import pytest
@@ -72,3 +73,32 @@ async def test_rdf_xml_parser_rejects_url_discovery() -> None:
             client=None,
             config=object(),
         )
+
+
+_BILLION_LAUGHS = """<?xml version="1.0"?>
+<!DOCTYPE rdf:RDF [
+  <!ENTITY a "lol">
+  <!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;">
+  <!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;">
+  <!ENTITY d "&c;&c;&c;&c;&c;&c;&c;&c;&c;&c;">
+  <!ENTITY e "&d;&d;&d;&d;&d;&d;&d;&d;&d;&d;">
+]>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <rdf:Description rdf:about="https://example.org/1">
+    <dc:title>&e;</dc:title>
+  </rdf:Description>
+</rdf:RDF>
+"""
+
+
+@pytest.mark.asyncio
+async def test_rdf_xml_parser_rejects_entity_bomb_fast() -> None:
+    start = time.monotonic()
+    with pytest.raises(ParserError, match="DTD"):
+        await RdfXmlParser().parse(
+            XmlDiscoveryResult(identifier="oai:example.org:bomb", xml=_BILLION_LAUGHS),
+            client=None,
+            config=object(),
+        )
+    assert time.monotonic() - start < 1.0
