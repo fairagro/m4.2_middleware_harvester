@@ -189,7 +189,7 @@ One Regal ResearchData record = one Study.
 
 - Present only if spatial fields exist
 - **Parameters**: Location, Coordinates (as available)
-- **Input / Output**: no input (no source is invented for the region, #353) → Output Selected Location(s)
+- **Input / Output**: none (no source or sample is invented for the region, #353)
 
 #### Protocol 2: "Data Collection"
 
