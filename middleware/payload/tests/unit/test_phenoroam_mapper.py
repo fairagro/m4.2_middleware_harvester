@@ -377,3 +377,22 @@ def test_phenoroam_spatial_sampling_invents_no_geographic_region_source() -> Non
 
     assert "Source_Geographic_Region" not in arc_json
     assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "50.6152 6.9895 50.6165 6.9922"}
+
+
+def test_phenoroam_spatial_sampling_invents_no_selected_location_sample() -> None:
+    """Spatial Sampling keeps ``Bounding Box`` but no hardcoded ``Selected Location`` sample (#353)."""
+    record = PhenoroamRecord(
+        item_uuid="abc-uuid",
+        title="Dataset",
+        bbox=PhenoroamBBox(west="6.9895", east="6.9922", south="50.6152", north="50.6165"),
+    )
+
+    arc_json = str(PhenoroamMapper().map_record(record).ToROCrateJsonString())
+
+    assert "Selected_Location" not in arc_json
+    assert "Selected Location" not in arc_json
+    table = PhenoroamMapper._create_spatial_sampling_table(record)  # pylint: disable=protected-access
+    assert table is not None
+    headers = [str(header) for header in table.Headers]
+    assert not any(header.startswith(("Input", "Output")) for header in headers)
+    assert "Parameter [Bounding Box]" in headers
