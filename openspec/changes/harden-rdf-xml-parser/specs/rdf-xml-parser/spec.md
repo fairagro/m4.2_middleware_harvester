@@ -20,8 +20,8 @@ DTD MUST parse as before.
 
 ### Requirement: Parse RDF/XML off the event loop
 
-The RDF/XML parser MUST run the RDF/XML parse in a worker thread (`asyncio.to_thread`), so a slow or large parse does not
-block the event loop or the liveness heartbeat.
+The RDF/XML parser MUST run the RDF/XML parse in a worker thread (`asyncio.to_thread`), so a slow or large parse does
+not block the event loop or the liveness heartbeat.
 
 #### Scenario: Parse runs in a worker thread
 

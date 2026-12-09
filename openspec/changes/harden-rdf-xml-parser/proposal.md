@@ -3,11 +3,10 @@
 ## Why
 
 The shared `rdf_xml` parser hands inline RDF/XML straight to rdflib, which uses expat without the hardening that the
-other XML paths apply. A document with an entity-expansion DTD (billion laughs) costs about 30 s and 400 MB before
-expat stops it, and the parse runs on the event loop, so the whole harvest and its liveness heartbeat stall meanwhile.
-Today the only producer (OAI-PMH) already strips DTDs (Scythe `resolve_entities=False`, record serialized without its
-DOCTYPE, defusedxml in `_metadata_xml`), so this is defence in depth for a shared parser that any future producer can
-select.
+other XML paths apply. A document with an entity-expansion DTD (billion laughs) costs about 30 s and 400 MB before expat
+stops it, and the parse runs on the event loop, so the whole harvest and its liveness heartbeat stall meanwhile. Today
+the only producer (OAI-PMH) already strips DTDs (Scythe `resolve_entities=False`, record serialized without its DOCTYPE,
+defusedxml in `_metadata_xml`), so this is defence in depth for a shared parser that any future producer can select.
 
 ## What Changes
 
