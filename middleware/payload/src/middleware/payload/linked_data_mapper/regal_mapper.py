@@ -275,10 +275,6 @@ class _RegalRun:
                 CompositeHeader.parameter(OntologyAnnotation(name="Coordinates")),
                 [CompositeCell.term(OntologyAnnotation(name="; ".join(coordinates)))],
             )
-        table.AddColumn(
-            CompositeHeader.output(IOType.sample()),
-            [CompositeCell.free_text("Selected Location(s)")],
-        )
         return table
 
     def _create_data_collection_table(self, subject: Node) -> ArcTable | None:

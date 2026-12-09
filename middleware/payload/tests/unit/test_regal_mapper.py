@@ -855,6 +855,39 @@ def test_regal_spatial_sampling_invents_no_geographic_region_source() -> None:
     assert processing_parameters(arc_json, "Spatial Sampling") == {"Location": "Cologne", "Coordinates": "50.94 6.96"}
 
 
+def test_regal_spatial_sampling_invents_no_selected_location_sample() -> None:
+    """Spatial Sampling keeps Location and Coordinates but no hardcoded ``Selected Location(s)`` sample (#353)."""
+    graph = _base_graph()
+    place = URIRef("https://example.org/place/1")
+    graph.add((SUBJECT, REGAL.recordingLocation, place))
+    graph.add((place, SKOS.prefLabel, Literal("Cologne")))
+    graph.add((SUBJECT, REGAL.recordingCoordinates, Literal("50.94 6.96")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert "Selected_Location" not in arc_json
+    assert "Selected Location" not in arc_json
+    run = _RegalRun(_mapper(), StableGraph.wrap(graph), RESOURCE_BASE)
+    table = run._create_spatial_sampling_table(SUBJECT)  # pylint: disable=protected-access
+    assert table is not None
+    headers = [str(header) for header in table.Headers]
+    assert not any(header.startswith(("Input", "Output")) for header in headers)
+    assert "Parameter [Location]" in headers
+    assert "Parameter [Coordinates]" in headers
+
+
+def test_regal_without_location_has_no_spatial_sampling_table_or_selected_location() -> None:
+    """No location and no coordinates: no Spatial Sampling table, so no Selected Location is invented (#353)."""
+    graph = _base_graph()
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert "Spatial Sampling" not in arc_json
+    assert "Selected_Location" not in arc_json
+    run = _RegalRun(_mapper(), StableGraph.wrap(graph), RESOURCE_BASE)
+    assert run._create_spatial_sampling_table(SUBJECT) is None  # pylint: disable=protected-access
+
+
 def test_regal_assay_output_uri_is_unchanged() -> None:
     assert assay_output_uri(_mapped_arc_json(_base_graph())) == "https://doi.org/10.4126/FRL01-0000123"
 

@@ -135,12 +135,6 @@
       }
     },
     {
-      "@id": "#Sample_Selected_Location(s)",
-      "@type": "Sample",
-      "additionalType": "Sample",
-      "name": "Selected Location(s)"
-    },
-    {
       "@id": "#Protocol_Spatial_Sampling",
       "@type": "LabProtocol"
     },
@@ -165,9 +159,7 @@
       "@type": "LabProcess",
       "name": "Spatial Sampling_0",
       "object": [],
-      "result": {
-        "@id": "#Sample_Selected_Location(s)"
-      },
+      "result": [],
       "executesLabProtocol": {
         "@id": "#Protocol_Spatial_Sampling"
       },

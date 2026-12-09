@@ -253,8 +253,7 @@ One INSPIRE record = One Study representing the data creation workflow.
 
 #### Protocol 1: "Spatial Sampling"
 
-- **Input**: none (no source is invented for the region; it lives in the parameters below, #353)
-- **Output**: Selected Location(s)
+- **Input / Output**: none (no source or sample is invented for the region; it lives in the parameters below, #353)
 - **Parameters**:
   - Bounding Box — string `south west north east` (converted from `EX_GeographicBoundingBox` / OWSLib
     `minx,miny,maxx,maxy` = west, south, east, north). Compatible with schema.org `GeoShape.box` for middleware catalog
@@ -264,9 +263,7 @@ One INSPIRE record = One Study representing the data creation workflow.
 
 #### Protocol 2: "Data Acquisition"
 
-- **Input**: Selected Location(s), only when Protocol 1 is emitted; otherwise none (no sample without a producing
-  protocol)
-- **Output**: none (INSPIRE records carry metadata only, so no data file is invented)
+- **Input / Output**: none (INSPIRE records carry metadata only, so no sample or data file is invented, #353)
 - **Parameters**:
   - Platform/Sensor (from acquisition metadata)
   - Temporal Extent

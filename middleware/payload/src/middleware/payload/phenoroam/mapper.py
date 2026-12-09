@@ -257,10 +257,6 @@ class PhenoroamMapper(DataMapper[MappingContext]):
             CompositeHeader.parameter(OntologyAnnotation(name="Bounding Box")),
             [CompositeCell.term(OntologyAnnotation(name=bbox_str))],
         )
-        table.AddColumn(
-            CompositeHeader.output(IOType.sample()),
-            [CompositeCell.free_text("Selected Location")],
-        )
         return table
 
     @staticmethod
