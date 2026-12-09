@@ -2,8 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import ClassVar, override
 
+from defusedxml import DefusedXmlException  # type: ignore[import-untyped]
+from defusedxml.ElementTree import (  # type: ignore[import-untyped]
+    ParseError,
+    fromstring as safe_fromstring,
+)
 from rdflib import Graph
 
 from middleware.contracts.nice_http_client import NiceHttpClient
@@ -36,9 +42,16 @@ class RdfXmlParser(PayloadParser):
         if not xml:
             raise ParserError(f"Missing RDF/XML metadata for {discovery_result.identifier}")
 
+        try:
+            safe_fromstring(xml, forbid_dtd=True)
+        except DefusedXmlException as exc:
+            raise ParserError(f"Rejected RDF/XML with DTD for {discovery_result.identifier}: {exc}") from exc
+        except ParseError:
+            pass  # malformed XML is reported by the rdflib parse below
+
         graph = Graph()
         try:
-            graph.parse(data=xml, format="xml")
+            await asyncio.to_thread(graph.parse, data=xml, format="xml")
         except Exception as exc:  # noqa: BLE001
             raise ParserError(f"Failed to parse RDF/XML for {discovery_result.identifier}: {exc}") from exc
         if len(graph) == 0:
