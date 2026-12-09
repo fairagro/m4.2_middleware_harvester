@@ -299,10 +299,6 @@ class _RegalRun:
                 CompositeHeader.parameter(OntologyAnnotation(name="Temporal Extent")),
                 [CompositeCell.term(OntologyAnnotation(name=temporal))],
             )
-        table.AddColumn(
-            CompositeHeader.output(IOType.sample()),
-            [CompositeCell.free_text("")],
-        )
         return table
 
     def _create_data_processing_table(self, subject: Node) -> ArcTable:

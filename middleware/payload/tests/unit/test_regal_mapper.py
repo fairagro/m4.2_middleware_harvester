@@ -887,3 +887,12 @@ def test_regal_data_collection_invents_no_source_or_sample() -> None:
     assert keywords_comment_text(arc_json) == "aerosols"
     assert "#ParameterValue_Data_Origin_Field_experiment" in arc_json
     assert "#ParameterValue_Temporal_Extent_2019-2021" in arc_json
+
+    # arctrl drops an empty-named sample from the RO-Crate, so check the table itself.
+    run = _RegalRun(_mapper(), StableGraph.wrap(graph), RESOURCE_BASE)
+    table = run._create_data_collection_table(SUBJECT)  # pylint: disable=protected-access
+    assert table is not None
+    headers = [str(header) for header in table.Headers]
+    assert not any("Sample Name" in header for header in headers)
+    assert any("Data Origin" in header for header in headers)
+    assert any("Temporal Extent" in header for header in headers)
