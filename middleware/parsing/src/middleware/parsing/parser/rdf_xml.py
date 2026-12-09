@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import ClassVar, override
 
 from defusedxml import DefusedXmlException
@@ -47,7 +48,7 @@ class RdfXmlParser(PayloadParser):
 
         graph = Graph()
         try:
-            graph.parse(data=xml, format="xml")
+            await asyncio.to_thread(graph.parse, data=xml, format="xml")
         except Exception as exc:  # noqa: BLE001
             raise ParserError(f"Failed to parse RDF/XML for {discovery_result.identifier}: {exc}") from exc
         if len(graph) == 0:
