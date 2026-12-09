@@ -102,3 +102,16 @@ async def test_rdf_xml_parser_rejects_entity_bomb_fast() -> None:
             config=object(),
         )
     assert time.monotonic() - start < 1.0
+
+
+@pytest.mark.asyncio
+async def test_rdf_xml_parser_rejects_dtd_without_entities() -> None:
+    xml = _FIXTURE.read_text(encoding="utf-8")
+    declaration, _, body = xml.partition("?>")
+    xml_with_dtd = f'{declaration}?>\n<!DOCTYPE rdf:RDF SYSTEM "about:blank">{body}'
+    with pytest.raises(ParserError, match="DTD"):
+        await RdfXmlParser().parse(
+            XmlDiscoveryResult(identifier="oai:example.org:dtd", xml=xml_with_dtd),
+            client=None,
+            config=object(),
+        )
