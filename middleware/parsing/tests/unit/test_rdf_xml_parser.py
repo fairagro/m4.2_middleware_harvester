@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -115,3 +117,23 @@ async def test_rdf_xml_parser_rejects_dtd_without_entities() -> None:
             client=None,
             config=object(),
         )
+
+
+@pytest.mark.asyncio
+async def test_rdf_xml_parser_parses_off_the_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
+    real_to_thread = asyncio.to_thread
+    offloaded: list[str] = []
+
+    async def spy(func: Callable[..., object], /, *args: object, **kwargs: object) -> object:
+        offloaded.append(getattr(func, "__qualname__", repr(func)))
+        return await real_to_thread(func, *args, **kwargs)
+
+    monkeypatch.setattr(asyncio, "to_thread", spy)
+    xml = _FIXTURE.read_text(encoding="utf-8")
+    payload = await RdfXmlParser().parse(
+        XmlDiscoveryResult(identifier="oai:example.org:thread", xml=xml),
+        client=None,
+        config=object(),
+    )
+    assert len(payload.value) > 0
+    assert any("parse" in name for name in offloaded)
