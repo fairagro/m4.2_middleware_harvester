@@ -542,11 +542,6 @@ class InspireMapper(DataMapper[MappingContext]):
         if headers:
             for i, header in enumerate(headers):
                 table.AddColumn(header, [cells[i]])
-            # Add Output Column
-            table.AddColumn(
-                CompositeHeader.output(IOType.sample()),
-                [CompositeCell.free_text("Selected Location")],
-            )
             return table
         return None
 
@@ -555,8 +550,7 @@ class InspireMapper(DataMapper[MappingContext]):
         """Create Data Acquisition protocol if temporal/acquisition metadata available.
 
         Represents: Actual data collection/sensing process.
-        Input: Selected Location(s), only when Spatial Sampling produces it (#353). No Output: INSPIRE records carry
-        metadata only, so no data file is invented (#353).
+        Parameters only: INSPIRE records carry metadata only, so no sample or data file is invented (#353).
         """
         parameters: list[tuple[str, str]] = []
 
@@ -574,11 +568,6 @@ class InspireMapper(DataMapper[MappingContext]):
             return None
 
         table = ArcTable.init("Data Acquisition")
-        if InspireMapper._create_spatial_sampling_protocol(record) is not None:
-            table.AddColumn(
-                CompositeHeader.input(IOType.sample()),
-                [CompositeCell.free_text("Selected Location")],
-            )
         InspireMapper._add_parameter_columns(table, parameters)
         return table
 

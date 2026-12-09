@@ -535,20 +535,33 @@ def test_geographic_record_without_spatial_info_has_no_dangling_selected_locatio
     assert not any(col.header.is_input for col in acquisition.Columns)
 
 
-def test_geographic_record_with_bbox_keeps_spatial_sampling_to_acquisition_link() -> None:
+def test_geographic_record_with_bbox_invents_no_selected_location_sample() -> None:
     record = _minimal_record(
         hierarchy="dataset",
         spatial_extent=[10.0, 48.0, 11.0, 49.0],
         temporal_extent=("2000-01-01", "2020-12-31"),
     )
+    mapper = InspireMapper()
 
-    study = InspireMapper().map_study(record)
+    study = mapper.map_study(record)
 
     tables = {table.Name: table for table in study.Tables}
-    sampling_outputs = [col.cells[0].AsFreeText for col in tables["Spatial Sampling"].Columns if col.header.is_output]
-    acquisition_inputs = [col.cells[0].AsFreeText for col in tables["Data Acquisition"].Columns if col.header.is_input]
-    assert sampling_outputs == ["Selected Location"]
-    assert acquisition_inputs == ["Selected Location"]
+    sampling_headers = [str(col.header) for col in tables["Spatial Sampling"].Columns]
+    acquisition_headers = [str(col.header) for col in tables["Data Acquisition"].Columns]
+    assert not any(h.startswith(("Input", "Output")) for h in sampling_headers)
+    assert not any(h.startswith("Input") for h in acquisition_headers)
+    assert "Parameter [Bounding Box]" in sampling_headers
+    assert "Parameter [Temporal Extent]" in acquisition_headers
+    harvested = next(
+        iter(
+            mapper.map(
+                ParsedPayload(kind=PayloadKind.inspire_record, value=record, identifier="uuid-map-1"),
+                MappingContext(source_url="https://csw.example.org/record/uuid-map-1"),
+            )
+        )
+    )
+    assert "Selected_Location" not in harvested.arc_json
+    assert "Selected Location" not in harvested.arc_json
 
 
 def test_bounding_box_parameter_uses_south_west_north_east_order() -> None:
