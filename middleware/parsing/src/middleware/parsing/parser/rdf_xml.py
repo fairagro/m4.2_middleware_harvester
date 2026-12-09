@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import ClassVar, override
 
+from defusedxml import DefusedXmlException
+from defusedxml.ElementTree import fromstring as safe_fromstring
 from rdflib import Graph
 
 from middleware.contracts.nice_http_client import NiceHttpClient
@@ -35,6 +37,13 @@ class RdfXmlParser(PayloadParser):
         xml = discovery_result.xml.strip() if discovery_result.xml else ""
         if not xml:
             raise ParserError(f"Missing RDF/XML metadata for {discovery_result.identifier}")
+
+        try:
+            safe_fromstring(xml, forbid_dtd=True)
+        except DefusedXmlException as exc:
+            raise ParserError(f"Rejected RDF/XML with DTD for {discovery_result.identifier}: {exc}") from exc
+        except Exception:  # noqa: BLE001, S110
+            pass  # malformed XML is reported by the rdflib parse below
 
         graph = Graph()
         try:
