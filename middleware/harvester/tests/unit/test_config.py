@@ -1,8 +1,10 @@
 """Unit tests for the Harvester orchestrator configuration."""
 
 import logging
+from pathlib import Path
 
 import pytest
+import yaml
 from pydantic import ValidationError
 
 from middleware.api_client.config import Config as ApiClientConfig
@@ -363,3 +365,15 @@ def test_oai_pmh_and_generic_mutual_exclusion() -> None:
             "parser": {"rdf_xml": {}},
             "mapper": {"schema_org_general": {}},
         })
+
+
+def test_all_rdis_dev_config_sets_edal_affiliation_from_street_address() -> None:
+    """The e!DAL entry of the all-RDIs dev config opts in to the street-address affiliation (#570)."""
+    path = Path(__file__).resolve().parents[4] / "dev_environment" / "config.all-rdis.yaml"
+    entry = next(r for r in yaml.safe_load(path.read_text(encoding="utf-8"))["repositories"] if r["rdi"] == "edal")
+
+    repo = RepositoryConfig.model_validate(entry)
+
+    assert repo.mapper is not None
+    assert repo.mapper.schema_org_general is not None
+    assert repo.mapper.schema_org_general.affiliation_from_street_address is True
