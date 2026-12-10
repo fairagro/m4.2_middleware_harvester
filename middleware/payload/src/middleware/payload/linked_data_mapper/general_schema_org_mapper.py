@@ -42,7 +42,7 @@ from middleware.payload.linked_data_mapper.stable_graph import (
     StableGraph,
     http_iri,
 )
-from middleware.payload.mapper_config import MapperType
+from middleware.payload.mapper_config import MapperConfig, MapperType
 from middleware.payload.mapping_context import MappingContext
 from middleware.payload.person_contacts import (
     add_contact,
@@ -78,6 +78,13 @@ class GeneralSchemaOrgMapper(LinkedDataMapper):
         """Create a mapper; ``affiliation_from_street_address`` opts in to the street-address affiliation rule."""
         super().__init__(placeholders)
         self.affiliation_from_street_address = affiliation_from_street_address
+
+    @classmethod
+    @override
+    def from_config(cls, config: MapperConfig, *, resource_base_url: str | None = None) -> GeneralSchemaOrgMapper:
+        """Construct a mapper from repository mapper configuration."""
+        _ = resource_base_url  # Schema.org subjects are already absolute IRIs; unused here.
+        return cls(config.placeholders, affiliation_from_street_address=config.affiliation_from_street_address)
 
     @override
     def _stable_wrap(self, graph: Graph) -> StableGraph:

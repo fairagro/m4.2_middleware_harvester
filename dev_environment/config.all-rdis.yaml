@@ -40,7 +40,9 @@ repositories:
       # e!DAL renders an unexpanded $licenseURL template for some licences (#413).
       placeholders:
         unrendered_templates: true
-      schema_org_general: {}
+      # e!DAL starts a creator's streetAddress with the institute and sends no affiliation (#570).
+      schema_org_general:
+        affiliation_from_street_address: true
 
   # Regal JSON-LD via generic + jsonld parser (pinned allowed_context_url).
   - rdi: "publisso"
