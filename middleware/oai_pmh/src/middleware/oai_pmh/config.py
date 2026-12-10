@@ -67,3 +67,13 @@ class Config(BaseModel):
             gt=0,
         ),
     ] = None
+    max_response_body_bytes: Annotated[
+        int,
+        Field(
+            description=(
+                "Maximum size in bytes of one OAI HTTP response body (after decompression). "
+                "Larger responses fail with ResponseBodyTooLargeError."
+            ),
+            ge=1,
+        ),
+    ] = 33_554_432  # 32 MiB

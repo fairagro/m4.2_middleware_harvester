@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock, patch
 
+import httpx2
 import pytest
+from oaipmh_scythe import Scythe
 from pydantic import ValidationError
 
+from middleware.contracts.nice_http_client import ResponseBodyTooLargeError
 from middleware.oai_pmh.client import (
     RateLimiter,
     build_http_config,
@@ -92,3 +95,31 @@ def test_rate_limiter_sleeps_when_configured(monkeypatch: pytest.MonkeyPatch) ->
     clock["t"] = 100.05
     limiter.wait()
     assert sleeps and sleeps[0] == pytest.approx(0.05, rel=1e-3)
+
+
+def test_config_defaults_response_cap_to_32_mib() -> None:
+    assert _config().max_response_body_bytes == 33_554_432
+
+
+def _scythe_with_body(cfg: Config, chunks: list[bytes]) -> Scythe:
+    """Build a Scythe whose HTTP client streams ``chunks`` without a Content-Length header."""
+    scythe = create_scythe(cfg)
+    scythe._client = httpx2.Client(  # noqa: SLF001
+        transport=httpx2.MockTransport(lambda _request: httpx2.Response(200, content=iter(chunks)))
+    )
+    return scythe
+
+
+def test_oversized_streamed_response_fails_with_clear_error() -> None:
+    scythe = _scythe_with_body(_config(max_response_body_bytes=5_000), [b"x" * 1_000] * 20)
+    with pytest.raises(ResponseBodyTooLargeError, match="exceeds limit of 5000 bytes"):
+        scythe.identify()
+
+
+def test_response_within_cap_is_returned_unchanged() -> None:
+    scythe = create_scythe(_config(max_response_body_bytes=5_000))
+    scythe._client = httpx2.Client(  # noqa: SLF001
+        transport=httpx2.MockTransport(lambda _request: httpx2.Response(200, content=b"<ok/>"))
+    )
+    response = scythe._request({"verb": "Identify"})  # noqa: SLF001
+    assert response.content == b"<ok/>"
