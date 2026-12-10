@@ -243,10 +243,11 @@ def _person_graph(address: Literal | BNode | None, affiliation: str | None = Non
     return graph, person
 
 
-def _person_address_and_affiliation(graph: Graph) -> tuple[object, object]:
-    payload = json.loads(
-        first_harvest(GeneralSchemaOrgMapper(PlaceholderConfig()).map_graph(graph, NO_DISCOVERY)).arc_json
-    )
+def _person_address_and_affiliation(
+    graph: Graph, mapper: GeneralSchemaOrgMapper | None = None
+) -> tuple[object, object]:
+    mapper = mapper or GeneralSchemaOrgMapper(PlaceholderConfig())
+    payload = json.loads(first_harvest(mapper.map_graph(graph, NO_DISCOVERY)).arc_json)
     nodes = {item.get("@id"): item for item in payload["@graph"]}
     person = next(item for item in payload["@graph"] if item.get("familyName") == "Oppermann")
     org_ref = person.get("affiliation") or {}
@@ -301,3 +302,56 @@ def test_structured_address_keeps_locality_and_gives_no_affiliation() -> None:
 
     assert address == "Corrensstraße 3, 06466, Seeland OT Gatersleben, Germany"
     assert affiliation is None
+
+
+# --- affiliation from structured streetAddress, opt-in (#570) ---------------
+
+
+def test_street_address_first_segment_is_affiliation_when_flag_on() -> None:
+    """e!DAL sends a PostalAddress whose streetAddress starts with the institute (#570)."""
+    schema = Namespace("https://schema.org/")
+    postal = BNode()
+    graph, _ = _person_graph(postal)
+    graph.add((postal, RDF.type, schema.PostalAddress))
+    graph.add((
+        postal,
+        schema.streetAddress,
+        Literal(
+            "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3"
+        ),
+    ))
+    graph.add((postal, schema.addressCountry, Literal("Germany")))
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), affiliation_from_street_address=True)
+
+    address, affiliation = _person_address_and_affiliation(graph, mapper)
+
+    assert affiliation == "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK)"
+    assert address == (
+        "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, "
+        "Corrensstraße 3, Germany"
+    )
+
+
+def test_explicit_affiliation_wins_over_street_address_when_flag_on() -> None:
+    schema = Namespace("https://schema.org/")
+    postal = BNode()
+    graph, _ = _person_graph(postal, affiliation="Thünen Institute")
+    graph.add((postal, RDF.type, schema.PostalAddress))
+    graph.add((postal, schema.streetAddress, Literal("Leibniz Institute (IPK), Corrensstraße 3")))
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), affiliation_from_street_address=True)
+
+    assert _person_address_and_affiliation(graph, mapper)[1] == "Thünen Institute"
+
+
+@pytest.mark.parametrize("street_address", [None, " ,  , "])
+def test_no_affiliation_from_missing_or_empty_street_address_when_flag_on(street_address: str | None) -> None:
+    schema = Namespace("https://schema.org/")
+    postal = BNode()
+    graph, _ = _person_graph(postal)
+    graph.add((postal, RDF.type, schema.PostalAddress))
+    graph.add((postal, schema.addressCountry, Literal("Germany")))
+    if street_address is not None:
+        graph.add((postal, schema.streetAddress, Literal(street_address)))
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), affiliation_from_street_address=True)
+
+    assert _person_address_and_affiliation(graph, mapper)[1] is None

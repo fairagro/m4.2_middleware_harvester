@@ -42,7 +42,7 @@ from middleware.payload.linked_data_mapper.stable_graph import (
     StableGraph,
     http_iri,
 )
-from middleware.payload.mapper_config import MapperType
+from middleware.payload.mapper_config import MapperConfig, MapperType
 from middleware.payload.mapping_context import MappingContext
 from middleware.payload.person_contacts import (
     add_contact,
@@ -52,6 +52,7 @@ from middleware.payload.person_contacts import (
     require_nonempty_person_given_names,
 )
 from middleware.payload.person_names import split_display_name
+from middleware.payload.placeholders import PlaceholderConfig
 
 logger = logging.getLogger(__name__)
 
@@ -72,6 +73,18 @@ class GeneralSchemaOrgMapper(LinkedDataMapper):
     RDF reads use the ``StableGraph`` passed into ``_map_graph`` (via a per-call
     ``_SchemaOrgRun``); identifier cascade and publisher policy stay here.
     """
+
+    def __init__(self, placeholders: PlaceholderConfig, *, affiliation_from_street_address: bool = False) -> None:
+        """Create a mapper; ``affiliation_from_street_address`` opts in to the street-address affiliation rule."""
+        super().__init__(placeholders)
+        self.affiliation_from_street_address = affiliation_from_street_address
+
+    @classmethod
+    @override
+    def from_config(cls, config: MapperConfig, *, resource_base_url: str | None = None) -> GeneralSchemaOrgMapper:
+        """Construct a mapper from repository mapper configuration."""
+        _ = resource_base_url  # Schema.org subjects are already absolute IRIs; unused here.
+        return cls(config.placeholders, affiliation_from_street_address=config.affiliation_from_street_address)
 
     @override
     def _stable_wrap(self, graph: Graph) -> StableGraph:
@@ -501,16 +514,23 @@ class _SchemaOrgRun:
         return self.view(aff_node)["name"]
 
     def _affiliation_from_flat_address(self, node: Node) -> str | None:
-        """First comma-separated segment of a plain-string ``address``.
+        """First comma-separated segment of a plain-string ``address`` (or ``streetAddress`` when opted in).
 
         e!DAL gives no ``affiliation`` and writes the institute at the start of a flat
         address ("Leibniz Institute … (IPK), Seeland OT Gatersleben, Corrensstraße 3, …").
-        A structured PostalAddress has no organisation, so it yields nothing.
+        A structured PostalAddress has no organisation, so it yields nothing unless
+        ``affiliation_from_street_address`` is on (e!DAL starts ``streetAddress`` with the institute).
         """
         addr_node = self.view(node).schema_object_node("address")
-        if not isinstance(addr_node, Literal):
+        if addr_node is None:
             return None
-        return next((part.strip() for part in str(addr_node).split(",") if part.strip()), None)
+        if isinstance(addr_node, Literal):
+            text = str(addr_node)
+        elif self.mapper.affiliation_from_street_address:
+            text = self.view(addr_node)["streetAddress"] or ""
+        else:
+            return None
+        return next((part.strip() for part in text.split(",") if part.strip()), None)
 
     def _extract_address(self, node: Node) -> str | None:
         addr_node = self.view(node).schema_object_node("address")

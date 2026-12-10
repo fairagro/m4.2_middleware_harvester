@@ -33,7 +33,18 @@ class MapperTypeConfig(BaseModel):
 
 
 class SchemaOrgGeneralMapperConfig(MapperTypeConfig):
-    """Type settings for ``schema_org_general`` (none today)."""
+    """Type settings for ``schema_org_general``."""
+
+    affiliation_from_street_address: Annotated[
+        bool,
+        Field(
+            description=(
+                "Use the first comma-separated segment of a structured PostalAddress's streetAddress as the "
+                "Person's affiliation when the Person has no affiliation (e!DAL starts streetAddress with the "
+                "institute). Off by default: for other RDIs a streetAddress is a street, not an institute."
+            ),
+        ),
+    ] = False
 
 
 class RegalGeneralMapperConfig(MapperTypeConfig):
@@ -176,6 +187,13 @@ class MapperConfig(BaseModel):
         if self.ckanext_dcat is None:
             return DEFAULT_SPATIAL_EXTENT_MAX_CHARS
         return self.ckanext_dcat.spatial_extent_max_chars
+
+    @property
+    def affiliation_from_street_address(self) -> bool:
+        """Street-address affiliation flag when active type is ``schema_org_general``."""
+        if self.schema_org_general is None:
+            return False
+        return self.schema_org_general.affiliation_from_street_address
 
     @property
     def individual_name_is_organisation(self) -> bool:
