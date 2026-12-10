@@ -5,12 +5,15 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import dataclass, field
+from typing import Any
 from urllib.parse import urlparse, urlunparse
 from urllib.robotparser import RobotFileParser
 
 import httpx
+import httpx2
 from oaipmh_scythe import HTTPConfig, RetryConfig, Scythe
 
+from middleware.contracts.nice_http_client import ResponseBodyTooLargeError
 from middleware.oai_pmh.config import Config
 from middleware.oai_pmh.errors import OaiPmhRobotsDisallowedError
 
@@ -36,12 +39,52 @@ def build_retry_config(config: Config) -> RetryConfig:
     )
 
 
+class BodyLimitedScythe(Scythe):
+    """Scythe client that refuses response bodies larger than ``max_response_body_bytes``."""
+
+    def __init__(self, *args: Any, max_response_body_bytes: int, **kwargs: Any) -> None:
+        """Store the body cap and delegate everything else to ``Scythe``."""
+        super().__init__(*args, **kwargs)
+        self.max_response_body_bytes = max_response_body_bytes
+
+    def _request(self, query: dict[str, str]) -> httpx2.Response:
+        """Stream the request and fail once the decoded body exceeds the cap."""
+        limit = self.max_response_body_bytes
+        if self.http_method == "GET":
+            stream = self.client.stream("GET", self.endpoint, params=query)
+        else:
+            stream = self.client.stream("POST", self.endpoint, data=query)
+        with stream as response:
+            raw_length = response.headers.get("content-length", "")
+            if raw_length.isdigit() and int(raw_length) > limit:
+                raise ResponseBodyTooLargeError(self.endpoint, limit, content_length=int(raw_length))
+            chunks: list[bytes] = []
+            total = 0
+            for chunk in response.iter_bytes():
+                total += len(chunk)
+                if total > limit:
+                    raise ResponseBodyTooLargeError(self.endpoint, limit, bytes_read=total)
+                chunks.append(chunk)
+        headers = httpx2.Headers(response.headers)
+        headers.pop("content-encoding", None)
+        headers.pop("content-length", None)
+        return httpx2.Response(
+            status_code=response.status_code,
+            headers=headers,
+            content=b"".join(chunks),
+            request=response.request,
+            extensions=response.extensions,
+            history=list(response.history),
+        )
+
+
 def create_scythe(config: Config) -> Scythe:
     """Construct a Scythe client from plugin configuration."""
-    return Scythe(
+    return BodyLimitedScythe(
         config.endpoint_url,
         http_config=build_http_config(config),
         retry_config=build_retry_config(config),
+        max_response_body_bytes=config.max_response_body_bytes,
     )
 
 

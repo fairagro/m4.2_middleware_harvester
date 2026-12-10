@@ -88,6 +88,16 @@ class Config(IsoParserConfig):
         int,
         Field(description="CSW connection timeout in seconds.", ge=1),
     ] = 30
+    max_response_body_bytes: Annotated[
+        int,
+        Field(
+            description=(
+                "Maximum size in bytes of one CSW HTTP response body (after decompression). "
+                "Larger responses fail with ResponseBodyTooLargeError."
+            ),
+            ge=1,
+        ),
+    ] = 33_554_432  # 32 MiB
 
     csw_thread_pool_size: Annotated[
         int,
