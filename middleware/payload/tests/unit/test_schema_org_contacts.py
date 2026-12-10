@@ -330,3 +330,14 @@ def test_street_address_first_segment_is_affiliation_when_flag_on() -> None:
         "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, "
         "Corrensstraße 3, Germany"
     )
+
+
+def test_explicit_affiliation_wins_over_street_address_when_flag_on() -> None:
+    schema = Namespace("https://schema.org/")
+    postal = BNode()
+    graph, _ = _person_graph(postal, affiliation="Thünen Institute")
+    graph.add((postal, RDF.type, schema.PostalAddress))
+    graph.add((postal, schema.streetAddress, Literal("Leibniz Institute (IPK), Corrensstraße 3")))
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), affiliation_from_street_address=True)
+
+    assert _person_address_and_affiliation(graph, mapper)[1] == "Thünen Institute"
