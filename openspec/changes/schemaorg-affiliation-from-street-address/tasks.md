@@ -2,7 +2,7 @@
 
 ## 1. Tests and fix
 
-- [ ] 1.1 T1: with `affiliation_from_street_address` on, a Person with no affiliation and a `PostalAddress` whose
+- [x] 1.1 T1: with `affiliation_from_street_address` on, a Person with no affiliation and a `PostalAddress` whose
       `streetAddress` starts with the institute gets that first segment as affiliation; address unchanged (repro #570;
       fails on `main`)
 - [ ] 1.2 T2: with the setting off (default), the same Person has no affiliation

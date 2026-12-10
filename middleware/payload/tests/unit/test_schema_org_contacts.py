@@ -313,16 +313,13 @@ def test_street_address_first_segment_is_affiliation_when_flag_on() -> None:
     postal = BNode()
     graph, _ = _person_graph(postal)
     graph.add((postal, RDF.type, schema.PostalAddress))
-    graph.add(
-        (
-            postal,
-            schema.streetAddress,
-            Literal(
-                "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, "
-                "Corrensstraße 3"
-            ),
-        )
-    )
+    graph.add((
+        postal,
+        schema.streetAddress,
+        Literal(
+            "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3"
+        ),
+    ))
     graph.add((postal, schema.addressCountry, Literal("Germany")))
     mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), affiliation_from_street_address=True)
 
