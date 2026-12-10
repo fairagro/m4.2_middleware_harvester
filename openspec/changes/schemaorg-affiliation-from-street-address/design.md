@@ -9,8 +9,8 @@ pydantic mapper config with an explicit default `false`, not a hidden fallback a
 ## Segment rule
 
 Same as the existing flat-address fallback: split `streetAddress` on commas, take the first non-empty trimmed segment.
-An explicit `schema:affiliation` always wins. A missing `streetAddress`, or one made only of commas and whitespace, gives
-no affiliation.
+An explicit `schema:affiliation` always wins. A missing `streetAddress`, or one made only of commas and whitespace,
+gives no affiliation.
 
 ## Rollout
 
