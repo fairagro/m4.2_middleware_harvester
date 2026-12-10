@@ -341,3 +341,17 @@ def test_explicit_affiliation_wins_over_street_address_when_flag_on() -> None:
     mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), affiliation_from_street_address=True)
 
     assert _person_address_and_affiliation(graph, mapper)[1] == "Thünen Institute"
+
+
+@pytest.mark.parametrize("street_address", [None, " ,  , "])
+def test_no_affiliation_from_missing_or_empty_street_address_when_flag_on(street_address: str | None) -> None:
+    schema = Namespace("https://schema.org/")
+    postal = BNode()
+    graph, _ = _person_graph(postal)
+    graph.add((postal, RDF.type, schema.PostalAddress))
+    graph.add((postal, schema.addressCountry, Literal("Germany")))
+    if street_address is not None:
+        graph.add((postal, schema.streetAddress, Literal(street_address)))
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), affiliation_from_street_address=True)
+
+    assert _person_address_and_affiliation(graph, mapper)[1] is None

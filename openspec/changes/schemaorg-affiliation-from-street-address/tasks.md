@@ -7,7 +7,7 @@
       fails on `main`)
 - [x] 1.2 T2: with the setting off (default), the same Person has no affiliation
 - [x] 1.3 T3: with the setting on, an explicit `schema:affiliation` wins
-- [ ] 1.4 T4: with the setting on, a missing `streetAddress` or one of only commas/whitespace gives no affiliation
+- [x] 1.4 T4: with the setting on, a missing `streetAddress` or one of only commas/whitespace gives no affiliation
 - [ ] 1.5 T5: the e!DAL entry in `dev_environment/config.all-rdis.yaml` loads with the setting on
 - [ ] 1.6 Update `docs/mappers/schemaorg.md` (affiliation row, setting)
 
