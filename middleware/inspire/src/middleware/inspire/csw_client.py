@@ -12,7 +12,6 @@ from typing import TypeVar
 from urllib.parse import urlencode
 
 import lxml.etree  # type: ignore[import-untyped]
-from owslib.catalogue.csw2 import CatalogueServiceWeb  # type: ignore[import-untyped]
 from owslib.fes import OgcExpression  # type: ignore[import-untyped]
 from owslib.iso import MD_Metadata  # type: ignore[import-untyped]
 from owslib.util import Authentication  # type: ignore[import-untyped]
@@ -20,6 +19,7 @@ from owslib.util import Authentication  # type: ignore[import-untyped]
 from middleware.contracts.errors import RecordProcessingError
 from middleware.inspire.capabilities import PageSizeClamp, describe_service
 from middleware.inspire.config import Config
+from middleware.inspire.csw_http import BodyLimitedCatalogueServiceWeb as CatalogueServiceWeb
 from middleware.inspire.errors import CswConnectionError
 from middleware.inspire.getrecords_xml import (
     apply_xml_paging_attrs,
@@ -68,6 +68,7 @@ class CSWClient:
             )
         self._csw = CatalogueServiceWeb(
             self._config.csw_url,
+            max_response_body_bytes=self._config.max_response_body_bytes,
             timeout=self._config.timeout,
             headers={"User-Agent": self._config.user_agent},
             auth=Authentication(verify=self._config.verify_ssl),
