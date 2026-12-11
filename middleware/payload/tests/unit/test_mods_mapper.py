@@ -327,3 +327,23 @@ def test_mods_gnd_place_keeps_its_uri_in_the_ro_crate_export() -> None:
     assert len(locations) == 1
     assert locations[0]["value"] == "Nordsee"
     assert locations[0]["valueReference"] == "http://d-nb.info/gnd/4042579-4"
+
+
+def _spatial_sampling_terms(arc: ARC) -> dict[str, str]:
+    """Map each ``Spatial Sampling`` parameter header to the name of its single term cell."""
+    tables = [t for study in arc.Studies for t in study.Tables if t.Name == "Spatial Sampling"]
+    assert len(tables) == 1
+    table = tables[0]
+    return {str(table.GetColumn(i).header): table.GetColumn(i).cells[0].AsTerm.Name for i in range(table.ColumnCount)}
+
+
+def test_mods_single_coordinates_value_becomes_verbatim_coordinates_parameter() -> None:
+    record = ModsRecord(
+        object_id="fixture_mods_geo",
+        title="Coordinates dataset",
+        coordinates=["10.6445614102995 54.29067207419652"],
+    )
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    assert _spatial_sampling_terms(arc)["Parameter [Coordinates]"] == "10.6445614102995 54.29067207419652"
