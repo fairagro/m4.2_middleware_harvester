@@ -2,7 +2,7 @@
 
 ## 1. Tests and implementation
 
-- [ ] 1.1 T1: parser — `subject/cartographics/coordinates` → trimmed values, empty skipped
+- [x] 1.1 T1: parser — `subject/cartographics/coordinates` → trimmed values, empty skipped
 - [ ] 1.2 T2: one coordinates value → `Spatial Sampling` `Coordinates` verbatim
 - [ ] 1.3 T3: coordinates only → table with only `Coordinates`
 - [ ] 1.4 T4: place + coordinates → one table with `Location` and `Coordinates`

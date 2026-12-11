@@ -86,6 +86,7 @@ class ModsXmlParser(PayloadParser):
             names=self._names(mods_root),
             keywords=self._keywords(mods_root),
             places=self._places(mods_root),
+            coordinates=self._coordinates(mods_root),
             datafile_names=self._datafile_names(root),
         )
 
@@ -252,6 +253,17 @@ class ModsXmlParser(PayloadParser):
                 uri = (geographic.get("valueURI") or "").strip() or None
                 places.append(ModsPlace(label=label, uri=uri))
         return places
+
+    @classmethod
+    def _coordinates(cls, mods: lxml.etree._Element) -> list[str]:
+        values: list[str] = []
+        for subject in mods.findall(f"{{{_MODS_NS}}}subject"):
+            for cartographics in subject.findall(f"{{{_MODS_NS}}}cartographics"):
+                for node in cartographics.findall(f"{{{_MODS_NS}}}coordinates"):
+                    text = cls._text(node)
+                    if text:
+                        values.append(text)
+        return values
 
     @classmethod
     def _datafile_names(cls, root: lxml.etree._Element) -> list[str]:
