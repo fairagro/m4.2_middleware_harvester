@@ -143,7 +143,7 @@ class ModsMapper(DataMapper[MappingContext]):
         if record.coordinates:
             table.AddColumn(
                 CompositeHeader.parameter(OntologyAnnotation(name="Coordinates")),
-                [CompositeCell.term(OntologyAnnotation(name="; ".join(record.coordinates)))],
+                [CompositeCell.term(OntologyAnnotation(name="; ".join(dict.fromkeys(record.coordinates))))],
             )
         return table
 
