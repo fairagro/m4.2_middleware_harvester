@@ -39,4 +39,5 @@ class ModsRecord(BaseModel):
     names: list[ModsName] = Field(default_factory=list)
     keywords: list[str] = Field(default_factory=list)
     places: list[ModsPlace] = Field(default_factory=list)
+    coordinates: list[str] = Field(default_factory=list)
     datafile_names: list[str] = Field(default_factory=list)

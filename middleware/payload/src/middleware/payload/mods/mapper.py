@@ -132,22 +132,30 @@ class ModsMapper(DataMapper[MappingContext]):
         for place in record.places:
             if place.label not in {existing.label for existing in places}:
                 places.append(place)
-        if not places:
+        if not places and not record.coordinates:
             return None
+        table = ArcTable.init("Spatial Sampling")
+        if places:
+            table.AddColumn(
+                CompositeHeader.parameter(OntologyAnnotation(name="Location")),
+                [CompositeCell.term(ModsMapper._location_term(places))],
+            )
+        if record.coordinates:
+            table.AddColumn(
+                CompositeHeader.parameter(OntologyAnnotation(name="Coordinates")),
+                [CompositeCell.term(OntologyAnnotation(name="; ".join(dict.fromkeys(record.coordinates))))],
+            )
+        return table
+
+    @staticmethod
+    def _location_term(places: list[ModsPlace]) -> OntologyAnnotation:
         # One cell holds one term: the URI is only a valid accession for a single place.
         if len(places) == 1:
             uri = places[0].uri
             # arctrl drops a term accession on RO-Crate export unless the term has a source.
             tsr = "GND" if uri and uri.startswith(_GND_URI_PREFIX) else None
-            term = OntologyAnnotation(name=places[0].label, tan=uri, tsr=tsr)
-        else:
-            term = OntologyAnnotation(name=", ".join(place.label for place in places))
-        table = ArcTable.init("Spatial Sampling")
-        table.AddColumn(
-            CompositeHeader.parameter(OntologyAnnotation(name="Location")),
-            [CompositeCell.term(term)],
-        )
-        return table
+            return OntologyAnnotation(name=places[0].label, tan=uri, tsr=tsr)
+        return OntologyAnnotation(name=", ".join(place.label for place in places))
 
     def _map_assay(self, record: ModsRecord, context: MappingContext) -> ArcAssay:
         title = self._require_title(record)
