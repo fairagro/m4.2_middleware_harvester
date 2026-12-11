@@ -9,8 +9,8 @@ They are not added to keywords: the keyword-comments contract stays for `subject
 ## Several places
 
 An ARC parameter cell holds one term. With one place the cell is the label plus the GND URI as term accession (term
-source `GND` when the authority says so). With several places the cell is the joined labels and carries no accession:
-a joined list of URIs would not be a valid term. Exact duplicate labels are dropped; order follows MODS.
+source `GND` when the authority says so). With several places the cell is the joined labels and carries no accession: a
+joined list of URIs would not be a valid term. Exact duplicate labels are dropped; order follows MODS.
 
 ## Parsing
 

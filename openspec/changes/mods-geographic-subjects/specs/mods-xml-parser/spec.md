@@ -9,7 +9,8 @@ trimmed label and, when present, its `valueURI`, in document order. Empty `geogr
 
 #### Scenario: GND place with URI
 
-- **WHEN** MODS contains `<mods:geographic authority="gnd" valueURI="http://d-nb.info/gnd/4042579-4">Nordsee</mods:geographic>`
+- **WHEN** MODS contains
+  `<mods:geographic authority="gnd" valueURI="http://d-nb.info/gnd/4042579-4">Nordsee</mods:geographic>`
 - **THEN** the record MUST carry the place "Nordsee" with URI `http://d-nb.info/gnd/4042579-4`
 
 #### Scenario: Place without authority
