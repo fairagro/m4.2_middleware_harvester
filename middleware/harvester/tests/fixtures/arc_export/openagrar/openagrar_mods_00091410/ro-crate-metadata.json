@@ -1,0 +1,340 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.2/context",
+    {
+      "Sample": "https://bioschemas.org/Sample",
+      "LabProtocol": "https://bioschemas.org/LabProtocol",
+      "LabProcess": "https://bioschemas.org/LabProcess",
+      "computationalTool": "https://bioschemas.org/properties/computationalTool",
+      "labEquipment": "https://bioschemas.org/properties/labEquipment",
+      "reagent": "https://bioschemas.org/properties/reagent",
+      "intendedUse": "https://bioschemas.org/properties/intendedUse",
+      "executesLabProtocol": "https://bioschemas.org/properties/executesLabProtocol",
+      "parameterValue": "https://bioschemas.org/properties/parameterValue",
+      "columnIndex": "https://w3id.org/ro/terms/arc#columnIndex"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "#Organization_Julius_Kühn-Institute_(JKI),_Institute_for_Application_Techniques_in_Plant_Protection,_Brunswick,_Germany",
+      "@type": "Organization",
+      "name": "Julius Kühn-Institute (JKI), Institute for Application Techniques in Plant Protection, Brunswick, Germany"
+    },
+    {
+      "@id": "#OA_author",
+      "@type": "DefinedTerm",
+      "name": "author"
+    },
+    {
+      "@id": "#Person_Annika_Ehmke",
+      "@type": "Person",
+      "givenName": "Annika",
+      "affiliation": {
+        "@id": "#Organization_Julius_Kühn-Institute_(JKI),_Institute_for_Application_Techniques_in_Plant_Protection,_Brunswick,_Germany"
+      },
+      "familyName": "Ehmke",
+      "jobTitle": {
+        "@id": "#OA_author"
+      },
+      "disambiguatingDescription": "Comment {Name = \"GND\", Value = \"1249433541\"}"
+    },
+    {
+      "@id": "#Organization_Institute_of_Agricultural_Engineering,_Max-Eyth-Straße_6,_Kiel_University,_24118_Kiel,_Germany",
+      "@type": "Organization",
+      "name": "Institute of Agricultural Engineering, Max-Eyth-Straße 6, Kiel University, 24118 Kiel, Germany"
+    },
+    {
+      "@id": "http://orcid.org/0000-0002-9453-6935",
+      "@type": "Person",
+      "givenName": "Andreas",
+      "affiliation": {
+        "@id": "#Organization_Institute_of_Agricultural_Engineering,_Max-Eyth-Straße_6,_Kiel_University,_24118_Kiel,_Germany"
+      },
+      "familyName": "Melfsen",
+      "jobTitle": {
+        "@id": "#OA_author"
+      }
+    },
+    {
+      "@id": "#Person_Karl_Wegener",
+      "@type": "Person",
+      "givenName": "Karl",
+      "affiliation": {
+        "@id": "#Organization_Julius_Kühn-Institute_(JKI),_Institute_for_Application_Techniques_in_Plant_Protection,_Brunswick,_Germany"
+      },
+      "familyName": "Wegener",
+      "jobTitle": {
+        "@id": "#OA_author"
+      },
+      "disambiguatingDescription": "Comment {Name = \"GND\", Value = \"132914891\"}"
+    },
+    {
+      "@id": "http://orcid.org/0000-0001-7369-6561",
+      "@type": "Person",
+      "givenName": "Eberhard",
+      "affiliation": {
+        "@id": "#Organization_Institute_of_Agricultural_Engineering,_Max-Eyth-Straße_6,_Kiel_University,_24118_Kiel,_Germany"
+      },
+      "familyName": "Hartung",
+      "jobTitle": {
+        "@id": "#OA_author"
+      }
+    },
+    {
+      "@id": "URI=https://www.openagrar.de/receive/openagrar_mods_00091410",
+      "@type": "URI",
+      "name": "https://www.openagrar.de/receive/openagrar_mods_00091410"
+    },
+    {
+      "@id": "#Protocol_Measurement",
+      "@type": "LabProtocol"
+    },
+    {
+      "@id": "#Process_A_dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col_Measurement_0",
+      "@type": "LabProcess",
+      "name": "Measurement_0",
+      "object": [],
+      "result": {
+        "@id": "URI=https://www.openagrar.de/receive/openagrar_mods_00091410"
+      },
+      "executesLabProtocol": {
+        "@id": "#Protocol_Measurement"
+      },
+      "disambiguatingDescription": "Comment {Name = \"Datafile Name\", Value = \"Ehmke_data_dermal_exposure.xlsx\"}"
+    },
+    {
+      "@id": "#OA_Data_Repository",
+      "@type": "DefinedTerm",
+      "name": "Data Repository"
+    },
+    {
+      "@id": "#OA_MODS",
+      "@type": "DefinedTerm",
+      "name": "MODS"
+    },
+    {
+      "@id": "#PV_Data_Collection",
+      "@type": "PropertyValue",
+      "name": "Data Collection"
+    },
+    {
+      "@id": "./assays/dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col/",
+      "@type": "Dataset",
+      "additionalType": "Assay",
+      "identifier": "dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col",
+      "hasPart": [],
+      "name": "Dataset about dermal exposure measurements on a life like cow dummy with the collector Tyvek and the fluorescent dye pyranine",
+      "about": {
+        "@id": "#Process_A_dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col_Measurement_0"
+      },
+      "measurementMethod": {
+        "@id": "#OA_Data_Repository"
+      },
+      "measurementTechnique": {
+        "@id": "#OA_MODS"
+      },
+      "variableMeasured": {
+        "@id": "#PV_Data_Collection"
+      }
+    },
+    {
+      "@id": "#Protocol_Spatial_Sampling",
+      "@type": "LabProtocol"
+    },
+    {
+      "@id": "#ParameterValue_Coordinates_10.6445614102995_54.29067207419652",
+      "@type": "PropertyValue",
+      "additionalType": "ParameterValue",
+      "name": "Coordinates",
+      "value": "10.6445614102995 54.29067207419652",
+      "columnIndex": "0"
+    },
+    {
+      "@id": "#Process_S_dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col_Spatial_Sampling_0",
+      "@type": "LabProcess",
+      "name": "Spatial Sampling_0",
+      "object": [],
+      "result": [],
+      "executesLabProtocol": {
+        "@id": "#Protocol_Spatial_Sampling"
+      },
+      "parameterValue": {
+        "@id": "#ParameterValue_Coordinates_10.6445614102995_54.29067207419652"
+      }
+    },
+    {
+      "@id": "./studies/dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col/",
+      "@type": "Dataset",
+      "additionalType": "Study",
+      "identifier": "dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col",
+      "description": "Ammonia emissions from cattle farming can be reduced by using urease inhibitors (UI). A risk assessment is required for the application of UI in practice, which involves exposure data. Fluorometry is the methodology used to measure exposures. The data provide an overview of the study of dermal exposure measurements on a life like cow dummy using the collector Tyvek and the fluorescent dye pyranine. Depending on the worst-case scenario, the cow was covered in regions where exposure is expected. Three different worst-case scenarios (over the cow, passing the cow, and 0 m frontal) were considered, together with two different application techniques (drag hose system and robot dummy). Exposure measurements were taken in a cattle barn under real-life conditions twice in 2022 (in May and August). In May, each scenario was carried out seven times, and five times in August.",
+      "hasPart": {
+        "@id": "./assays/dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col/"
+      },
+      "name": "Dataset about dermal exposure measurements on a life like cow dummy with the collector Tyvek and the fluorescent dye pyranine",
+      "about": {
+        "@id": "#Process_S_dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col_Spatial_Sampling_0"
+      }
+    },
+    {
+      "@id": "10.5073/20231101-103121-0",
+      "@type": "PropertyValue",
+      "name": "DOI",
+      "value": "10.5073/20231101-103121-0",
+      "propertyID": "http://purl.obolibrary.org/obo/OBI_0002110"
+    },
+    {
+      "@id": "#Author_A. Ehmke; A. Melfsen; K. Wegener; E. Hartung",
+      "@type": "Person",
+      "givenName": "A. Ehmke; A. Melfsen; K. Wegener; E. Hartung"
+    },
+    {
+      "@id": "https://doi.org/10.5073/20231101-103121-0",
+      "@type": "ScholarlyArticle",
+      "headline": "Dataset about dermal exposure measurements on a life like cow dummy with the collector Tyvek and the fluorescent dye pyranine",
+      "identifier": {
+        "@id": "10.5073/20231101-103121-0"
+      },
+      "author": {
+        "@id": "#Author_A. Ehmke; A. Melfsen; K. Wegener; E. Hartung"
+      }
+    },
+    {
+      "@id": "#LDComment_Source_URL_https://www.openagrar.de/receive/openagrar_mods_00091410",
+      "@type": "Comment",
+      "name": "Source URL",
+      "text": "https://www.openagrar.de/receive/openagrar_mods_00091410"
+    },
+    {
+      "@id": "#LDComment_Language_en",
+      "@type": "Comment",
+      "name": "Language",
+      "text": "en"
+    },
+    {
+      "@id": "#LDComment_Keywords_dermal_exposures,_fluorescence,_pyranine,_risk_assessment,_Tyvek,_urease_inhibitor",
+      "@type": "Comment",
+      "name": "Keywords",
+      "text": "dermal exposures, fluorescence, pyranine, risk assessment, Tyvek, urease inhibitor"
+    },
+    {
+      "@id": "#LDComment_keyword_[dermal_exposures]_dermal_exposures",
+      "@type": "Comment",
+      "name": "keyword [dermal exposures]",
+      "text": "dermal exposures"
+    },
+    {
+      "@id": "#LDComment_keyword_[fluorescence]_fluorescence",
+      "@type": "Comment",
+      "name": "keyword [fluorescence]",
+      "text": "fluorescence"
+    },
+    {
+      "@id": "#LDComment_keyword_[pyranine]_pyranine",
+      "@type": "Comment",
+      "name": "keyword [pyranine]",
+      "text": "pyranine"
+    },
+    {
+      "@id": "#LDComment_keyword_[risk_assessment]_risk_assessment",
+      "@type": "Comment",
+      "name": "keyword [risk assessment]",
+      "text": "risk assessment"
+    },
+    {
+      "@id": "#LDComment_keyword_[Tyvek]_Tyvek",
+      "@type": "Comment",
+      "name": "keyword [Tyvek]",
+      "text": "Tyvek"
+    },
+    {
+      "@id": "#LDComment_keyword_[urease_inhibitor]_urease_inhibitor",
+      "@type": "Comment",
+      "name": "keyword [urease inhibitor]",
+      "text": "urease inhibitor"
+    },
+    {
+      "@id": "LICENSE",
+      "@type": "CreativeWork",
+      "text": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "additionalType": "Investigation",
+      "identifier": "openagrar_mods_00091410",
+      "creator": [
+        {
+          "@id": "#Person_Annika_Ehmke"
+        },
+        {
+          "@id": "http://orcid.org/0000-0002-9453-6935"
+        },
+        {
+          "@id": "#Person_Karl_Wegener"
+        },
+        {
+          "@id": "http://orcid.org/0000-0001-7369-6561"
+        }
+      ],
+      "dateCreated": "2023-11-01",
+      "datePublished": "2023-11-01",
+      "description": "Ammonia emissions from cattle farming can be reduced by using urease inhibitors (UI). A risk assessment is required for the application of UI in practice, which involves exposure data. Fluorometry is the methodology used to measure exposures. The data provide an overview of the study of dermal exposure measurements on a life like cow dummy using the collector Tyvek and the fluorescent dye pyranine. Depending on the worst-case scenario, the cow was covered in regions where exposure is expected. Three different worst-case scenarios (over the cow, passing the cow, and 0 m frontal) were considered, together with two different application techniques (drag hose system and robot dummy). Exposure measurements were taken in a cattle barn under real-life conditions twice in 2022 (in May and August). In May, each scenario was carried out seven times, and five times in August.",
+      "hasPart": [
+        {
+          "@id": "./assays/dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col/"
+        },
+        {
+          "@id": "./studies/dataset_about_dermal_exposure_measurements_on_a_life_like_cow_dummy_with_the_col/"
+        }
+      ],
+      "name": "Dataset about dermal exposure measurements on a life like cow dummy with the collector Tyvek and the fluorescent dye pyranine",
+      "citation": {
+        "@id": "https://doi.org/10.5073/20231101-103121-0"
+      },
+      "comment": [
+        {
+          "@id": "#LDComment_Source_URL_https://www.openagrar.de/receive/openagrar_mods_00091410"
+        },
+        {
+          "@id": "#LDComment_Language_en"
+        },
+        {
+          "@id": "#LDComment_Keywords_dermal_exposures,_fluorescence,_pyranine,_risk_assessment,_Tyvek,_urease_inhibitor"
+        },
+        {
+          "@id": "#LDComment_keyword_[dermal_exposures]_dermal_exposures"
+        },
+        {
+          "@id": "#LDComment_keyword_[fluorescence]_fluorescence"
+        },
+        {
+          "@id": "#LDComment_keyword_[pyranine]_pyranine"
+        },
+        {
+          "@id": "#LDComment_keyword_[risk_assessment]_risk_assessment"
+        },
+        {
+          "@id": "#LDComment_keyword_[Tyvek]_Tyvek"
+        },
+        {
+          "@id": "#LDComment_keyword_[urease_inhibitor]_urease_inhibitor"
+        }
+      ],
+      "sdDatePublished": "2026-12-11T13:27:20.5503080",
+      "license": {
+        "@id": "LICENSE"
+      }
+    },
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
+      "about": {
+        "@id": "./"
+      }
+    }
+  ]
+}

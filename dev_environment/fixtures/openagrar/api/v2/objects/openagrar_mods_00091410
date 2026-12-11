@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mycoreobject xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="datamodel-mods.xsd" ID="openagrar_mods_00091410" version="2022.06.3-SNAPSHOT" label="openagrar_mods_00091410">
+  <structure>
+    <derobjects class="MCRMetaEnrichedLinkID">
+      <derobject inherited="0" xlink:type="locator" xlink:href="openagrar_derivate_00055924">
+        <order>1</order>
+        <maindoc>Ehmke_data_dermal_exposure.xlsx</maindoc>
+        <classification classid="derivate_types" categid="content" />
+      </derobject>
+    </derobjects>
+  </structure>
+  <metadata>
+    <def.modsContainer class="MCRMetaXML" heritable="false" notinherit="true">
+      <modsContainer inherited="0">
+        <mods:mods xmlns:mods="http://www.loc.gov/mods/v3">
+          <mods:classification generator="mir_genres2marcgt-mycore" authority="marcgt">database</mods:classification>
+          <mods:classification generator="mir_genres2diniPublType-mycore" authorityURI="http://www.mycore.org/classifications/diniPublType" valueURI="http://www.mycore.org/classifications/diniPublType#ResearchData" />
+          <mods:classification generator="mir_genres2diniPublType2022-mycore" authorityURI="http://www.mycore.org/classifications/diniPublType2022" valueURI="http://www.mycore.org/classifications/diniPublType2022#ResearchData" />
+          <mods:classification generator="mir_genres2schemaOrg-mycore" authorityURI="http://schema.org/" valueURI="http://schema.org/Dataset" />
+          <mods:classification generator="typeOfResource2dataciteResType-mycore" authorityURI="http://www.mycore.org/classifications/dataciteResType" valueURI="http://www.mycore.org/classifications/dataciteResType#other" />
+          <mods:classification generator="mir_licenses2dcat_license-mycore" authorityURI="https://www.openagrar.de/classifications/dcat_license" valueURI="https://www.openagrar.de/classifications/dcat_license#cc-by/4.0" />
+          <mods:genre type="intern" authorityURI="https://www.openagrar.de/classifications/genres" valueURI="https://www.openagrar.de/classifications/genres#research_data" />
+          <mods:identifier type="doi">10.5073/20231101-103121-0</mods:identifier>
+          <mods:typeOfResource>mixed material</mods:typeOfResource>
+          <mods:accessCondition type="restriction on access" xlink:href="http://www.mycore.org/classifications/mir_access#unlimited" xlink:type="simple" />
+          <mods:accessCondition type="use and reproduction" xlink:href="http://www.mycore.org/classifications/mir_licenses#cc_by_4.0" xlink:type="simple" />
+          <mods:titleInfo xml:lang="en" xlink:type="simple">
+            <mods:title>Dataset about dermal exposure measurements on a life like cow dummy with the collector Tyvek and the fluorescent dye pyranine</mods:title>
+          </mods:titleInfo>
+          <mods:name type="personal" xlink:type="simple">
+            <mods:role>
+              <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+            </mods:role>
+            <mods:displayForm>Ehmke, Annika</mods:displayForm>
+            <mods:nameIdentifier type="gnd" typeURI="https://d-nb.info/gnd/">1249433541</mods:nameIdentifier>
+            <mods:namePart type="family">Ehmke</mods:namePart>
+            <mods:namePart type="given">Annika</mods:namePart>
+            <mods:affiliation>Julius Kühn-Institute (JKI), Institute for Application Techniques in Plant Protection, Brunswick, Germany</mods:affiliation>
+          </mods:name>
+          <mods:name type="personal" xlink:type="simple">
+            <mods:role>
+              <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+            </mods:role>
+            <mods:displayForm>Melfsen, Andreas</mods:displayForm>
+            <mods:nameIdentifier type="orcid" typeURI="https://orcid.org/">0000-0002-9453-6935</mods:nameIdentifier>
+            <mods:namePart type="family">Melfsen</mods:namePart>
+            <mods:namePart type="given">Andreas</mods:namePart>
+            <mods:affiliation>Institute of Agricultural Engineering, Max-Eyth-Straße 6, Kiel University, 24118 Kiel, Germany</mods:affiliation>
+          </mods:name>
+          <mods:name type="personal" xlink:type="simple">
+            <mods:displayForm>Wegener, Jens Karl</mods:displayForm>
+            <mods:role>
+              <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+            </mods:role>
+            <mods:nameIdentifier type="gnd" typeURI="https://d-nb.info/gnd/">132914891</mods:nameIdentifier>
+            <mods:namePart type="family">Wegener</mods:namePart>
+            <mods:namePart type="given">Jens</mods:namePart>
+            <mods:namePart type="given">Karl</mods:namePart>
+            <mods:affiliation>Julius Kühn-Institute (JKI), Institute for Application Techniques in Plant Protection, Brunswick, Germany</mods:affiliation>
+          </mods:name>
+          <mods:originInfo eventType="creation">
+            <mods:dateCreated encoding="w3cdtf">2022</mods:dateCreated>
+          </mods:originInfo>
+          <mods:language>
+            <mods:languageTerm authority="rfc5646" type="code">en</mods:languageTerm>
+          </mods:language>
+          <mods:classification displayLabel="sdnb" authority="sdnb">630</mods:classification>
+          <mods:subject xlink:type="simple">
+            <mods:topic>dermal exposures</mods:topic>
+            <mods:topic>risk assessment</mods:topic>
+            <mods:topic>Tyvek</mods:topic>
+            <mods:topic>fluorescence</mods:topic>
+            <mods:topic>pyranine</mods:topic>
+            <mods:topic>urease inhibitor</mods:topic>
+            <mods:cartographics>
+              <mods:coordinates>10.6445614102995 54.29067207419652</mods:coordinates>
+            </mods:cartographics>
+          </mods:subject>
+          <mods:abstract altRepGroup="65-ae68-5d2e79bcfbc8" xml:lang="en" contentType="text/xml" altFormat="data:text/xml;charset=UTF-8;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48YWJzdHJhY3QgYWx0UmVwR3JvdXA9IjY1LWFlNjgtNWQyZTc5YmNmYmM4IiB4bWw6bGFuZz0iZW4iPiZsdDtwJmd0O0FtbW9uaWEgZW1pc3Npb25zIGZyb20gY2F0dGxlIGZhcm1pbmcgY2FuIGJlIHJlZHVjZWQgYnkgdXNpbmcgdXJlYXNlIGluaGliaXRvcnMgKFVJKS4gQSByaXNrIGFzc2Vzc21lbnQgaXMgcmVxdWlyZWQgZm9yIHRoZSBhcHBsaWNhdGlvbiBvZiBVSSBpbiBwcmFjdGljZSwgd2hpY2ggaW52b2x2ZXMgZXhwb3N1cmUgZGF0YS4gRmx1b3JvbWV0cnkgaXMgdGhlIG1ldGhvZG9sb2d5IHVzZWQgdG8gbWVhc3VyZSBleHBvc3VyZXMuIFRoZSBkYXRhIHByb3ZpZGUgYW4gb3ZlcnZpZXcgb2YgdGhlIHN0dWR5IG9mIGRlcm1hbCBleHBvc3VyZSBtZWFzdXJlbWVudHMgb24gYSBsaWZlIGxpa2UgY293IGR1bW15IHVzaW5nIHRoZSBjb2xsZWN0b3IgVHl2ZWsgYW5kIHRoZSBmbHVvcmVzY2VudCBkeWUgcHlyYW5pbmUuIERlcGVuZGluZyBvbiB0aGUgd29yc3QtY2FzZSBzY2VuYXJpbywgdGhlIGNvdyB3YXMgY292ZXJlZCBpbiByZWdpb25zIHdoZXJlIGV4cG9zdXJlIGlzIGV4cGVjdGVkLiBUaHJlZSBkaWZmZXJlbnQgd29yc3QtY2FzZSBzY2VuYXJpb3MgKG92ZXIgdGhlIGNvdywgcGFzc2luZyB0aGUgY293LCBhbmQgMCBtIGZyb250YWwpIHdlcmUgY29uc2lkZXJlZCwgdG9nZXRoZXIgd2l0aCB0d28gZGlmZmVyZW50IGFwcGxpY2F0aW9uIHRlY2huaXF1ZXMgKGRyYWcgaG9zZSBzeXN0ZW0gYW5kIHJvYm90IGR1bW15KS4gRXhwb3N1cmUgbWVhc3VyZW1lbnRzIHdlcmUgdGFrZW4gaW4gYSBjYXR0bGUgYmFybiB1bmRlciByZWFsLWxpZmUgY29uZGl0aW9ucyB0d2ljZSBpbiAyMDIyIChpbiBNYXkgYW5kIEF1Z3VzdCkuIEluIE1heSwgZWFjaCBzY2VuYXJpbyB3YXMgY2FycmllZCBvdXQgc2V2ZW4gdGltZXMsIGFuZCBmaXZlIHRpbWVzIGluIEF1Z3VzdC4mbHQ7L3AmZ3Q7PC9hYnN0cmFjdD4" xlink:type="simple" />
+          <mods:abstract altRepGroup="65-ae68-5d2e79bcfbc8" xml:lang="en" xlink:type="simple">Ammonia emissions from cattle farming can be reduced by using urease inhibitors (UI). A risk assessment is required for the application of UI in practice, which involves exposure data. Fluorometry is the methodology used to measure exposures. The data provide an overview of the study of dermal exposure measurements on a life like cow dummy using the collector Tyvek and the fluorescent dye pyranine. Depending on the worst-case scenario, the cow was covered in regions where exposure is expected. Three different worst-case scenarios (over the cow, passing the cow, and 0 m frontal) were considered, together with two different application techniques (drag hose system and robot dummy). Exposure measurements were taken in a cattle barn under real-life conditions twice in 2022 (in May and August). In May, each scenario was carried out seven times, and five times in August.</mods:abstract>
+          <mods:name type="personal" xlink:type="simple">
+            <mods:role>
+              <mods:roleTerm authority="marcrelator" type="code">aut</mods:roleTerm>
+            </mods:role>
+            <mods:displayForm>Hartung, Eberhard</mods:displayForm>
+            <mods:nameIdentifier type="orcid" typeURI="https://orcid.org/">0000-0001-7369-6561</mods:nameIdentifier>
+            <mods:namePart type="family">Hartung</mods:namePart>
+            <mods:namePart type="given">Eberhard</mods:namePart>
+            <mods:affiliation>Institute of Agricultural Engineering, Max-Eyth-Straße 6, Kiel University, 24118 Kiel, Germany</mods:affiliation>
+          </mods:name>
+          <mods:originInfo eventType="publication">
+            <mods:dateIssued encoding="w3cdtf">2023-11-01</mods:dateIssued>
+            <mods:publisher>OpenAgrar Repository</mods:publisher>
+          </mods:originInfo>
+          <mods:originInfo eventType="publication_online">
+            <mods:dateIssued encoding="w3cdtf">2023-11-01</mods:dateIssued>
+          </mods:originInfo>
+          <mods:extension type="characteristics">
+            <chars refereed="no" />
+          </mods:extension>
+          <mods:name ID="N10086-14758" type="corporate" authorityURI="https://www.openagrar.de/classifications/institutes" valueURI="https://www.openagrar.de/classifications/institutes#jki_at" xlink:type="simple">
+            <mods:role>
+              <mods:roleTerm authority="marcrelator" type="code">his</mods:roleTerm>
+            </mods:role>
+          </mods:name>
+        </mods:mods>
+      </modsContainer>
+    </def.modsContainer>
+  </metadata>
+  <service>
+    <servdates class="MCRMetaISO8601Date">
+      <servdate type="createdate" inherited="0">2023-11-01T09:31:21.823Z</servdate>
+      <servdate type="modifydate" inherited="0">2026-10-18T00:47:24.873Z</servdate>
+    </servdates>
+    <servflags class="MCRMetaLangText">
+      <servflag type="createdby" inherited="0" form="plain">ustahl</servflag>
+      <servflag type="MyCoRe-PI" inherited="0" form="plain">{"identifier":"10.5073/20231101-103121-0","type":"doi","additional":"","service":"DataciteJKI","created":"2023-11-01T09:44:57.216Z","registrationStarted":"2023-11-01T11:59:52.339Z","registered":"2023-11-01T12:00:52.650Z"}</servflag>
+      <servflag type="modifiedby" inherited="0" form="plain">administrator</servflag>
+    </servflags>
+    <servstates class="MCRMetaClassification">
+      <servstate inherited="0" classid="state" categid="published" />
+    </servstates>
+  </service>
+</mycoreobject>

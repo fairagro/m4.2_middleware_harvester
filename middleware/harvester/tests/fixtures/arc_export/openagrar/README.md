@@ -20,3 +20,5 @@ The local `openagrar-fixture` HTTP stand-in and PoW-gated HTML/Solr Schema.org p
   corporate name in source, many keywords, license, abstract, derivate datafile name, EN
 - `openagrar_mods_00050000/`: no DOI (Investigation id = MyCoRe object id); features: DE language, dual corporate names
   in source, personal + affiliation (no ORCID), license, derivate datafile name, no keywords/abstract
+- `openagrar_mods_00091410/`: coordinates only: `mods:cartographics/mods:coordinates` becomes `Spatial Sampling`
+  `Coordinates` (`10.6445614102995 54.29067207419652`, verbatim), no `geographic` subject, so no `Location`
