@@ -359,3 +359,19 @@ def test_mods_coordinates_without_places_have_no_location_column() -> None:
     arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
 
     assert list(_spatial_sampling_terms(arc)) == ["Parameter [Coordinates]"]
+
+
+def test_mods_place_and_coordinates_share_one_spatial_sampling_table() -> None:
+    record = ModsRecord(
+        object_id="fixture_mods_geo",
+        title="Place and coordinates",
+        places=[ModsPlace(label="Nordsee", uri="http://d-nb.info/gnd/4042579-4")],
+        coordinates=["10.6445614102995 54.29067207419652"],
+    )
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    assert _spatial_sampling_terms(arc) == {
+        "Parameter [Location]": "Nordsee",
+        "Parameter [Coordinates]": "10.6445614102995 54.29067207419652",
+    }
