@@ -12,7 +12,7 @@ from mapper_test_helpers import assay_output_uri, comment_text
 from middleware.parsing.parser.mods_xml import ModsXmlParser
 from middleware.payload.mapping_context import MappingContext
 from middleware.payload.mods.mapper import ModsMapper
-from middleware.payload.mods.models import ModsName, ModsRecord
+from middleware.payload.mods.models import ModsName, ModsPlace, ModsRecord
 from middleware.payload.placeholders import PlaceholderConfig
 
 _FIXTURE_OBJECT = (
@@ -255,3 +255,53 @@ def test_mods_keywords_data_collection_invents_no_source_or_sample() -> None:
     assert "#Sample_" not in arc_json
     assert '"keyword [barley]"' in arc_json
     assert '"keyword [drought]"' in arc_json
+
+
+def _location_term(arc: ARC) -> tuple[str, str | None]:
+    """Return (name, accession) of the single ``Location`` cell in the ``Spatial Sampling`` study table."""
+    tables = [t for study in arc.Studies for t in study.Tables if t.Name == "Spatial Sampling"]
+    assert len(tables) == 1
+    table = tables[0]
+    assert table.TryGetInputColumn() is None
+    assert table.TryGetOutputColumn() is None
+    assert table.ColumnCount == 1
+    column = table.GetColumn(0)
+    assert str(column.header) == "Parameter [Location]"
+    term = column.cells[0].AsTerm
+    return term.Name, term.TermAccessionNumber
+
+
+def _record_with_places(*places: ModsPlace) -> ModsRecord:
+    return ModsRecord(object_id="fixture_mods_geo", title="Geo dataset", places=list(places))
+
+
+def test_mods_single_gnd_place_becomes_location_with_uri() -> None:
+    record = _record_with_places(ModsPlace(label="Nordsee", uri="http://d-nb.info/gnd/4042579-4"))
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    assert _location_term(arc) == ("Nordsee", "http://d-nb.info/gnd/4042579-4")
+
+
+def test_mods_single_place_without_uri_becomes_label_only_location() -> None:
+    record = _record_with_places(ModsPlace(label="Karlsruhe, Germany"))
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    name, accession = _location_term(arc)
+    assert name == "Karlsruhe, Germany"
+    assert not accession
+
+
+def test_mods_several_places_are_joined_deduplicated_without_uri() -> None:
+    record = _record_with_places(
+        ModsPlace(label="Deutschland", uri="http://d-nb.info/gnd/4011882-4"),
+        ModsPlace(label="Braunschweig", uri="http://d-nb.info/gnd/4008016-3"),
+        ModsPlace(label="Deutschland", uri="http://d-nb.info/gnd/4011882-4"),
+    )
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    name, accession = _location_term(arc)
+    assert name == "Deutschland, Braunschweig"
+    assert not accession

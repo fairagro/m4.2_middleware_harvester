@@ -18,6 +18,13 @@ class ModsName(BaseModel):
     name_type: str | None = None
 
 
+class ModsPlace(BaseModel):
+    """Geographic subject from ``mods:subject/mods:geographic``."""
+
+    label: str
+    uri: str | None = None
+
+
 class ModsRecord(BaseModel):
     """Parsed MODS metadata ready for ARC mapping."""
 
@@ -31,4 +38,5 @@ class ModsRecord(BaseModel):
     language: str | None = None
     names: list[ModsName] = Field(default_factory=list)
     keywords: list[str] = Field(default_factory=list)
+    places: list[ModsPlace] = Field(default_factory=list)
     datafile_names: list[str] = Field(default_factory=list)
