@@ -391,3 +391,12 @@ def test_mods_several_coordinates_are_deduplicated_and_joined_in_order() -> None
     arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
 
     assert _spatial_sampling_terms(arc)["Parameter [Coordinates]"] == "10.6445614102995 54.29067207419652; 9.9 52.1"
+
+
+def test_mods_places_without_coordinates_have_no_coordinates_column() -> None:
+    record = _record_with_places(ModsPlace(label="Nordsee", uri="http://d-nb.info/gnd/4042579-4"))
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    assert list(_spatial_sampling_terms(arc)) == ["Parameter [Location]"]
+    assert "Coordinates" not in str(arc.ToROCrateJsonString())
