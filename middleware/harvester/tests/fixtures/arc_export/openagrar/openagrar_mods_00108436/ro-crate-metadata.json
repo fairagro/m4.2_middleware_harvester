@@ -144,6 +144,32 @@
       }
     },
     {
+      "@id": "#Protocol_Spatial_Sampling",
+      "@type": "LabProtocol"
+    },
+    {
+      "@id": "#ParameterValue_Location_Deutschland",
+      "@type": "PropertyValue",
+      "additionalType": "ParameterValue",
+      "name": "Location",
+      "value": "Deutschland",
+      "valueReference": "http://d-nb.info/gnd/4011882-4",
+      "columnIndex": "0"
+    },
+    {
+      "@id": "#Process_S_r_usle_c_factor_datasets_for_germany_Spatial_Sampling_0",
+      "@type": "LabProcess",
+      "name": "Spatial Sampling_0",
+      "object": [],
+      "result": [],
+      "executesLabProtocol": {
+        "@id": "#Protocol_Spatial_Sampling"
+      },
+      "parameterValue": {
+        "@id": "#ParameterValue_Location_Deutschland"
+      }
+    },
+    {
       "@id": "./studies/r_usle_c_factor_datasets_for_germany/",
       "@type": "Dataset",
       "additionalType": "Study",
@@ -152,7 +178,10 @@
       "hasPart": {
         "@id": "./assays/r_usle_c_factor_datasets_for_germany/"
       },
-      "name": "(R)USLE C Factor Datasets for Germany"
+      "name": "(R)USLE C Factor Datasets for Germany",
+      "about": {
+        "@id": "#Process_S_r_usle_c_factor_datasets_for_germany_Spatial_Sampling_0"
+      }
     },
     {
       "@id": "10.5281/zenodo.13951344",

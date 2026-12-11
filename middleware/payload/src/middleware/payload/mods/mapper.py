@@ -30,7 +30,7 @@ from middleware.payload.keyword_comments import add_keyword_comments
 from middleware.payload.kinds import PayloadKind
 from middleware.payload.mapper_config import MapperConfig, MapperType
 from middleware.payload.mapping_context import MappingContext
-from middleware.payload.mods.models import ModsName, ModsRecord
+from middleware.payload.mods.models import ModsName, ModsPlace, ModsRecord
 from middleware.payload.parsed_payload import ParsedPayload
 from middleware.payload.person_contacts import (
     add_contact,
@@ -43,6 +43,7 @@ from middleware.payload.placeholders import PlaceholderConfig
 
 _AUTHOR_ROLE_CODES = frozenset({"aut", "author", "cre", "creator"})
 _CONTRIBUTOR_ROLE_CODES = frozenset({"ctb", "contributor"})
+_GND_URI_PREFIX = "http://d-nb.info/gnd/"
 
 # MyCoRe MIR licence classification anchors → Creative Commons deed URLs.
 _MIR_LICENSE_URLS: dict[str, str] = {
@@ -119,7 +120,34 @@ class ModsMapper(DataMapper[MappingContext]):
             title=title,
             description=record.abstract,
         )
+        spatial = self._create_spatial_sampling_table(record)
+        if spatial is not None:
+            study.AddTable(spatial)
         return study
+
+    @staticmethod
+    def _create_spatial_sampling_table(record: ModsRecord) -> ArcTable | None:
+        """``Spatial Sampling`` / ``Location`` from MODS geographic subjects (same target as Regal)."""
+        places: list[ModsPlace] = []
+        for place in record.places:
+            if place.label not in {existing.label for existing in places}:
+                places.append(place)
+        if not places:
+            return None
+        # One cell holds one term: the URI is only a valid accession for a single place.
+        if len(places) == 1:
+            uri = places[0].uri
+            # arctrl drops a term accession on RO-Crate export unless the term has a source.
+            tsr = "GND" if uri and uri.startswith(_GND_URI_PREFIX) else None
+            term = OntologyAnnotation(name=places[0].label, tan=uri, tsr=tsr)
+        else:
+            term = OntologyAnnotation(name=", ".join(place.label for place in places))
+        table = ArcTable.init("Spatial Sampling")
+        table.AddColumn(
+            CompositeHeader.parameter(OntologyAnnotation(name="Location")),
+            [CompositeCell.term(term)],
+        )
+        return table
 
     def _map_assay(self, record: ModsRecord, context: MappingContext) -> ArcAssay:
         title = self._require_title(record)
