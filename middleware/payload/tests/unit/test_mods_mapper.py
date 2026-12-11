@@ -305,3 +305,25 @@ def test_mods_several_places_are_joined_deduplicated_without_uri() -> None:
     name, accession = _location_term(arc)
     assert name == "Deutschland, Braunschweig"
     assert not accession
+
+
+def test_mods_without_places_has_no_spatial_sampling_table() -> None:
+    record = ModsRecord(object_id="fixture_mods_geo", title="No places", keywords=["barley"])
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    assert [t.Name for study in arc.Studies for t in study.Tables] == []
+    assert "Spatial Sampling" not in str(arc.ToROCrateJsonString())
+
+
+def test_mods_gnd_place_keeps_its_uri_in_the_ro_crate_export() -> None:
+    """Arctrl drops a term accession on export unless the term has a source, so GND URIs get ``GND``."""
+    record = _record_with_places(ModsPlace(label="Nordsee", uri="http://d-nb.info/gnd/4042579-4"))
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    graph = json.loads(str(arc.ToROCrateJsonString()))["@graph"]
+    locations = [node for node in graph if node.get("name") == "Location"]
+    assert len(locations) == 1
+    assert locations[0]["value"] == "Nordsee"
+    assert locations[0]["valueReference"] == "http://d-nb.info/gnd/4042579-4"

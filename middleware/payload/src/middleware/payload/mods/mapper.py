@@ -43,6 +43,7 @@ from middleware.payload.placeholders import PlaceholderConfig
 
 _AUTHOR_ROLE_CODES = frozenset({"aut", "author", "cre", "creator"})
 _CONTRIBUTOR_ROLE_CODES = frozenset({"ctb", "contributor"})
+_GND_URI_PREFIX = "http://d-nb.info/gnd/"
 
 # MyCoRe MIR licence classification anchors → Creative Commons deed URLs.
 _MIR_LICENSE_URLS: dict[str, str] = {
@@ -135,7 +136,10 @@ class ModsMapper(DataMapper[MappingContext]):
             return None
         # One cell holds one term: the URI is only a valid accession for a single place.
         if len(places) == 1:
-            term = OntologyAnnotation(name=places[0].label, tan=places[0].uri)
+            uri = places[0].uri
+            # arctrl drops a term accession on RO-Crate export unless the term has a source.
+            tsr = "GND" if uri and uri.startswith(_GND_URI_PREFIX) else None
+            term = OntologyAnnotation(name=places[0].label, tan=uri, tsr=tsr)
         else:
             term = OntologyAnnotation(name=", ".join(place.label for place in places))
         table = ArcTable.init("Spatial Sampling")
