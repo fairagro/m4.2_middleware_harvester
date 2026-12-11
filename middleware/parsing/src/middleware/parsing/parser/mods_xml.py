@@ -13,7 +13,7 @@ from middleware.parsing.parser.parser import PayloadParser
 from middleware.parsing.parser_type import ParserType
 from middleware.parsing.xml_hardening import HARDENED_XML_PARSER
 from middleware.payload.kinds import PayloadKind
-from middleware.payload.mods.models import ModsName, ModsRecord
+from middleware.payload.mods.models import ModsName, ModsPlace, ModsRecord
 from middleware.payload.parsed_payload import ParsedPayload
 
 _MODS_NS = "http://www.loc.gov/mods/v3"
@@ -85,6 +85,7 @@ class ModsXmlParser(PayloadParser):
             language=self._language(mods_root),
             names=self._names(mods_root),
             keywords=self._keywords(mods_root),
+            places=self._places(mods_root),
             datafile_names=self._datafile_names(root),
         )
 
@@ -239,6 +240,18 @@ class ModsXmlParser(PayloadParser):
                 if text:
                     keywords.append(text)
         return keywords
+
+    @classmethod
+    def _places(cls, mods: lxml.etree._Element) -> list[ModsPlace]:
+        places: list[ModsPlace] = []
+        for subject in mods.findall(f"{{{_MODS_NS}}}subject"):
+            for geographic in subject.findall(f"{{{_MODS_NS}}}geographic"):
+                label = cls._text(geographic)
+                if not label:
+                    continue
+                uri = (geographic.get("valueURI") or "").strip() or None
+                places.append(ModsPlace(label=label, uri=uri))
+        return places
 
     @classmethod
     def _datafile_names(cls, root: lxml.etree._Element) -> list[str]:

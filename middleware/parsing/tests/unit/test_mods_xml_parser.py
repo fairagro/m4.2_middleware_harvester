@@ -190,3 +190,28 @@ def test_mods_xml_parser_fetches_url() -> None:
 
     record = asyncio.run(run())
     assert record.title == "Example MODS Title"
+
+
+def test_mods_xml_parser_extracts_geographic_subjects() -> None:
+    xml = b"""<?xml version="1.0"?>
+<mycoreobject ID="geo">
+  <metadata>
+    <mods:mods xmlns:mods="http://www.loc.gov/mods/v3">
+      <mods:titleInfo><mods:title>Geo Title</mods:title></mods:titleInfo>
+      <mods:subject>
+        <mods:geographic authority="gnd" valueURI="http://d-nb.info/gnd/4042579-4">  Nordsee </mods:geographic>
+        <mods:geographic>Karlsruhe, Germany</mods:geographic>
+        <mods:geographic>   </mods:geographic>
+        <mods:topic>barley</mods:topic>
+      </mods:subject>
+    </mods:mods>
+  </metadata>
+</mycoreobject>
+"""
+    record = ModsXmlParser().parse_object_xml(xml, discovery_identifier="geo")
+
+    assert [(p.label, p.uri) for p in record.places] == [
+        ("Nordsee", "http://d-nb.info/gnd/4042579-4"),
+        ("Karlsruhe, Germany", None),
+    ]
+    assert record.keywords == ["barley"]
