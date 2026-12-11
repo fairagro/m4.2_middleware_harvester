@@ -347,3 +347,15 @@ def test_mods_single_coordinates_value_becomes_verbatim_coordinates_parameter() 
     arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
 
     assert _spatial_sampling_terms(arc)["Parameter [Coordinates]"] == "10.6445614102995 54.29067207419652"
+
+
+def test_mods_coordinates_without_places_have_no_location_column() -> None:
+    record = ModsRecord(
+        object_id="fixture_mods_geo",
+        title="Coordinates only",
+        coordinates=["10.6445614102995 54.29067207419652"],
+    )
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    assert list(_spatial_sampling_terms(arc)) == ["Parameter [Coordinates]"]

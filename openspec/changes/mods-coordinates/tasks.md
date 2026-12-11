@@ -4,7 +4,7 @@
 
 - [x] 1.1 T1: parser — `subject/cartographics/coordinates` → trimmed values, empty skipped
 - [x] 1.2 T2: one coordinates value → `Spatial Sampling` `Coordinates` verbatim
-- [ ] 1.3 T3: coordinates only → table with only `Coordinates`
+- [x] 1.3 T3: coordinates only → table with only `Coordinates`
 - [ ] 1.4 T4: place + coordinates → one table with `Location` and `Coordinates`
 - [ ] 1.5 T5: several values + an exact duplicate → de-duplicated, joined by "; "
 - [ ] 1.6 T6: no coordinates → no `Coordinates` column
