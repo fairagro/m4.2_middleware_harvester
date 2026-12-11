@@ -5,7 +5,7 @@
 #547: OpenAgrar publishes geographic subjects for many research datasets (34 of 74 sampled, 2026-10-28), mostly GND
 place names such as Deutschland, Nordsee or Ostsee, but only in MODS (`mods:subject/mods:geographic`). The `mods_xml`
 parser reads only `subject/topic`, so these places never reach the ARC. The shipped fixture `openagrar_mods_00108436`
-has Deutschland and Braunschweig (GND) and its ARC has neither.
+has the GND place Deutschland and its ARC does not.
 
 ## What Changes
 

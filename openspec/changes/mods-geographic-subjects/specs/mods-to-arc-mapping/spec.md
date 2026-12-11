@@ -15,7 +15,8 @@ input or output (#353). A record without geographic subjects MUST NOT get a `Spa
 
 - **WHEN** a record has the single place "Nordsee" with URI `http://d-nb.info/gnd/4042579-4`
 - **THEN** the ARC MUST have a `Spatial Sampling` table whose `Location` term is "Nordsee" with accession
-  `http://d-nb.info/gnd/4042579-4`
+  `http://d-nb.info/gnd/4042579-4` and term source `GND`, and the
+  exported RO-Crate MUST carry the URI as `valueReference` (arctrl drops an accession that has no term source)
 
 #### Scenario: Place without URI
 
@@ -35,4 +36,4 @@ input or output (#353). A record without geographic subjects MUST NOT get a `Spa
 #### Scenario: OpenAgrar fixture
 
 - **WHEN** the fixture `openagrar_mods_00108436` is harvested and exported
-- **THEN** its ARC MUST carry `Location` = "Deutschland, Braunschweig"
+- **THEN** its ARC MUST carry `Location` = "Deutschland" with accession `http://d-nb.info/gnd/4011882-4`
