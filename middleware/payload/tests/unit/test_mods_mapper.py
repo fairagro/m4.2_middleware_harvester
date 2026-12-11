@@ -375,3 +375,19 @@ def test_mods_place_and_coordinates_share_one_spatial_sampling_table() -> None:
         "Parameter [Location]": "Nordsee",
         "Parameter [Coordinates]": "10.6445614102995 54.29067207419652",
     }
+
+
+def test_mods_several_coordinates_are_deduplicated_and_joined_in_order() -> None:
+    record = ModsRecord(
+        object_id="fixture_mods_geo",
+        title="Several coordinates",
+        coordinates=[
+            "10.6445614102995 54.29067207419652",
+            "9.9 52.1",
+            "10.6445614102995 54.29067207419652",
+        ],
+    )
+
+    arc = ModsMapper(PlaceholderConfig()).map_record(record, MappingContext(harvest_source_id="fixture_mods_geo"))
+
+    assert _spatial_sampling_terms(arc)["Parameter [Coordinates]"] == "10.6445614102995 54.29067207419652; 9.9 52.1"
