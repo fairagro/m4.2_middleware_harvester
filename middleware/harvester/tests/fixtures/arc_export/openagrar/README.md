@@ -13,7 +13,8 @@ Generated via live OpenAgrar MyCoRe REST (`https://www.openagrar.de/api/v2/objec
 The local `openagrar-fixture` HTTP stand-in and PoW-gated HTML/Solr Schema.org path do **not** satisfy this suite.
 
 - `openagrar_mods_00110150/`: DOI `10.5073/20250926-163035-0`; features: multi-Person (given/family) + ORCID +
-  affiliation, corporate name in source, keywords, CC-BY license, abstract, derivate datafile name, EN
+  affiliation, corporate name in source, keywords, CC-BY license, abstract, derivate datafile name, geographic subject (Braunschweig, GND 4008065-1) becomes
+  `Spatial Sampling` `Location`, EN
 - `openagrar_mods_00108436/`: DOI `10.5281/zenodo.13951344`; features: larger multi-Person ORCID set + affiliation,
   corporate name in source, keywords, license, abstract, derivate datafile name, EN
 - `openagrar_mods_00105000/`: DOI `10.1094/PBIOMES-05-24-0054-R`; features: multi-Person with affiliation (no ORCID),

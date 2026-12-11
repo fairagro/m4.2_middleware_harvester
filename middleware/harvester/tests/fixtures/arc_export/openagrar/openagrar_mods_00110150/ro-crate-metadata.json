@@ -114,6 +114,32 @@
       }
     },
     {
+      "@id": "#Protocol_Spatial_Sampling",
+      "@type": "LabProtocol"
+    },
+    {
+      "@id": "#ParameterValue_Location_Braunschweig",
+      "@type": "PropertyValue",
+      "additionalType": "ParameterValue",
+      "name": "Location",
+      "value": "Braunschweig",
+      "valueReference": "http://d-nb.info/gnd/4008065-1",
+      "columnIndex": "0"
+    },
+    {
+      "@id": "#Process_S_trap_nest_and_laboratory_experiment_data_used_to_investigate_pith_diameter_prefe_Spatial_Sampling_0",
+      "@type": "LabProcess",
+      "name": "Spatial Sampling_0",
+      "object": [],
+      "result": [],
+      "executesLabProtocol": {
+        "@id": "#Protocol_Spatial_Sampling"
+      },
+      "parameterValue": {
+        "@id": "#ParameterValue_Location_Braunschweig"
+      }
+    },
+    {
       "@id": "./studies/trap_nest_and_laboratory_experiment_data_used_to_investigate_pith_diameter_prefe/",
       "@type": "Dataset",
       "additionalType": "Study",
@@ -122,7 +148,10 @@
       "hasPart": {
         "@id": "./assays/trap_nest_and_laboratory_experiment_data_used_to_investigate_pith_diameter_prefe/"
       },
-      "name": "Trap nest and laboratory experiment data used to investigate pith diameter preferences of the digger wasp Pemphredon lethifer"
+      "name": "Trap nest and laboratory experiment data used to investigate pith diameter preferences of the digger wasp Pemphredon lethifer",
+      "about": {
+        "@id": "#Process_S_trap_nest_and_laboratory_experiment_data_used_to_investigate_pith_diameter_prefe_Spatial_Sampling_0"
+      }
     },
     {
       "@id": "10.5073/20250926-163035-0",
@@ -254,7 +283,7 @@
           "@id": "#LDComment_keyword_[trap_nest]_trap_nest"
         }
       ],
-      "sdDatePublished": "2026-12-08T18:03:37.1729320",
+      "sdDatePublished": "2026-12-11T14:13:37.9814230",
       "license": {
         "@id": "LICENSE"
       }
