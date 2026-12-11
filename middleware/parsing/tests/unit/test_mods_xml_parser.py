@@ -215,3 +215,27 @@ def test_mods_xml_parser_extracts_geographic_subjects() -> None:
         ("Karlsruhe, Germany", None),
     ]
     assert record.keywords == ["barley"]
+
+
+def test_mods_xml_parser_extracts_cartographic_coordinates() -> None:
+    xml = b"""<?xml version="1.0"?>
+<mycoreobject ID="carto">
+  <metadata>
+    <mods:mods xmlns:mods="http://www.loc.gov/mods/v3">
+      <mods:titleInfo><mods:title>Carto Title</mods:title></mods:titleInfo>
+      <mods:subject>
+        <mods:cartographics>
+          <mods:coordinates> 10.6445614102995 54.29067207419652 </mods:coordinates>
+        </mods:cartographics>
+      </mods:subject>
+      <mods:subject>
+        <mods:cartographics><mods:coordinates>   </mods:coordinates></mods:cartographics>
+        <mods:cartographics><mods:coordinates/></mods:cartographics>
+      </mods:subject>
+    </mods:mods>
+  </metadata>
+</mycoreobject>
+"""
+    record = ModsXmlParser().parse_object_xml(xml, discovery_identifier="carto")
+
+    assert record.coordinates == ["10.6445614102995 54.29067207419652"]
