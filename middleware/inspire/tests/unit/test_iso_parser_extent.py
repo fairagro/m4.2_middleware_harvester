@@ -5,11 +5,12 @@ They parse hand-written XML through the real OWSLib ``MD_Metadata`` (a mock iden
 hide the missing ``bbox`` attribute OWSLib leaves out when ``gmd:extent`` is absent).
 """
 
-from lxml import etree
+from lxml import etree  # type: ignore[import-untyped]
 from owslib.iso import MD_Metadata  # type: ignore[import-untyped]
 
 from middleware.inspire.config import IsoParserConfig
 from middleware.inspire.iso_parser import IsoParser
+from middleware.payload.inspire.models import InspireRecord
 from middleware.payload.inspire.value_bounds import ValueBounds
 from middleware.payload.placeholders import PlaceholderConfig
 
@@ -48,7 +49,7 @@ def _parser() -> IsoParser:
     return IsoParser(IsoParserConfig(value_bounds=ValueBounds(), placeholders=PlaceholderConfig()))
 
 
-def _parse(extent: str = ""):  # noqa: ANN202
+def _parse(extent: str = "") -> InspireRecord:
     xml = etree.fromstring(_ISO_TEMPLATE.format(extent=extent).encode())  # noqa: S320
     return _parser().parse_record(MD_Metadata(xml), "uuid-no-extent")
 
