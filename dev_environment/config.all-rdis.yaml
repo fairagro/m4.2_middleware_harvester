@@ -12,12 +12,11 @@
 log_level: INFO
 
 repositories:
-  # INSPIRE/CSW.
-  # NOTE: config.yaml still points at repository-staging.dataservice.zalf.de,
-  # which no longer resolves. repository-e is the working host.
+  # INSPIRE/CSW: ZALF test catalogue (repository-e / repository-staging no
+  # longer resolve).
   - rdi: "bonares"
     inspire:
-      csw_url: "https://repository-e.dataservice.zalf.de/catalogue/csw"
+      csw_url: "https://repository.test.dataservice.zalf.de/catalogue/csw"
       # Placeholder text this RDI writes instead of leaving an optional field
       # empty (#413). Nothing counts as a placeholder unless listed here.
       placeholders:
