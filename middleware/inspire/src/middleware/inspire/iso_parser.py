@@ -247,8 +247,9 @@ class IsoParser:
     def _extract_spatial_extent(self, iso: MD_Metadata) -> list[float] | None:
         """Extract spatial extent from ISO record."""
         identification = self._extract_identification(iso)
-        if identification and identification.bbox:
-            bbox = identification.bbox
+        # OWSLib only sets ``bbox`` when the record has a ``gmd:extent``.
+        bbox = getattr(identification, "bbox", None)
+        if bbox:
             if bbox and all(hasattr(bbox, attr) for attr in ["minx", "miny", "maxx", "maxy"]):
                 try:
                     minx = getattr(bbox, "minx", None)
