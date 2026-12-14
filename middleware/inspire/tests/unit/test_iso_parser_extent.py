@@ -58,3 +58,10 @@ def test_record_without_extent_has_no_spatial_extent() -> None:
     record = _parse()
 
     assert record.spatial_extent is None
+
+
+def test_record_with_extent_keeps_bounding_box() -> None:
+    """A record with a bounding box still yields west, south, east, north."""
+    record = _parse(_EXTENT)
+
+    assert record.spatial_extent == [10.5, 50.5, 12.5, 52.5]
