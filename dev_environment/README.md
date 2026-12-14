@@ -78,9 +78,10 @@ key for one of the recipients in [`.sops.yaml`](../.sops.yaml). Without those, u
 
 `config.all-rdis.yaml` lists every RDI that can currently be harvested — bonares (INSPIRE/CSW), e!DAL, publisso, SRADI,
 PlabiPD, and PhenoRoam — plus the OpenAgrar fixture. It points at the mock API, so it can be run from source against all
-of them without credentials. Note it uses `repository-e.dataservice.zalf.de` for bonares: the `repository-staging...`
-host in `config.yaml` no longer resolves. Sitemap / Solr / Regal / DCAT / PubPlant sources use `generic:` (migration
-from the removed `linked_data:` key: [`docs/linked_data_to_generic.md`](../docs/linked_data_to_generic.md)).
+of them without credentials. Bonares uses ZALF's test catalogue `repository.test.dataservice.zalf.de` (the older
+`repository-e` and `repository-staging` hosts no longer resolve). Sitemap / Solr / Regal / DCAT / PubPlant sources use
+`generic:` (migration from the removed `linked_data:` key:
+[`docs/linked_data_to_generic.md`](../docs/linked_data_to_generic.md)).
 
 Real OpenAgrar is commented out there. Every path the harvester uses — record pages, `servlets/solr/select`, and the
 `sitemap_google.xml` in `robots.txt` — redirects to a proof-of-work challenge, so it cannot be harvested. Tracked in

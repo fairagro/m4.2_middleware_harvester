@@ -3,7 +3,7 @@ log_level: DEBUG
 repositories:
   - rdi: "bonares"
     inspire:
-      csw_url: "https://repository-e.dataservice.zalf.de/catalogue/csw"
+      csw_url: "https://repository.test.dataservice.zalf.de/catalogue/csw"
       # csw_url: https://stable.demo.geonode.org/catalogue/csw
       cql_query: ~
       xml_query: ~
