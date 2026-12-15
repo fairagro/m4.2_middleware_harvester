@@ -1,0 +1,249 @@
+{
+  "@context": "http://schema.org",
+  "@type": "Dataset",
+  "http://purl.org/dc/terms/conformsTo": {
+    "@type": "CreativeWork",
+    "@id": "https://bioschemas.org/profiles/Dataset/1.0-RELEASE"
+  },
+  "@id": "https://doi.org/10.5447/ipk/2011/0",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "doi",
+    "value": "10.5447/ipk/2011/0",
+    "url": "https://doi.org/10.5447/ipk/2011/0"
+  },
+  "url": "https://doi.org/10.5447/ipk/2011/0",
+  "datePublished": "2011-01-01",
+  "dateCreated": "2011-09-07",
+  "name": "A case study for efficient management of high throughput primary lab data",
+  "license": "GNU GENERAL PUBLIC LICENSE Version 2, June 1991",
+  "publisher": {
+    "@type": "Organization",
+    "name": "e!DAL - Plant Genomics and Phenomics Research Data Repository (PGP), IPK Gatersleben",
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": "D-06466",
+      "streetAddress": "Seeland OT Gatersleben, Corrensstraße 3",
+      "addressCountry": "Germany"
+    }
+  },
+  "description": "Source code for the LimsLight primary data management system",
+  "keywords": [
+    "bioinformatics",
+    "source code",
+    "database",
+    "LIMS",
+    "primary data"
+  ],
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0003-4387-4923",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "orcid",
+        "value": "0000-0003-4387-4923"
+      },
+      "name": "Christian Colmsee",
+      "givenName": "Christian",
+      "familyName": "Colmsee",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Steffen Flemming",
+      "givenName": "Steffen",
+      "familyName": "Flemming",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Matthias Klapperstück",
+      "givenName": "Matthias",
+      "familyName": "Klapperstück",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-4316-078X",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "orcid",
+        "value": "0000-0002-4316-078X"
+      },
+      "name": "Matthias Lange",
+      "givenName": "Matthias",
+      "familyName": "Lange",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0001-6113-3518",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "orcid",
+        "value": "0000-0001-6113-3518"
+      },
+      "name": "Uwe Scholz",
+      "givenName": "Uwe",
+      "familyName": "Scholz",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    }
+  ],
+  "creator": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0003-4387-4923",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "orcid",
+        "value": "0000-0003-4387-4923"
+      },
+      "name": "Christian Colmsee",
+      "givenName": "Christian",
+      "familyName": "Colmsee",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Steffen Flemming",
+      "givenName": "Steffen",
+      "familyName": "Flemming",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Matthias Klapperstück",
+      "givenName": "Matthias",
+      "familyName": "Klapperstück",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-4316-078X",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "orcid",
+        "value": "0000-0002-4316-078X"
+      },
+      "name": "Matthias Lange",
+      "givenName": "Matthias",
+      "familyName": "Lange",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0001-6113-3518",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "orcid",
+        "value": "0000-0001-6113-3518"
+      },
+      "name": "Uwe Scholz",
+      "givenName": "Uwe",
+      "familyName": "Scholz",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    }
+  ],
+  "contributor": [
+    {
+      "@type": "Person",
+      "name": "Christian Friedrich",
+      "givenName": "Christian",
+      "familyName": "Friedrich",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-8284-7728",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "orcid",
+        "value": "0000-0002-8284-7728"
+      },
+      "name": "Burkhard Steuernagel",
+      "givenName": "Burkhard",
+      "familyName": "Steuernagel",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0003-4031-9131",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "orcid",
+        "value": "0000-0003-4031-9131"
+      },
+      "name": "Stephan Weise",
+      "givenName": "Stephan",
+      "familyName": "Weise",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "D-06466",
+        "streetAddress": "Leibniz Institute of Plant Genetics and Crop Plant Research (IPK), Seeland OT Gatersleben, Corrensstraße 3",
+        "addressCountry": "Germany"
+      }
+    }
+  ]
+}

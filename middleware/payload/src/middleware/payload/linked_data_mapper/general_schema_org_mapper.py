@@ -42,7 +42,7 @@ from middleware.payload.linked_data_mapper.stable_graph import (
     StableGraph,
     http_iri,
 )
-from middleware.payload.mapper_config import MapperConfig, MapperType
+from middleware.payload.mapper_config import IdentifierSource, MapperConfig, MapperType
 from middleware.payload.mapping_context import MappingContext
 from middleware.payload.person_contacts import (
     add_contact,
@@ -74,17 +74,36 @@ class GeneralSchemaOrgMapper(LinkedDataMapper):
     ``_SchemaOrgRun``); identifier cascade and publisher policy stay here.
     """
 
-    def __init__(self, placeholders: PlaceholderConfig, *, affiliation_from_street_address: bool = False) -> None:
-        """Create a mapper; ``affiliation_from_street_address`` opts in to the street-address affiliation rule."""
+    def __init__(
+        self,
+        placeholders: PlaceholderConfig,
+        *,
+        affiliation_from_street_address: bool = False,
+        identifier_source: IdentifierSource = IdentifierSource.source_url,
+    ) -> None:
+        """Create a mapper.
+
+        ``affiliation_from_street_address`` opts in to the street-address affiliation rule;
+        ``identifier_source="dataset_url"`` derives the id from the page's own URL, not the discovery URL.
+        """
         super().__init__(placeholders)
         self.affiliation_from_street_address = affiliation_from_street_address
+        try:
+            self.identifier_source = IdentifierSource(identifier_source)
+        except ValueError as exc:
+            allowed = ", ".join(member.value for member in IdentifierSource)
+            raise ValueError(f"identifier_source must be one of: {allowed}; got {identifier_source!r}") from exc
 
     @classmethod
     @override
     def from_config(cls, config: MapperConfig, *, resource_base_url: str | None = None) -> GeneralSchemaOrgMapper:
         """Construct a mapper from repository mapper configuration."""
         _ = resource_base_url  # Schema.org subjects are already absolute IRIs; unused here.
-        return cls(config.placeholders, affiliation_from_street_address=config.affiliation_from_street_address)
+        return cls(
+            config.placeholders,
+            affiliation_from_street_address=config.affiliation_from_street_address,
+            identifier_source=config.identifier_source,
+        )
 
     @override
     def _stable_wrap(self, graph: Graph) -> StableGraph:
@@ -267,7 +286,7 @@ class _SchemaOrgRun:
         publication_doi = self.mapper.pick_canonical_doi(all_dois)
         alternate_dois = tuple(doi for doi in all_dois if doi != publication_doi) if publication_doi else ()
 
-        if use_page_harvest_id:
+        if use_page_harvest_id and self.mapper.identifier_source != IdentifierSource.dataset_url:
             harvest_id = self.mapper.resolve_harvest_source_identifier(context)
             if harvest_id:
                 return _IdentifierPlan(harvest_id, publication_doi, alternate_dois)

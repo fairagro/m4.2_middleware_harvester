@@ -23,6 +23,13 @@ class MapperType(StrEnum):
     mods_general = "mods_general"
 
 
+class IdentifierSource(StrEnum):
+    """Where the ``schema_org_general`` mapper takes the Investigation identifier from."""
+
+    source_url = "source_url"
+    dataset_url = "dataset_url"
+
+
 _MAPPER_TYPE_FIELDS = frozenset(member.value for member in MapperType)
 
 
@@ -45,6 +52,16 @@ class SchemaOrgGeneralMapperConfig(MapperTypeConfig):
             ),
         ),
     ] = False
+    identifier_source: Annotated[
+        IdentifierSource,
+        Field(
+            description=(
+                "Where the Investigation identifier comes from. `source_url` (default): the sanitized discovery "
+                "(sitemap) URL, as before. `dataset_url`: the page's own `url`, then `sameAs`, `@id`, DOI; the "
+                "discovery URL is never used, so the id survives a change of sitemap URLs (e!DAL)."
+            ),
+        ),
+    ] = IdentifierSource.source_url
 
 
 class RegalGeneralMapperConfig(MapperTypeConfig):
@@ -194,6 +211,13 @@ class MapperConfig(BaseModel):
         if self.schema_org_general is None:
             return False
         return self.schema_org_general.affiliation_from_street_address
+
+    @property
+    def identifier_source(self) -> IdentifierSource:
+        """Identifier source when active type is ``schema_org_general``."""
+        if self.schema_org_general is None:
+            return IdentifierSource.source_url
+        return self.schema_org_general.identifier_source
 
     @property
     def individual_name_is_organisation(self) -> bool:

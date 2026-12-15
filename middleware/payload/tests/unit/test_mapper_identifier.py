@@ -1,5 +1,8 @@
 """Schema.org mapper identifier resolution unit tests."""
 
+import json
+from typing import Any
+
 import pytest
 from mapper_test_helpers import (
     BLANK_NODE_ID,
@@ -13,13 +16,26 @@ from mapper_test_helpers import (
     parse_jsonld,
     root_identifier,
 )
+from pydantic import ValidationError
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF
 
 from middleware.payload.linked_data_mapper import LinkedDataMapper, MappingContext, as_source_url
 from middleware.payload.linked_data_mapper.general_schema_org_mapper import GeneralSchemaOrgMapper
 from middleware.payload.linked_data_mapper.stable_graph import SCHEMA_ORG_NAMESPACES
+from middleware.payload.mapper_config import IdentifierSource, MapperConfig
 from middleware.payload.placeholders import PlaceholderConfig
+
+# e!DAL page whose own ``url`` is the DOI URL, and a landing URL as its sitemap now lists it (#753).
+EDAL_PAGE = """
+{
+  "@context": {"@vocab": "https://schema.org/"},
+  "@type": "Dataset",
+  "url": "https://doi.org/10.5447/ipk/2011/0",
+  "name": "e!DAL dataset"
+}
+"""
+EDAL_LANDING_URL = "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2"
 
 
 def test_as_source_url_preserves_original_string() -> None:
@@ -533,3 +549,131 @@ def test_multi_dataset_yield_order_is_deterministic() -> None:
         for item in GeneralSchemaOrgMapper(PlaceholderConfig()).map_graph(build(order_b), NO_DISCOVERY)
     ]
     assert ids_a == ids_b == ["example_org_dataset_alpha", "example_org_dataset_zeta"]
+
+
+def test_dataset_url_source_ignores_landing_url_and_keeps_doi_org_id() -> None:
+    """e!DAL moved its sitemap to landing URLs; ``dataset_url`` keeps the id derived from the page's own ``url``."""
+    graph = parse_jsonld(EDAL_PAGE)
+    landing_url = EDAL_LANDING_URL
+    harvested = first_harvest(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url).map_graph(
+            graph, MappingContext(source_url=as_source_url(landing_url))
+        )
+    )
+    assert root_identifier(harvested.arc_json) == "doi_org_10_5447_ipk_2011_0"
+
+
+def test_dataset_url_source_gives_same_id_for_two_discovery_urls() -> None:
+    """The same page found under two sitemap URLs stays one ARC."""
+    payload = EDAL_PAGE
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url)
+    ids = {
+        root_identifier(
+            first_harvest(
+                mapper.map_graph(parse_jsonld(payload), MappingContext(source_url=as_source_url(url)))
+            ).arc_json
+        )
+        for url in (
+            EDAL_LANDING_URL,
+            "https://doi.ipk-gatersleben.de/DOI/0b0cc0d9-0000-0000-0000-000000000000/0b0cc0d9-1111-1111-1111-000000000000/2",
+        )
+    }
+    assert ids == {"doi_org_10_5447_ipk_2011_0"}
+
+
+@pytest.mark.parametrize(
+    ("extra", "expected"),
+    [
+        (
+            {"@id": "https://example.org/atid", "sameAs": "https://example.org/sameas"},
+            "example_org_sameas",
+        ),
+        (
+            {"@id": "https://example.org/atid", "identifier": "https://doi.org/10.1234/abc"},
+            "example_org_atid",
+        ),
+        ({"identifier": "https://doi.org/10.1234/abc"}, "10.1234/abc"),
+    ],
+    ids=["sameAs-before-@id", "@id-before-DOI", "DOI-last"],
+)
+def test_dataset_url_source_without_url_falls_back_to_sameas_then_id_then_doi(
+    extra: dict[str, str], expected: str
+) -> None:
+    """Without ``url``: ``sameAs``, then ``@id``, then the DOI; the discovery URL is never used."""
+    payload = json.dumps({"@context": {"@vocab": "https://schema.org/"}, "@type": "Dataset", "name": "d", **extra})
+    harvested = first_harvest(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url).map_graph(
+            parse_jsonld(payload), MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2"))
+        )
+    )
+    assert root_identifier(harvested.arc_json) == expected
+
+
+def test_dataset_url_source_without_url_or_doi_fails_even_with_discovery_url() -> None:
+    """The discovery URL is never a fallback: no page URL and no DOI means no stable identifier."""
+    graph = parse_jsonld('{"@context": {"@vocab": "https://schema.org/"}, "@type": "Dataset", "name": "no ids"}')
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url)
+    with pytest.raises(ValueError, match="no stable identifier"):
+        list(
+            mapper.map_graph(graph, MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2")))
+        )
+
+
+@pytest.mark.parametrize(
+    "kwargs", [{}, {"identifier_source": IdentifierSource.source_url}], ids=["default", "source_url"]
+)
+def test_source_url_identifier_source_keeps_sanitized_discovery_url(kwargs: dict[str, Any]) -> None:
+    """Without ``dataset_url`` the id is still the sanitized discovery URL (BonaRes, Publisso unchanged)."""
+    graph = parse_jsonld(EDAL_PAGE)
+    source_url = EDAL_LANDING_URL
+    harvested = first_harvest(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), **kwargs).map_graph(
+            graph, MappingContext(source_url=as_source_url(source_url))
+        )
+    )
+    assert root_identifier(harvested.arc_json) == LinkedDataMapper.sanitize_identifier(source_url)
+    assert root_identifier(harvested.arc_json) != "doi_org_10_5447_ipk_2011_0"
+
+
+def test_unknown_identifier_source_is_rejected_and_names_allowed_values() -> None:
+    """A typo such as ``doi`` fails at config load, listing the allowed values."""
+    with pytest.raises(ValidationError) as exc_info:
+        MapperConfig.model_validate({"schema_org_general": {"identifier_source": "doi"}})
+    message = str(exc_info.value)
+    assert "source_url" in message
+    assert "dataset_url" in message
+
+
+@pytest.mark.parametrize(
+    "kwargs", [{}, {"identifier_source": IdentifierSource.dataset_url}], ids=["source_url", "dataset_url"]
+)
+def test_multi_dataset_page_ids_do_not_depend_on_identifier_source(kwargs: dict[str, Any]) -> None:
+    """A page with several Datasets keeps its per-subject ids whatever ``identifier_source`` says."""
+    schema = Namespace("https://schema.org/")
+    graph = Graph()
+    for subject, title in (
+        (URIRef("https://example.org/dataset/alpha"), "Dataset Alpha"),
+        (URIRef("https://example.org/dataset/beta"), "Dataset Beta"),
+    ):
+        graph.add((subject, RDF.type, schema.Dataset))
+        graph.add((subject, schema.name, Literal(title)))
+
+    harvested = list(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), **kwargs).map_graph(
+            graph,
+            MappingContext(
+                source_url=as_source_url("https://example.org/catalog/page"),
+                harvest_source_id="catalog_page_1",
+            ),
+        )
+    )
+    assert [root_identifier(item.arc_json) for item in harvested] == [
+        "example_org_dataset_alpha",
+        "example_org_dataset_beta",
+    ]
+
+
+def test_mapper_rejects_unknown_identifier_source_value() -> None:
+    """A typo passed straight to the mapper must raise, not silently behave like ``source_url``."""
+    with pytest.raises(ValueError, match="identifier_source"):
+        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset-url")  # type: ignore[arg-type]
