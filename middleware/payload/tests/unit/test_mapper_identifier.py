@@ -26,6 +26,17 @@ from middleware.payload.linked_data_mapper.stable_graph import SCHEMA_ORG_NAMESP
 from middleware.payload.mapper_config import IdentifierSource, MapperConfig
 from middleware.payload.placeholders import PlaceholderConfig
 
+# e!DAL page whose own ``url`` is the DOI URL, and a landing URL as its sitemap now lists it (#753).
+EDAL_PAGE = """
+{
+  "@context": {"@vocab": "https://schema.org/"},
+  "@type": "Dataset",
+  "url": "https://doi.org/10.5447/ipk/2011/0",
+  "name": "e!DAL dataset"
+}
+"""
+EDAL_LANDING_URL = "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2"
+
 
 def test_as_source_url_preserves_original_string() -> None:
     """HttpUrl re-serialization must not rewrite discovery URLs used for stable identifiers."""
@@ -542,17 +553,8 @@ def test_multi_dataset_yield_order_is_deterministic() -> None:
 
 def test_dataset_url_source_ignores_landing_url_and_keeps_doi_org_id() -> None:
     """e!DAL moved its sitemap to landing URLs; ``dataset_url`` keeps the id derived from the page's own ``url``."""
-    graph = parse_jsonld(
-        """
-        {
-          "@context": {"@vocab": "https://schema.org/"},
-          "@type": "Dataset",
-          "url": "https://doi.org/10.5447/ipk/2011/0",
-          "name": "e!DAL dataset"
-        }
-        """
-    )
-    landing_url = "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2"
+    graph = parse_jsonld(EDAL_PAGE)
+    landing_url = EDAL_LANDING_URL
     harvested = first_harvest(
         GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url).map_graph(
             graph, MappingContext(source_url=as_source_url(landing_url))
@@ -563,14 +565,7 @@ def test_dataset_url_source_ignores_landing_url_and_keeps_doi_org_id() -> None:
 
 def test_dataset_url_source_gives_same_id_for_two_discovery_urls() -> None:
     """The same page found under two sitemap URLs stays one ARC."""
-    payload = """
-        {
-          "@context": {"@vocab": "https://schema.org/"},
-          "@type": "Dataset",
-          "url": "https://doi.org/10.5447/ipk/2011/0",
-          "name": "e!DAL dataset"
-        }
-        """
+    payload = EDAL_PAGE
     mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url)
     ids = {
         root_identifier(
@@ -579,7 +574,7 @@ def test_dataset_url_source_gives_same_id_for_two_discovery_urls() -> None:
             ).arc_json
         )
         for url in (
-            "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2",
+            EDAL_LANDING_URL,
             "https://doi.ipk-gatersleben.de/DOI/0b0cc0d9-0000-0000-0000-000000000000/0b0cc0d9-1111-1111-1111-000000000000/2",
         )
     }
@@ -629,17 +624,8 @@ def test_dataset_url_source_without_url_or_doi_fails_even_with_discovery_url() -
 )
 def test_source_url_identifier_source_keeps_sanitized_discovery_url(kwargs: dict[str, Any]) -> None:
     """Without ``dataset_url`` the id is still the sanitized discovery URL (BonaRes, Publisso unchanged)."""
-    graph = parse_jsonld(
-        """
-        {
-          "@context": {"@vocab": "https://schema.org/"},
-          "@type": "Dataset",
-          "url": "https://doi.org/10.5447/ipk/2011/0",
-          "name": "e!DAL dataset"
-        }
-        """
-    )
-    source_url = "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2"
+    graph = parse_jsonld(EDAL_PAGE)
+    source_url = EDAL_LANDING_URL
     harvested = first_harvest(
         GeneralSchemaOrgMapper(PlaceholderConfig(), **kwargs).map_graph(
             graph, MappingContext(source_url=as_source_url(source_url))
