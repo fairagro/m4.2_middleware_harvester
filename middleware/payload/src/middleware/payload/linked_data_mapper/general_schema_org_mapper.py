@@ -88,7 +88,11 @@ class GeneralSchemaOrgMapper(LinkedDataMapper):
         """
         super().__init__(placeholders)
         self.affiliation_from_street_address = affiliation_from_street_address
-        self.identifier_source = identifier_source
+        try:
+            self.identifier_source = IdentifierSource(identifier_source)
+        except ValueError as exc:
+            allowed = ", ".join(member.value for member in IdentifierSource)
+            raise ValueError(f"identifier_source must be one of: {allowed}; got {identifier_source!r}") from exc
 
     @classmethod
     @override

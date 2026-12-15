@@ -685,3 +685,9 @@ def test_multi_dataset_page_ids_do_not_depend_on_identifier_source(kwargs: dict[
         "example_org_dataset_alpha",
         "example_org_dataset_beta",
     ]
+
+
+def test_mapper_rejects_unknown_identifier_source_value() -> None:
+    """A typo passed straight to the mapper must raise, not silently behave like ``source_url``."""
+    with pytest.raises(ValueError, match="identifier_source"):
+        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset-url")  # type: ignore[arg-type]
