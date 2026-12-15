@@ -4,9 +4,9 @@
 
 ### Requirement: The Study title MUST NOT be invented
 
-`PhenoroamMapper` MUST title the Study from the record: the study title (`study.study_title`), else the dataset
-`title`, else the investigation title (`study.investigation_title`). Whitespace-only values MUST count as missing. The
-mapper MUST NOT use an invented literal such as `"PhenoRoam Study"` as the Study title (#749).
+`PhenoroamMapper` MUST title the Study from the record: the study title (`study.study_title`), else the dataset `title`,
+else the investigation title (`study.investigation_title`). Whitespace-only values MUST count as missing. The mapper
+MUST NOT use an invented literal such as `"PhenoRoam Study"` as the Study title (#749).
 
 #### Scenario: Investigation title is the last fallback
 
