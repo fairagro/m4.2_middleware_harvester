@@ -372,6 +372,16 @@ def test_phenoroam_real_license_kept_when_placeholders_configured() -> None:
     assert _rocrate_license_text(arc_json) == licence
 
 
+def test_phenoroam_license_none_kept_without_placeholders_config() -> None:
+    """No ``mapper.placeholders`` configured: no hidden default, ``None`` stays the licence."""
+    config = MapperConfig(phenoroam_general=PhenoroamGeneralMapperConfig())
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="None licence", license_text="None")
+
+    arc_json = str(PhenoroamMapper.from_config(config).map_record(record).ToROCrateJsonString())
+
+    assert _rocrate_license_text(arc_json) == "None"
+
+
 def test_phenoroam_assay_output_uri_is_unchanged() -> None:
     record = PhenoroamRecord(item_uuid="abc-uuid", title="With catalog id")
 
