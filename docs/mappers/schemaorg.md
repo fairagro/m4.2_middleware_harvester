@@ -217,6 +217,20 @@ collapse distinct Datasets onto one `Investigation.identifier`.
 - The canonical DOI is the casefold lexicographic minimum among extracted DOIs.
 - Blank-node identifiers are never used (mapping error if no stable identifier found).
 
+### Identifier source (setting)
+
+`mapper.schema_org_general.identifier_source` selects where the identifier comes from. Allowed values: `source_url`
+(default) and `dataset_url`; anything else fails when the config loads.
+
+- `source_url`: the cascade above, unchanged.
+- `dataset_url`: steps 1–2 are skipped, so the identifier comes from the page's own `schema:url`, then `schema:sameAs`,
+  then the subject `@id`, then the DOI. The discovery (sitemap) URL is never used, so the identifier survives a change
+  of sitemap URLs. A record with no URL and no DOI fails with the usual "no stable identifier" error. Pages with several
+  Datasets are unaffected (steps 1–2 are already skipped there).
+
+Set `dataset_url` for e!DAL: its sitemap moved to landing URLs (`doi.ipk-gatersleben.de/DOI/<uuid>/<uuid>/2`) while the
+page's `url` stays `https://doi.org/10.5447/ipk/…`, which sanitizes to the identifier the ARCs already have.
+
 ## @context handling (parsers)
 
 Remote `@context` / `@import` IRIs are resolved by the shared JSON-LD parsers (`jsonld` / `html_jsonld`) via

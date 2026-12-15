@@ -1,6 +1,7 @@
 """Schema.org mapper identifier resolution unit tests."""
 
 import json
+from typing import Any
 
 import pytest
 from mapper_test_helpers import (
@@ -22,7 +23,7 @@ from rdflib.namespace import RDF
 from middleware.payload.linked_data_mapper import LinkedDataMapper, MappingContext, as_source_url
 from middleware.payload.linked_data_mapper.general_schema_org_mapper import GeneralSchemaOrgMapper
 from middleware.payload.linked_data_mapper.stable_graph import SCHEMA_ORG_NAMESPACES
-from middleware.payload.mapper_config import MapperConfig
+from middleware.payload.mapper_config import IdentifierSource, MapperConfig
 from middleware.payload.placeholders import PlaceholderConfig
 
 
@@ -553,7 +554,7 @@ def test_dataset_url_source_ignores_landing_url_and_keeps_doi_org_id() -> None:
     )
     landing_url = "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2"
     harvested = first_harvest(
-        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url").map_graph(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url).map_graph(
             graph, MappingContext(source_url=as_source_url(landing_url))
         )
     )
@@ -570,7 +571,7 @@ def test_dataset_url_source_gives_same_id_for_two_discovery_urls() -> None:
           "name": "e!DAL dataset"
         }
         """
-    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url")
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url)
     ids = {
         root_identifier(
             first_harvest(
@@ -606,7 +607,7 @@ def test_dataset_url_source_without_url_falls_back_to_sameas_then_id_then_doi(
     """Without ``url``: ``sameAs``, then ``@id``, then the DOI; the discovery URL is never used."""
     payload = json.dumps({"@context": {"@vocab": "https://schema.org/"}, "@type": "Dataset", "name": "d", **extra})
     harvested = first_harvest(
-        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url").map_graph(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url).map_graph(
             parse_jsonld(payload), MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2"))
         )
     )
@@ -616,15 +617,17 @@ def test_dataset_url_source_without_url_falls_back_to_sameas_then_id_then_doi(
 def test_dataset_url_source_without_url_or_doi_fails_even_with_discovery_url() -> None:
     """The discovery URL is never a fallback: no page URL and no DOI means no stable identifier."""
     graph = parse_jsonld('{"@context": {"@vocab": "https://schema.org/"}, "@type": "Dataset", "name": "no ids"}')
-    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url")
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source=IdentifierSource.dataset_url)
     with pytest.raises(ValueError, match="no stable identifier"):
         list(
             mapper.map_graph(graph, MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2")))
         )
 
 
-@pytest.mark.parametrize("kwargs", [{}, {"identifier_source": "source_url"}], ids=["default", "source_url"])
-def test_source_url_identifier_source_keeps_sanitized_discovery_url(kwargs: dict[str, str]) -> None:
+@pytest.mark.parametrize(
+    "kwargs", [{}, {"identifier_source": IdentifierSource.source_url}], ids=["default", "source_url"]
+)
+def test_source_url_identifier_source_keeps_sanitized_discovery_url(kwargs: dict[str, Any]) -> None:
     """Without ``dataset_url`` the id is still the sanitized discovery URL (BonaRes, Publisso unchanged)."""
     graph = parse_jsonld(
         """
@@ -655,8 +658,10 @@ def test_unknown_identifier_source_is_rejected_and_names_allowed_values() -> Non
     assert "dataset_url" in message
 
 
-@pytest.mark.parametrize("kwargs", [{}, {"identifier_source": "dataset_url"}], ids=["source_url", "dataset_url"])
-def test_multi_dataset_page_ids_do_not_depend_on_identifier_source(kwargs: dict[str, str]) -> None:
+@pytest.mark.parametrize(
+    "kwargs", [{}, {"identifier_source": IdentifierSource.dataset_url}], ids=["source_url", "dataset_url"]
+)
+def test_multi_dataset_page_ids_do_not_depend_on_identifier_source(kwargs: dict[str, Any]) -> None:
     """A page with several Datasets keeps its per-subject ids whatever ``identifier_source`` says."""
     schema = Namespace("https://schema.org/")
     graph = Graph()
