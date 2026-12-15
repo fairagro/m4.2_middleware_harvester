@@ -10,4 +10,4 @@
 
 ## 2. Close
 
-- [ ] 2.1 Archive after merge
+- [x] 2.1 Archive after merge
