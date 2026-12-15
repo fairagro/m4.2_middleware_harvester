@@ -19,9 +19,9 @@ Dataset's own graph URI or DOI (steps 3–4).
 
 The repository's `schema_org_general` mapper config SHALL accept `identifier_source` with the values `source_url`
 (default) and `dataset_url`. With `source_url` the cascade above applies unchanged. With `dataset_url` steps 1–2 MUST be
-skipped for every graph, so the identifier does not depend on the discovered URL; when steps 3–4 yield nothing the record
-MUST fail with the existing "no stable identifier" error. Any other value MUST be rejected when the configuration is
-loaded, naming the allowed values.
+skipped for every graph, so the identifier does not depend on the discovered URL; when steps 3–4 yield nothing the
+record MUST fail with the existing "no stable identifier" error. Any other value MUST be rejected when the configuration
+is loaded, naming the allowed values.
 
 DOIs (including all extracted DOIs) MUST appear in `Publication` and/or `Investigation` Comments; they MUST NOT become
 the primary `Investigation.identifier` when a harvest-source identifier (1 or 2) is available and used.
