@@ -109,6 +109,12 @@
       "text": "https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/fc207e68-d7a9-484d-b2f7-e1ee40d5dd66"
     },
     {
+      "@id": "#LDComment_Metadata_Date_2024-11-08",
+      "@type": "Comment",
+      "name": "Metadata Date",
+      "text": "2024-11-08"
+    },
+    {
       "@id": "#LDComment_Thumbnail_https://phenoroam.phenorob.de:/geonetwork/srv/api/records/fc207e68-d7a9-484d-b2f7-e1ee40d5dd66/attachments/CT.png",
       "@type": "Comment",
       "name": "Thumbnail",
@@ -127,7 +133,6 @@
       "creator": {
         "@id": "#Person_Adrian_Haupenthal"
       },
-      "dateCreated": "2024-11-08",
       "datePublished": "2026-11-12T14:14:26.5540520",
       "description": "µCt images with a resolution of 11µm",
       "hasPart": [
@@ -142,6 +147,9 @@
       "comment": [
         {
           "@id": "#LDComment_Landing_Page_https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/fc207e68-d7a9-484d-b2f7-e1ee40d5dd66"
+        },
+        {
+          "@id": "#LDComment_Metadata_Date_2024-11-08"
         },
         {
           "@id": "#LDComment_Thumbnail_https://phenoroam.phenorob.de:/geonetwork/srv/api/records/fc207e68-d7a9-484d-b2f7-e1ee40d5dd66/attachments/CT.png"

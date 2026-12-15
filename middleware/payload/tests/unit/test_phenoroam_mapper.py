@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
-from mapper_test_helpers import assay_output_uri, comment_text, processing_parameters
+from mapper_test_helpers import assay_output_uri, comment_text, processing_parameters, root_dates
 
 import middleware.parsing.register_builtin_parsers as _register_parsers
 import middleware.payload.register_builtin_mappers as _register_mappers
@@ -449,3 +449,32 @@ def test_phenoroam_spatial_sampling_invents_no_selected_location_sample() -> Non
     headers = [str(header) for header in table.Headers]
     assert not any(header.startswith(("Input", "Output")) for header in headers)
     assert "Parameter [Bounding Box]" in headers
+
+
+def test_md_change_date_is_not_mapped_to_submission_date() -> None:
+    """#749: pr:itemMDChangeDate is a metadata timestamp, never the dataset creation date."""
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="Dataset", md_change_date="2024-08-13")
+
+    arc = PhenoroamMapper().map_record(record)
+
+    assert not arc.SubmissionDate
+    assert "dateCreated" not in root_dates(arc.ToROCrateJsonString())
+
+
+def test_md_change_date_becomes_metadata_date_comment() -> None:
+    """#749: the metadata change date is kept as Comment("Metadata Date"), like INSPIRE dateStamp."""
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="Dataset", md_change_date="2024-08-13")
+
+    arc = PhenoroamMapper().map_record(record)
+
+    assert [(c.Name, c.Value) for c in arc.Comments if c.Name == "Metadata Date"] == [("Metadata Date", "2024-08-13")]
+
+
+def test_missing_md_change_date_leaves_no_metadata_date_or_submission_date() -> None:
+    """#749: no itemMDChangeDate → no Metadata Date comment and no invented date."""
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="Dataset")
+
+    arc = PhenoroamMapper().map_record(record)
+
+    assert not arc.SubmissionDate
+    assert not [c for c in arc.Comments if c.Name == "Metadata Date"]

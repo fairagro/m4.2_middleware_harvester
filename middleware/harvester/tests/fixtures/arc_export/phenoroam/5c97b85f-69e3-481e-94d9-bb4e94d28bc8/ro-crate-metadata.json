@@ -133,6 +133,12 @@
       "text": "https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/5c97b85f-69e3-481e-94d9-bb4e94d28bc8"
     },
     {
+      "@id": "#LDComment_Metadata_Date_2023-02-02",
+      "@type": "Comment",
+      "name": "Metadata Date",
+      "text": "2023-02-02"
+    },
+    {
       "@id": "#LDComment_How_To_Cite_Schulz,_D.,_&_Börner,_J._(2022)._Innovation_context_and_technology_traits_explain_heterogeneity_across_studies_of_agricultural_technology_adoption:_A_meta‐analysis._Journal_of_Agricultural_Economics,_1477-9552.12521._https://doi.org/10.1111/1477-9552.12521",
       "@type": "Comment",
       "name": "How To Cite",
@@ -205,7 +211,6 @@
       "creator": {
         "@id": "#Person_Dario_Schulz"
       },
-      "dateCreated": "2023-02-02",
       "datePublished": "2026-12-08T17:37:28.7909600",
       "description": "Global patterns of agricultural innovation adoption",
       "hasPart": [
@@ -220,6 +225,9 @@
       "comment": [
         {
           "@id": "#LDComment_Landing_Page_https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/5c97b85f-69e3-481e-94d9-bb4e94d28bc8"
+        },
+        {
+          "@id": "#LDComment_Metadata_Date_2023-02-02"
         },
         {
           "@id": "#LDComment_How_To_Cite_Schulz,_D.,_&_Börner,_J._(2022)._Innovation_context_and_technology_traits_explain_heterogeneity_across_studies_of_agricultural_technology_adoption:_A_meta‐analysis._Journal_of_Agricultural_Economics,_1477-9552.12521._https://doi.org/10.1111/1477-9552.12521"
