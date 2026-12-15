@@ -105,6 +105,12 @@
       "text": "https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/aa1452d8-af03-4513-8cbe-38aca0a6081f"
     },
     {
+      "@id": "#LDComment_Metadata_Date_2024-05-14",
+      "@type": "Comment",
+      "name": "Metadata Date",
+      "text": "2024-05-14"
+    },
+    {
       "@id": "#LDComment_Core_Project_CP6:_Technology_Adoption_and_Impact",
       "@type": "Comment",
       "name": "Core Project",
@@ -141,7 +147,6 @@
       "creator": {
         "@id": "#Person_Hendrik_Zeddies"
       },
-      "dateCreated": "2024-05-14",
       "datePublished": "2026-12-08T17:37:28.8732280",
       "description": "This data set contains online survey data from an experiment investigating German public attitudes towards agricultural robots. Major components are the data set containing 2,269 complete questionnaires (after data cleaning), the according Stata do-file to analyze the data and the output files from the preceding construct validity tests in SPSS.",
       "hasPart": [
@@ -156,6 +161,9 @@
       "comment": [
         {
           "@id": "#LDComment_Landing_Page_https://phenoroam.phenorob.de/geonetwork/srv/eng/catalog.search#/metadata/aa1452d8-af03-4513-8cbe-38aca0a6081f"
+        },
+        {
+          "@id": "#LDComment_Metadata_Date_2024-05-14"
         },
         {
           "@id": "#LDComment_Core_Project_CP6:_Technology_Adoption_and_Impact"
