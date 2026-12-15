@@ -247,23 +247,23 @@ class IsoParser:
     def _extract_spatial_extent(self, iso: MD_Metadata) -> list[float] | None:
         """Extract spatial extent from ISO record."""
         identification = self._extract_identification(iso)
-        if identification and identification.bbox:
-            bbox = identification.bbox
-            if bbox and all(hasattr(bbox, attr) for attr in ["minx", "miny", "maxx", "maxy"]):
-                try:
-                    minx = getattr(bbox, "minx", None)
-                    miny = getattr(bbox, "miny", None)
-                    maxx = getattr(bbox, "maxx", None)
-                    maxy = getattr(bbox, "maxy", None)
-                    if all(v is not None for v in [minx, miny, maxx, maxy]):
-                        return [
-                            float(cast(float, minx)),
-                            float(cast(float, miny)),
-                            float(cast(float, maxx)),
-                            float(cast(float, maxy)),
-                        ]
-                except (ValueError, TypeError):
-                    return None
+        # OWSLib only sets ``bbox`` when the record has a ``gmd:extent``.
+        bbox = getattr(identification, "bbox", None)
+        if bbox and all(hasattr(bbox, attr) for attr in ["minx", "miny", "maxx", "maxy"]):
+            try:
+                minx = getattr(bbox, "minx", None)
+                miny = getattr(bbox, "miny", None)
+                maxx = getattr(bbox, "maxx", None)
+                maxy = getattr(bbox, "maxy", None)
+                if all(v is not None for v in [minx, miny, maxx, maxy]):
+                    return [
+                        float(cast(float, minx)),
+                        float(cast(float, miny)),
+                        float(cast(float, maxx)),
+                        float(cast(float, maxy)),
+                    ]
+            except (ValueError, TypeError):
+                return None
         return None
 
     def _extract_temporal_extent(self, iso: MD_Metadata) -> tuple[str | None, str | None] | None:
