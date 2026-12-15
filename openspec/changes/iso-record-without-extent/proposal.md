@@ -14,8 +14,8 @@ unit tests use a mock that always sets `bbox = None`, so they do not see it.
 - Mapping is unchanged: a record without `spatial_extent` already gets no `Bounding Box` parameter
   (`inspire-to-arc-mapping`).
 - Records with a bounding box are parsed as today.
-- **Non-goals:** records without an abstract or identifier (they keep failing, cf. #431); auditing other optional
-  OWSLib attributes (they are read with `getattr`/`hasattr`); mapping keyword thesaurus names.
+- **Non-goals:** records without an abstract or identifier (they keep failing, cf. #431); auditing other optional OWSLib
+  attributes (they are read with `getattr`/`hasattr`); mapping keyword thesaurus names.
 
 ## Capabilities
 
