@@ -94,7 +94,6 @@ class PhenoroamMapper(DataMapper[MappingContext]):
             identifier=identifier,
             title=title,
             description=description,
-            submission_date=record.md_change_date,
         )
         self._add_contacts(inv, record)
         self._add_investigation_comments(inv, record, context)

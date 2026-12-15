@@ -2,7 +2,7 @@
 
 ## 1. Tests and implementation
 
-- [ ] 1.1 T1: map the sample record (`itemMDChangeDate` 2024-08-13) → `Investigation.SubmissionDate` empty (fails on
+- [x] 1.1 T1: map the sample record (`itemMDChangeDate` 2024-08-13) → `Investigation.SubmissionDate` empty (fails on
       `main`)
 - [ ] 1.2 T2: same record → Investigation `Comment("Metadata Date")` = `2024-08-13`
 - [ ] 1.3 T3: no change date → no `Metadata Date` Comment, no SubmissionDate
