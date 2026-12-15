@@ -214,6 +214,8 @@ class PhenoroamMapper(DataMapper[MappingContext]):
         catalog_id = self._catalog_id(record, context)
         if catalog_id:
             inv.Comments.append(Comment.create("Landing Page", self._landing_url(catalog_id)))
+        if record.md_change_date:
+            inv.Comments.append(Comment.create("Metadata Date", record.md_change_date))
         if record.how_to_cite:
             inv.Comments.append(Comment.create("How To Cite", record.how_to_cite))
         if record.funded_by:
