@@ -359,6 +359,19 @@ def test_phenoroam_placeholder_license_falls_back_to_arctrl_default() -> None:
     assert _rocrate_license_text(arc_json) == "ALL RIGHTS RESERVED BY THE AUTHORS"
 
 
+def test_phenoroam_real_license_kept_when_placeholders_configured() -> None:
+    licence = "Creative Commons Attribution-ShareAlike 4.0 International"
+    config = MapperConfig(
+        phenoroam_general=PhenoroamGeneralMapperConfig(),
+        placeholders=PlaceholderConfig(values=frozenset({"No information provided"})),
+    )
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="Real licence", license_text=licence)
+
+    arc_json = str(PhenoroamMapper.from_config(config).map_record(record).ToROCrateJsonString())
+
+    assert _rocrate_license_text(arc_json) == licence
+
+
 def test_phenoroam_assay_output_uri_is_unchanged() -> None:
     record = PhenoroamRecord(item_uuid="abc-uuid", title="With catalog id")
 
