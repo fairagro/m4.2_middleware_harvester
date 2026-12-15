@@ -2,10 +2,11 @@
 
 ## Why
 
-Since the 2026-12-03 harvest, the e!DAL sitemap lists landing URLs (`https://doi.ipk-gatersleben.de:443/DOI/<uuid>/<uuid>/2`)
-instead of doi.org URLs. The schema.org general mapper takes the discovered page URL before the Dataset's own URL, so all
-337 e!DAL datasets got new `Investigation.identifier` values next to the old ones. This breaks the existing rule that the
-identifier is stable across harvests of the same logical dataset (#753).
+Since the 2026-12-03 harvest, the e!DAL sitemap lists landing URLs
+(`https://doi.ipk-gatersleben.de:443/DOI/<uuid>/<uuid>/2`) instead of doi.org URLs. The schema.org general mapper takes
+the discovered page URL before the Dataset's own URL, so all 337 e!DAL datasets got new `Investigation.identifier`
+values next to the old ones. This breaks the existing rule that the identifier is stable across harvests of the same
+logical dataset (#753).
 
 ## What Changes
 
