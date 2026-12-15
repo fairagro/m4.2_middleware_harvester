@@ -16,4 +16,4 @@
 ## 2. Close
 
 - [x] 2.1 Document `identifier_source` in the mapper/config docs; quality checks green
-- [ ] 2.2 Archive this change after merge
+- [x] 2.2 Archive this change after merge
