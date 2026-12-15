@@ -554,3 +554,26 @@ def test_dataset_url_source_ignores_landing_url_and_keeps_doi_org_id() -> None:
         )
     )
     assert root_identifier(harvested.arc_json) == "doi_org_10_5447_ipk_2011_0"
+
+
+def test_dataset_url_source_gives_same_id_for_two_discovery_urls() -> None:
+    """The same page found under two sitemap URLs stays one ARC."""
+    payload = """
+        {
+          "@context": {"@vocab": "https://schema.org/"},
+          "@type": "Dataset",
+          "url": "https://doi.org/10.5447/ipk/2011/0",
+          "name": "e!DAL dataset"
+        }
+        """
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url")
+    ids = {
+        root_identifier(
+            first_harvest(mapper.map_graph(parse_jsonld(payload), MappingContext(source_url=as_source_url(url)))).arc_json
+        )
+        for url in (
+            "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2",
+            "https://doi.ipk-gatersleben.de/DOI/0b0cc0d9-0000-0000-0000-000000000000/0b0cc0d9-1111-1111-1111-000000000000/2",
+        )
+    }
+    assert ids == {"doi_org_10_5447_ipk_2011_0"}
