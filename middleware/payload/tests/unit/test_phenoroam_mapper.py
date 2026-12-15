@@ -382,6 +382,18 @@ def test_phenoroam_license_none_kept_without_placeholders_config() -> None:
     assert _rocrate_license_text(arc_json) == "None"
 
 
+def test_phenoroam_unrendered_template_license_falls_back_to_arctrl_default() -> None:
+    config = MapperConfig(
+        phenoroam_general=PhenoroamGeneralMapperConfig(),
+        placeholders=PlaceholderConfig(unrendered_templates=True),
+    )
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="Template licence", license_text="$licenseURL")
+
+    arc_json = str(PhenoroamMapper.from_config(config).map_record(record).ToROCrateJsonString())
+
+    assert _rocrate_license_text(arc_json) == "ALL RIGHTS RESERVED BY THE AUTHORS"
+
+
 def test_phenoroam_assay_output_uri_is_unchanged() -> None:
     record = PhenoroamRecord(item_uuid="abc-uuid", title="With catalog id")
 
