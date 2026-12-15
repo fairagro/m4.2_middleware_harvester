@@ -459,3 +459,14 @@ def test_md_change_date_is_not_mapped_to_submission_date() -> None:
 
     assert not arc.SubmissionDate
     assert "dateCreated" not in root_dates(arc.ToROCrateJsonString())
+
+
+def test_md_change_date_becomes_metadata_date_comment() -> None:
+    """#749: the metadata change date is kept as Comment("Metadata Date"), like INSPIRE dateStamp."""
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="Dataset", md_change_date="2024-08-13")
+
+    arc = PhenoroamMapper().map_record(record)
+
+    assert [(c.Name, c.Value) for c in arc.Comments if c.Name == "Metadata Date"] == [
+        ("Metadata Date", "2024-08-13")
+    ]
