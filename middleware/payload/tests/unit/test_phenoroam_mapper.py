@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
-from mapper_test_helpers import assay_output_uri, comment_text, processing_parameters
+from mapper_test_helpers import assay_output_uri, comment_text, processing_parameters, root_dates
 
 import middleware.parsing.register_builtin_parsers as _register_parsers
 import middleware.payload.register_builtin_mappers as _register_mappers
@@ -449,3 +449,13 @@ def test_phenoroam_spatial_sampling_invents_no_selected_location_sample() -> Non
     headers = [str(header) for header in table.Headers]
     assert not any(header.startswith(("Input", "Output")) for header in headers)
     assert "Parameter [Bounding Box]" in headers
+
+
+def test_md_change_date_is_not_mapped_to_submission_date() -> None:
+    """#749: pr:itemMDChangeDate is a metadata timestamp, never the dataset creation date."""
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="Dataset", md_change_date="2024-08-13")
+
+    arc = PhenoroamMapper().map_record(record)
+
+    assert not arc.SubmissionDate
+    assert "dateCreated" not in root_dates(arc.ToROCrateJsonString())
