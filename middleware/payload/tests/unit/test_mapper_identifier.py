@@ -533,3 +533,24 @@ def test_multi_dataset_yield_order_is_deterministic() -> None:
         for item in GeneralSchemaOrgMapper(PlaceholderConfig()).map_graph(build(order_b), NO_DISCOVERY)
     ]
     assert ids_a == ids_b == ["example_org_dataset_alpha", "example_org_dataset_zeta"]
+
+
+def test_dataset_url_source_ignores_landing_url_and_keeps_doi_org_id() -> None:
+    """e!DAL moved its sitemap to landing URLs; ``dataset_url`` keeps the id derived from the page's own ``url``."""
+    graph = parse_jsonld(
+        """
+        {
+          "@context": {"@vocab": "https://schema.org/"},
+          "@type": "Dataset",
+          "url": "https://doi.org/10.5447/ipk/2011/0",
+          "name": "e!DAL dataset"
+        }
+        """
+    )
+    landing_url = "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2"
+    harvested = first_harvest(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url").map_graph(
+            graph, MappingContext(source_url=as_source_url(landing_url))
+        )
+    )
+    assert root_identifier(harvested.arc_json) == "doi_org_10_5447_ipk_2011_0"
