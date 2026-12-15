@@ -138,6 +138,17 @@ def test_whitespace_study_title_counts_as_missing() -> None:
     assert study.Title == "Investigation title"
 
 
+def test_study_title_prefers_dataset_title_over_investigation_title() -> None:
+    record = PhenoroamRecord(
+        item_uuid="abc",
+        title="Dataset title",
+        study=PhenoroamStudyBlock(investigation_title="Investigation title"),
+    )
+    arc = PhenoroamMapper().map_record(record)
+    study = next(iter(arc.Studies))
+    assert study.Title == "Dataset title"
+
+
 def test_datafile_links_are_comments_not_file_outputs() -> None:
     record = PhenoroamRecord(
         item_uuid="abc-uuid",
