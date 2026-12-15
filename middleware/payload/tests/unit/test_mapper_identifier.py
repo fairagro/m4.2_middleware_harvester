@@ -15,12 +15,14 @@ from mapper_test_helpers import (
     parse_jsonld,
     root_identifier,
 )
+from pydantic import ValidationError
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF
 
 from middleware.payload.linked_data_mapper import LinkedDataMapper, MappingContext, as_source_url
 from middleware.payload.linked_data_mapper.general_schema_org_mapper import GeneralSchemaOrgMapper
 from middleware.payload.linked_data_mapper.stable_graph import SCHEMA_ORG_NAMESPACES
+from middleware.payload.mapper_config import MapperConfig
 from middleware.payload.placeholders import PlaceholderConfig
 
 
@@ -571,7 +573,9 @@ def test_dataset_url_source_gives_same_id_for_two_discovery_urls() -> None:
     mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url")
     ids = {
         root_identifier(
-            first_harvest(mapper.map_graph(parse_jsonld(payload), MappingContext(source_url=as_source_url(url)))).arc_json
+            first_harvest(
+                mapper.map_graph(parse_jsonld(payload), MappingContext(source_url=as_source_url(url)))
+            ).arc_json
         )
         for url in (
             "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2",
@@ -611,12 +615,12 @@ def test_dataset_url_source_without_url_falls_back_to_sameas_then_id_then_doi(
 
 def test_dataset_url_source_without_url_or_doi_fails_even_with_discovery_url() -> None:
     """The discovery URL is never a fallback: no page URL and no DOI means no stable identifier."""
-    graph = parse_jsonld(
-        '{"@context": {"@vocab": "https://schema.org/"}, "@type": "Dataset", "name": "no ids"}'
-    )
+    graph = parse_jsonld('{"@context": {"@vocab": "https://schema.org/"}, "@type": "Dataset", "name": "no ids"}')
     mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url")
     with pytest.raises(ValueError, match="no stable identifier"):
-        list(mapper.map_graph(graph, MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2"))))
+        list(
+            mapper.map_graph(graph, MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2")))
+        )
 
 
 @pytest.mark.parametrize("kwargs", [{}, {"identifier_source": "source_url"}], ids=["default", "source_url"])
@@ -640,3 +644,12 @@ def test_source_url_identifier_source_keeps_sanitized_discovery_url(kwargs: dict
     )
     assert root_identifier(harvested.arc_json) == LinkedDataMapper.sanitize_identifier(source_url)
     assert root_identifier(harvested.arc_json) != "doi_org_10_5447_ipk_2011_0"
+
+
+def test_unknown_identifier_source_is_rejected_and_names_allowed_values() -> None:
+    """A typo such as ``doi`` fails at config load, listing the allowed values."""
+    with pytest.raises(ValidationError) as exc_info:
+        MapperConfig.model_validate({"schema_org_general": {"identifier_source": "doi"}})
+    message = str(exc_info.value)
+    assert "source_url" in message
+    assert "dataset_url" in message

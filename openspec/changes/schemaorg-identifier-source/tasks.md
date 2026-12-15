@@ -7,7 +7,7 @@
 - [x] 1.3 T3: without `schema:url` → `sameAs` → `@id` → DOI, in order
 - [x] 1.4 T4: no URL and no DOI → "no stable identifier" error
 - [x] 1.5 T5: default / `source_url` → identifier unchanged (regression)
-- [ ] 1.6 T6: config validation rejects an unknown `identifier_source` value
+- [x] 1.6 T6: config validation rejects an unknown `identifier_source` value
 - [ ] 1.7 T7: graph with several Datasets unaffected by the setting
 - [ ] 1.8 T8: golden file — e!DAL arc-export crate regenerated from a landing URL with `dataset_url` is byte-identical to
   `edal/10_5447_ipk_2011_0`
