@@ -467,9 +467,7 @@ def test_md_change_date_becomes_metadata_date_comment() -> None:
 
     arc = PhenoroamMapper().map_record(record)
 
-    assert [(c.Name, c.Value) for c in arc.Comments if c.Name == "Metadata Date"] == [
-        ("Metadata Date", "2024-08-13")
-    ]
+    assert [(c.Name, c.Value) for c in arc.Comments if c.Name == "Metadata Date"] == [("Metadata Date", "2024-08-13")]
 
 
 def test_missing_md_change_date_leaves_no_metadata_date_or_submission_date() -> None:
