@@ -44,12 +44,16 @@ class PhenoroamMapper(DataMapper[MappingContext]):
 
     accepts: ClassVar[PayloadKind] = PayloadKind.phenoroam_record
 
+    def __init__(self, placeholders: PlaceholderConfig | None = None) -> None:
+        """Store placeholder config for licence handling."""
+        self._placeholders = placeholders or PlaceholderConfig()
+
     @classmethod
     @override
     def from_config(cls, config: MapperConfig, *, resource_base_url: str | None = None) -> PhenoroamMapper:
-        """Construct a PhenoRoam mapper (no mapper-specific config fields)."""
-        _ = config, resource_base_url
-        return cls()
+        """Construct a PhenoRoam mapper from repository mapper configuration."""
+        _ = resource_base_url
+        return cls(config.placeholders)
 
     @override
     def map(self, payload: ParsedPayload, context: MappingContext) -> Iterable[HarvestedArc]:
@@ -79,7 +83,7 @@ class PhenoroamMapper(DataMapper[MappingContext]):
         # ``pr:itemLicense`` / ``license_text`` → ``ARC.License`` only (#559 / #672).
         return ARC.from_arc_investigation(
             investigation,
-            license=license_from_value(record.license_text, placeholders=PlaceholderConfig()),
+            license=license_from_value(record.license_text, placeholders=self._placeholders),
         )
 
     def _map_investigation(self, record: PhenoroamRecord, context: MappingContext) -> ArcInvestigation:
