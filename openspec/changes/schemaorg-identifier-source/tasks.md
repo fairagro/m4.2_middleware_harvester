@@ -4,7 +4,7 @@
 
 - [x] 1.1 T1: e!DAL page with a landing-URL `source_url` and `dataset_url` → `doi_org_10_5447_ipk_2011_0` (fails on main)
 - [x] 1.2 T2: same graph, two different `source_url` values → same identifier
-- [ ] 1.3 T3: without `schema:url` → `sameAs` → `@id` → DOI, in order
+- [x] 1.3 T3: without `schema:url` → `sameAs` → `@id` → DOI, in order
 - [ ] 1.4 T4: no URL and no DOI → "no stable identifier" error
 - [ ] 1.5 T5: default / `source_url` → identifier unchanged (regression)
 - [ ] 1.6 T6: config validation rejects an unknown `identifier_source` value

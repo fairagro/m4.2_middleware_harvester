@@ -1,5 +1,7 @@
 """Schema.org mapper identifier resolution unit tests."""
 
+import json
+
 import pytest
 from mapper_test_helpers import (
     BLANK_NODE_ID,
@@ -577,3 +579,31 @@ def test_dataset_url_source_gives_same_id_for_two_discovery_urls() -> None:
         )
     }
     assert ids == {"doi_org_10_5447_ipk_2011_0"}
+
+
+@pytest.mark.parametrize(
+    ("extra", "expected"),
+    [
+        (
+            {"@id": "https://example.org/atid", "sameAs": "https://example.org/sameas"},
+            "example_org_sameas",
+        ),
+        (
+            {"@id": "https://example.org/atid", "identifier": "https://doi.org/10.1234/abc"},
+            "example_org_atid",
+        ),
+        ({"identifier": "https://doi.org/10.1234/abc"}, "10.1234/abc"),
+    ],
+    ids=["sameAs-before-@id", "@id-before-DOI", "DOI-last"],
+)
+def test_dataset_url_source_without_url_falls_back_to_sameas_then_id_then_doi(
+    extra: dict[str, str], expected: str
+) -> None:
+    """Without ``url``: ``sameAs``, then ``@id``, then the DOI; the discovery URL is never used."""
+    payload = json.dumps({"@context": {"@vocab": "https://schema.org/"}, "@type": "Dataset", "name": "d", **extra})
+    harvested = first_harvest(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url").map_graph(
+            parse_jsonld(payload), MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2"))
+        )
+    )
+    assert root_identifier(harvested.arc_json) == expected
