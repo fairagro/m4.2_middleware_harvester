@@ -9,7 +9,7 @@
 - [x] 1.5 T5: default / `source_url` → identifier unchanged (regression)
 - [x] 1.6 T6: config validation rejects an unknown `identifier_source` value
 - [x] 1.7 T7: graph with several Datasets unaffected by the setting
-- [ ] 1.8 T8: golden file — e!DAL arc-export crate regenerated from a landing URL with `dataset_url` is byte-identical to
+- [x] 1.8 T8: golden file — e!DAL arc-export crate regenerated from a landing URL with `dataset_url` is byte-identical to
   `edal/10_5447_ipk_2011_0`
 
 ## 2. Close
