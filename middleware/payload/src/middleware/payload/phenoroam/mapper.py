@@ -101,7 +101,9 @@ class PhenoroamMapper(DataMapper[MappingContext]):
 
     def _map_study(self, record: PhenoroamRecord) -> ArcStudy:
         title = (
-            (record.study.study_title if record.study else None) or record.title or self._investigation_title(record)
+            ((record.study.study_title if record.study else None) or "").strip()
+            or record.title
+            or self._investigation_title(record)
         )
         description = (record.study.study_description if record.study else None) or record.description
         study = ArcStudy.create(
