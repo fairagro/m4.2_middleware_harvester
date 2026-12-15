@@ -470,3 +470,13 @@ def test_md_change_date_becomes_metadata_date_comment() -> None:
     assert [(c.Name, c.Value) for c in arc.Comments if c.Name == "Metadata Date"] == [
         ("Metadata Date", "2024-08-13")
     ]
+
+
+def test_missing_md_change_date_leaves_no_metadata_date_or_submission_date() -> None:
+    """#749: no itemMDChangeDate → no Metadata Date comment and no invented date."""
+    record = PhenoroamRecord(item_uuid="abc-uuid", title="Dataset")
+
+    arc = PhenoroamMapper().map_record(record)
+
+    assert not arc.SubmissionDate
+    assert not [c for c in arc.Comments if c.Name == "Metadata Date"]
