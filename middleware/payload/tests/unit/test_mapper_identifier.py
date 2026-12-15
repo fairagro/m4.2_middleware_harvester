@@ -653,3 +653,30 @@ def test_unknown_identifier_source_is_rejected_and_names_allowed_values() -> Non
     message = str(exc_info.value)
     assert "source_url" in message
     assert "dataset_url" in message
+
+
+@pytest.mark.parametrize("kwargs", [{}, {"identifier_source": "dataset_url"}], ids=["source_url", "dataset_url"])
+def test_multi_dataset_page_ids_do_not_depend_on_identifier_source(kwargs: dict[str, str]) -> None:
+    """A page with several Datasets keeps its per-subject ids whatever ``identifier_source`` says."""
+    schema = Namespace("https://schema.org/")
+    graph = Graph()
+    for subject, title in (
+        (URIRef("https://example.org/dataset/alpha"), "Dataset Alpha"),
+        (URIRef("https://example.org/dataset/beta"), "Dataset Beta"),
+    ):
+        graph.add((subject, RDF.type, schema.Dataset))
+        graph.add((subject, schema.name, Literal(title)))
+
+    harvested = list(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), **kwargs).map_graph(
+            graph,
+            MappingContext(
+                source_url=as_source_url("https://example.org/catalog/page"),
+                harvest_source_id="catalog_page_1",
+            ),
+        )
+    )
+    assert [root_identifier(item.arc_json) for item in harvested] == [
+        "example_org_dataset_alpha",
+        "example_org_dataset_beta",
+    ]
