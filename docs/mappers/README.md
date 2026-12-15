@@ -32,6 +32,19 @@ All keyword-producing mappers write Investigation Comments via `middleware.paylo
 Study / protocol **Keywords** parameters are not used for this contract. `#417` OntologyAnnotation-only keywords remain
 superseded (API Comments → DefinedTerm: api#578 / api#663).
 
+## Provided downstream by the API (#751)
+
+Two mandatory properties of the FAIRagro Publication Metadata Set are not set by any mapper. The middleware API adds
+them for the authorized RDI, so mapper documents do not list them:
+
+| PMS property | Written by the API as                                                                | Issue                                                                          |
+| ------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Source RDI   | `includedInDataCatalog` (`DataCatalog`, name + URL from the API's RDI registry)      | [api#768](https://github.com/fairagro/m4.2_advanced_middleware_api/issues/768) |
+| Subject      | Default AGROVOC subject per RDI, when the record carries none; a record subject wins | [api#769](https://github.com/fairagro/m4.2_advanced_middleware_api/issues/769) |
+
+Mappers MUST NOT add a Source RDI or a default Subject themselves, and the Search Hub jq ingest is not the place for
+them either.
+
 ## Front matter (MVP)
 
 Base documents:
