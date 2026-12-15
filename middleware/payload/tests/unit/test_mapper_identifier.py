@@ -617,3 +617,26 @@ def test_dataset_url_source_without_url_or_doi_fails_even_with_discovery_url() -
     mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url")
     with pytest.raises(ValueError, match="no stable identifier"):
         list(mapper.map_graph(graph, MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2"))))
+
+
+@pytest.mark.parametrize("kwargs", [{}, {"identifier_source": "source_url"}], ids=["default", "source_url"])
+def test_source_url_identifier_source_keeps_sanitized_discovery_url(kwargs: dict[str, str]) -> None:
+    """Without ``dataset_url`` the id is still the sanitized discovery URL (BonaRes, Publisso unchanged)."""
+    graph = parse_jsonld(
+        """
+        {
+          "@context": {"@vocab": "https://schema.org/"},
+          "@type": "Dataset",
+          "url": "https://doi.org/10.5447/ipk/2011/0",
+          "name": "e!DAL dataset"
+        }
+        """
+    )
+    source_url = "https://doi.ipk-gatersleben.de:443/DOI/0b0cc0d9-0000-0000-0000-000000000000/2"
+    harvested = first_harvest(
+        GeneralSchemaOrgMapper(PlaceholderConfig(), **kwargs).map_graph(
+            graph, MappingContext(source_url=as_source_url(source_url))
+        )
+    )
+    assert root_identifier(harvested.arc_json) == LinkedDataMapper.sanitize_identifier(source_url)
+    assert root_identifier(harvested.arc_json) != "doi_org_10_5447_ipk_2011_0"
