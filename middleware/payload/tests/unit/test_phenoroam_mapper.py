@@ -128,6 +128,16 @@ def test_study_title_falls_back_to_investigation_title() -> None:
     assert study.Title == "Investigation title"
 
 
+def test_whitespace_study_title_counts_as_missing() -> None:
+    record = PhenoroamRecord(
+        item_uuid="abc",
+        study=PhenoroamStudyBlock(study_title="   ", investigation_title="Investigation title"),
+    )
+    arc = PhenoroamMapper().map_record(record)
+    study = next(iter(arc.Studies))
+    assert study.Title == "Investigation title"
+
+
 def test_datafile_links_are_comments_not_file_outputs() -> None:
     record = PhenoroamRecord(
         item_uuid="abc-uuid",
