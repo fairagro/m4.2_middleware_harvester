@@ -14,11 +14,12 @@ from middleware.parsing.discovery import XmlDiscoveryResult
 from middleware.parsing.parser.phenoroam_xml import PhenoroamXmlParser
 from middleware.payload.data_mapper import DataMapper
 from middleware.payload.kinds import PayloadKind
-from middleware.payload.mapper_config import MapperType
+from middleware.payload.mapper_config import MapperConfig, MapperType, PhenoroamGeneralMapperConfig
 from middleware.payload.mapping_context import MappingContext
 from middleware.payload.parsed_payload import ParsedPayload
 from middleware.payload.phenoroam.mapper import PhenoroamMapper
 from middleware.payload.phenoroam.models import PhenoroamBBox, PhenoroamPerson, PhenoroamRecord, PhenoroamStudyBlock
+from middleware.payload.placeholders import PlaceholderConfig
 
 _ = (_register_parsers, _register_mappers)
 
@@ -339,6 +340,23 @@ def test_phenoroam_missing_license_keeps_arctrl_default() -> None:
 
     assert _rocrate_license_text(arc_json) == "ALL RIGHTS RESERVED BY THE AUTHORS"
     assert comment_text(arc_json, "License") is None
+
+
+def test_phenoroam_placeholder_license_falls_back_to_arctrl_default() -> None:
+    """#749: ``mapper.placeholders`` applies to the licence (parity with MODS)."""
+    config = MapperConfig(
+        phenoroam_general=PhenoroamGeneralMapperConfig(),
+        placeholders=PlaceholderConfig(values=frozenset({"No information provided"})),
+    )
+    record = PhenoroamRecord(
+        item_uuid="abc-uuid",
+        title="Placeholder licence",
+        license_text="No information provided",
+    )
+
+    arc_json = str(PhenoroamMapper.from_config(config).map_record(record).ToROCrateJsonString())
+
+    assert _rocrate_license_text(arc_json) == "ALL RIGHTS RESERVED BY THE AUTHORS"
 
 
 def test_phenoroam_assay_output_uri_is_unchanged() -> None:
