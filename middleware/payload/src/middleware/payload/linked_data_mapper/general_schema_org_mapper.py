@@ -74,10 +74,21 @@ class GeneralSchemaOrgMapper(LinkedDataMapper):
     ``_SchemaOrgRun``); identifier cascade and publisher policy stay here.
     """
 
-    def __init__(self, placeholders: PlaceholderConfig, *, affiliation_from_street_address: bool = False) -> None:
-        """Create a mapper; ``affiliation_from_street_address`` opts in to the street-address affiliation rule."""
+    def __init__(
+        self,
+        placeholders: PlaceholderConfig,
+        *,
+        affiliation_from_street_address: bool = False,
+        identifier_source: str = "source_url",
+    ) -> None:
+        """Create a mapper.
+
+        ``affiliation_from_street_address`` opts in to the street-address affiliation rule;
+        ``identifier_source="dataset_url"`` derives the id from the page's own URL, not the discovery URL.
+        """
         super().__init__(placeholders)
         self.affiliation_from_street_address = affiliation_from_street_address
+        self.identifier_source = identifier_source
 
     @classmethod
     @override
@@ -267,7 +278,7 @@ class _SchemaOrgRun:
         publication_doi = self.mapper.pick_canonical_doi(all_dois)
         alternate_dois = tuple(doi for doi in all_dois if doi != publication_doi) if publication_doi else ()
 
-        if use_page_harvest_id:
+        if use_page_harvest_id and self.mapper.identifier_source != "dataset_url":
             harvest_id = self.mapper.resolve_harvest_source_identifier(context)
             if harvest_id:
                 return _IdentifierPlan(harvest_id, publication_doi, alternate_dois)
