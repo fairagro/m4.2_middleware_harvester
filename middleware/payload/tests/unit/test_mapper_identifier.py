@@ -607,3 +607,13 @@ def test_dataset_url_source_without_url_falls_back_to_sameas_then_id_then_doi(
         )
     )
     assert root_identifier(harvested.arc_json) == expected
+
+
+def test_dataset_url_source_without_url_or_doi_fails_even_with_discovery_url() -> None:
+    """The discovery URL is never a fallback: no page URL and no DOI means no stable identifier."""
+    graph = parse_jsonld(
+        '{"@context": {"@vocab": "https://schema.org/"}, "@type": "Dataset", "name": "no ids"}'
+    )
+    mapper = GeneralSchemaOrgMapper(PlaceholderConfig(), identifier_source="dataset_url")
+    with pytest.raises(ValueError, match="no stable identifier"):
+        list(mapper.map_graph(graph, MappingContext(source_url=as_source_url("https://doi.ipk-gatersleben.de/DOI/x/2"))))
