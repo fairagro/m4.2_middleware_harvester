@@ -105,6 +105,14 @@ def test_ckanext_dcat_mapper_modified_is_root_date_modified() -> None:
     assert root["dateModified"] == "2025-11-25T11:50:01.747313"
 
 
+def test_ckanext_dcat_mapper_modified_has_no_modified_comment() -> None:
+    """The source modification date is not duplicated as a ``Modified`` Comment (#749)."""
+    graph = _base_graph()
+    graph.add((SUBJECT, DCTERMS.modified, Literal("2025-11-25T11:50:01.747313")))
+
+    assert _comment_text(_mapped_arc_json(graph), "Modified") is None
+
+
 def test_ckanext_dcat_mapper_identifier_uses_shared_sanitize() -> None:
     subject = URIRef("https://example.org/dataset/abc.123")
     graph = Graph()
