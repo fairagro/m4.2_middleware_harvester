@@ -95,6 +95,20 @@ def test_ckanext_dcat_mapper_release_date_falls_back_to_modified() -> None:
     assert root_dates(_mapped_arc_json(graph)) == {"datePublished": "2026-01-02"}
 
 
+def test_ckanext_dcat_mapper_non_date_issued_gives_no_release_date() -> None:
+    """A ``dcterms:issued`` that is not an ISO 8601 date is not a release date (#749).
+
+    The Investigation cannot show it: with no date ARCtrl stamps the serialisation time. The Study keeps it unset.
+    """
+    graph = _base_graph()
+    graph.remove((SUBJECT, DCTERMS.issued, None))
+    graph.add((SUBJECT, DCTERMS.issued, Literal("last week")))
+
+    arc = ARC.from_rocrate_json_string(_mapped_arc_json(graph))
+
+    assert arc.Studies[0].PublicReleaseDate is None
+
+
 def test_ckanext_dcat_mapper_modified_is_root_date_modified() -> None:
     """``dcterms:modified`` becomes the RO-Crate root ``dateModified``, unchanged (#749)."""
     graph = _base_graph()
