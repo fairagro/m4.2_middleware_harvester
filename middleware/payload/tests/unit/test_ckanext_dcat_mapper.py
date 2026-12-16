@@ -95,6 +95,36 @@ def test_ckanext_dcat_mapper_release_date_falls_back_to_modified() -> None:
     assert root_dates(_mapped_arc_json(graph)) == {"datePublished": "2026-01-02"}
 
 
+def test_ckanext_dcat_mapper_modified_is_root_date_modified() -> None:
+    """``dcterms:modified`` becomes the RO-Crate root ``dateModified``, unchanged (#749)."""
+    graph = _base_graph()
+    graph.add((SUBJECT, DCTERMS.modified, Literal("2025-11-25T11:50:01.747313")))
+
+    root = next(item for item in json.loads(_mapped_arc_json(graph))["@graph"] if item.get("@id") == "./")
+
+    assert root["dateModified"] == "2025-11-25T11:50:01.747313"
+
+
+def test_ckanext_dcat_mapper_modified_has_no_modified_comment() -> None:
+    """The source modification date is not duplicated as a ``Modified`` Comment (#749)."""
+    graph = _base_graph()
+    graph.add((SUBJECT, DCTERMS.modified, Literal("2025-11-25T11:50:01.747313")))
+
+    assert _comment_text(_mapped_arc_json(graph), "Modified") is None
+
+
+@pytest.mark.parametrize("modified", ["last week", None])
+def test_ckanext_dcat_mapper_non_date_or_missing_modified_gives_no_date_modified(modified: str | None) -> None:
+    """A ``dcterms:modified`` that is not a date, or absent, leaves the root without ``dateModified`` (#749)."""
+    graph = _base_graph()
+    if modified is not None:
+        graph.add((SUBJECT, DCTERMS.modified, Literal(modified)))
+
+    root = next(item for item in json.loads(_mapped_arc_json(graph))["@graph"] if item.get("@id") == "./")
+
+    assert "dateModified" not in root
+
+
 def test_ckanext_dcat_mapper_identifier_uses_shared_sanitize() -> None:
     subject = URIRef("https://example.org/dataset/abc.123")
     graph = Graph()

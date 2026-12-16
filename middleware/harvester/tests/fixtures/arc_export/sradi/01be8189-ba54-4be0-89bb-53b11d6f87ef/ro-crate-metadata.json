@@ -112,12 +112,6 @@
       "text": "https://agrihub.gis.lrg.tum.de/dataset/01be8189-ba54-4be0-89bb-53b11d6f87ef"
     },
     {
-      "@id": "#LDComment_Modified_2025-11-25T11:50:01.747313",
-      "@type": "Comment",
-      "name": "Modified",
-      "text": "2025-11-25T11:50:01.747313"
-    },
-    {
       "@id": "#LDComment_Keywords_Transportpfad",
       "@type": "Comment",
       "name": "Keywords",
@@ -164,6 +158,7 @@
       "additionalType": "Investigation",
       "identifier": "agrihub_gis_lrg_tum_de_dataset_01be8189-ba54-4be0-89bb-53b11d6f87ef",
       "datePublished": "2025-11-25T11:50:01.747303",
+      "dateModified": "2025-11-25T11:50:01.747313",
       "description": "Der Datensatz zeigt die im Rahmen des LandModell errechneten Hof-Feld Transportpfade für Einzelparzellen. Der Hof ist in diesem Fall die Forschungsstation Dürnast. Details zur Methode finden sich in https://geodaesie.info/sites/default/files/privat/zfv_2016_3_Machl_et-al.pdf bzw. http://mediatum.ub.tum.de/1294154",
       "hasPart": [
         {
@@ -180,9 +175,6 @@
         },
         {
           "@id": "#LDComment_Landing_Page_https://agrihub.gis.lrg.tum.de/dataset/01be8189-ba54-4be0-89bb-53b11d6f87ef"
-        },
-        {
-          "@id": "#LDComment_Modified_2025-11-25T11:50:01.747313"
         },
         {
           "@id": "#LDComment_Keywords_Transportpfad"

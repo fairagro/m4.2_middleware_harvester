@@ -32,6 +32,7 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS
 from rdflib.term import Node
 
+from middleware.payload.arc_dates import date_modified_comment
 from middleware.payload.harvested_arc import HarvestedArc
 from middleware.payload.keyword_comments import add_keyword_comments
 from middleware.payload.linked_data_mapper.linked_data_mapper import LinkedDataMapper, MappingContext
@@ -292,8 +293,8 @@ class _CkanextDcatRun:
             inv.Comments.append(Comment.create("Landing Page", landing_page))
 
         modified = view.text(DCTERMS.modified)
-        if modified:
-            inv.Comments.append(Comment.create("Modified", modified))
+        if date_modified := date_modified_comment(modified):
+            inv.Comments.append(date_modified)
 
         add_keyword_comments(inv, subjects=[(label, None) for label in view.texts(DCAT.keyword)])
 
