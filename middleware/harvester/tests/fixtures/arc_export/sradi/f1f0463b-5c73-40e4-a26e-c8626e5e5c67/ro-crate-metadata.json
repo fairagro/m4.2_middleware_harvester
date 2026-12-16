@@ -142,12 +142,6 @@
       "text": "https://agrihub.gis.lrg.tum.de/dataset/f1f0463b-5c73-40e4-a26e-c8626e5e5c67"
     },
     {
-      "@id": "#LDComment_Modified_2025-11-25T11:57:25.115017",
-      "@type": "Comment",
-      "name": "Modified",
-      "text": "2025-11-25T11:57:25.115017"
-    },
-    {
       "@id": "#LDComment_Keywords_Ackerschlagdatei,_field_card,_field_documentation,_Schlagdokumentation",
       "@type": "Comment",
       "name": "Keywords",
@@ -212,6 +206,7 @@
       "additionalType": "Investigation",
       "identifier": "agrihub_gis_lrg_tum_de_dataset_f1f0463b-5c73-40e4-a26e-c8626e5e5c67",
       "datePublished": "2025-11-25T11:56:59.534919",
+      "dateModified": "2025-11-25T11:57:25.115017",
       "description": "Field cards for Roggenstein from 2015 to 2021:\r\nInformation about sowing/harvesting, fertilization, farming measures as tillage operations and equipment, and management for crop protection.",
       "hasPart": [
         {
@@ -228,9 +223,6 @@
         },
         {
           "@id": "#LDComment_Landing_Page_https://agrihub.gis.lrg.tum.de/dataset/f1f0463b-5c73-40e4-a26e-c8626e5e5c67"
-        },
-        {
-          "@id": "#LDComment_Modified_2025-11-25T11:57:25.115017"
         },
         {
           "@id": "#LDComment_Keywords_Ackerschlagdatei,_field_card,_field_documentation,_Schlagdokumentation"

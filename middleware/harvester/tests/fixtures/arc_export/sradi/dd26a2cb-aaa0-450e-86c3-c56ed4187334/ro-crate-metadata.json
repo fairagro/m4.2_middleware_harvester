@@ -142,12 +142,6 @@
       "text": "https://agrihub.gis.lrg.tum.de/dataset/dd26a2cb-aaa0-450e-86c3-c56ed4187334"
     },
     {
-      "@id": "#LDComment_Modified_2025-11-25T11:58:35.098721",
-      "@type": "Comment",
-      "name": "Modified",
-      "text": "2025-11-25T11:58:35.098721"
-    },
-    {
       "@id": "#LDComment_Keywords_land_degradation,_land_governance,_land_resources,_sustainable_use_of_water,_water_resources,_water_scarcity",
       "@type": "Comment",
       "name": "Keywords",
@@ -218,6 +212,7 @@
       "additionalType": "Investigation",
       "identifier": "agrihub_gis_lrg_tum_de_dataset_dd26a2cb-aaa0-450e-86c3-c56ed4187334",
       "datePublished": "2025-11-25T11:58:33.323132",
+      "dateModified": "2025-11-25T11:58:35.098721",
       "description": "“The state of the world’s land and water resources for food and agriculture: Systems at breaking point (SOLAW 2021)” Synthesis Report comes at a time when human pressures on the systems of land, soils and fresh water are intensifying, just when they are being pushed to their productive limits. The impacts of climate change are already constraining rainfed and irrigated production over and above the environmental consequences resulting from decades of unsustainable use.\r\nSOLAW 2021 provides solutions away from the business-as-usual approach, injecting a sense of urgency in making the necessary transformation at the roots of the global food systems - water, land and soils – and inspiring uptake by decision-makers at the global, regional and national levels. The SOLAW 2021 Synthesis Report presents the main findings and recommendations of the full SOLAW 2021 report and background studies, which will be published in early 2022.",
       "hasPart": [
         {
@@ -234,9 +229,6 @@
         },
         {
           "@id": "#LDComment_Landing_Page_https://agrihub.gis.lrg.tum.de/dataset/dd26a2cb-aaa0-450e-86c3-c56ed4187334"
-        },
-        {
-          "@id": "#LDComment_Modified_2025-11-25T11:58:35.098721"
         },
         {
           "@id": "#LDComment_Keywords_land_degradation,_land_governance,_land_resources,_sustainable_use_of_water,_water_resources,_water_scarcity"
