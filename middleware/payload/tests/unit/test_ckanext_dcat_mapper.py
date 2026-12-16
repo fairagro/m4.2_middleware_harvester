@@ -95,6 +95,56 @@ def test_ckanext_dcat_mapper_release_date_falls_back_to_modified() -> None:
     assert root_dates(_mapped_arc_json(graph)) == {"datePublished": "2026-01-02"}
 
 
+def test_ckanext_dcat_mapper_non_date_issued_gives_no_release_date() -> None:
+    """A ``dcterms:issued`` that is not an ISO 8601 date is not a release date (#749).
+
+    The Investigation cannot show it: with no date ARCtrl stamps the serialisation time. The Study keeps it unset.
+    """
+    graph = _base_graph()
+    graph.remove((SUBJECT, DCTERMS.issued, None))
+    graph.add((SUBJECT, DCTERMS.issued, Literal("last week")))
+
+    arc = ARC.from_rocrate_json_string(_mapped_arc_json(graph))
+
+    assert arc.Studies[0].PublicReleaseDate is None
+
+
+@pytest.mark.parametrize("issued", ["2025-11-25T11:50:01.747313", "2025"])
+def test_ckanext_dcat_mapper_valid_issued_passes_through_unchanged(issued: str) -> None:
+    """An ISO 8601 ``dcterms:issued`` (date-time or bare year) is the release date as written (#749)."""
+    graph = _base_graph()
+    graph.remove((SUBJECT, DCTERMS.issued, None))
+    graph.add((SUBJECT, DCTERMS.issued, Literal(issued)))
+
+    arc = ARC.from_rocrate_json_string(_mapped_arc_json(graph))
+
+    assert (arc.PublicReleaseDate, arc.Studies[0].PublicReleaseDate) == (issued, issued)
+
+
+def test_ckanext_dcat_mapper_non_date_issued_falls_back_to_valid_modified() -> None:
+    """A non-date ``dcterms:issued`` is skipped; a valid ``dcterms:modified`` is the release date (#749)."""
+    graph = _base_graph()
+    graph.remove((SUBJECT, DCTERMS.issued, None))
+    graph.add((SUBJECT, DCTERMS.issued, Literal("last week")))
+    graph.add((SUBJECT, DCTERMS.modified, Literal("2026-01-02")))
+
+    arc = ARC.from_rocrate_json_string(_mapped_arc_json(graph))
+
+    assert (arc.PublicReleaseDate, arc.Studies[0].PublicReleaseDate) == ("2026-01-02", "2026-01-02")
+
+
+def test_ckanext_dcat_mapper_no_valid_date_leaves_release_date_unset() -> None:
+    """With neither ``issued`` nor ``modified`` a date, no raw string becomes the release date (#749)."""
+    graph = _base_graph()
+    graph.remove((SUBJECT, DCTERMS.issued, None))
+    graph.add((SUBJECT, DCTERMS.issued, Literal("last week")))
+    graph.add((SUBJECT, DCTERMS.modified, Literal("yesterday")))
+
+    arc = ARC.from_rocrate_json_string(_mapped_arc_json(graph))
+
+    assert arc.Studies[0].PublicReleaseDate is None
+
+
 def test_ckanext_dcat_mapper_modified_is_root_date_modified() -> None:
     """``dcterms:modified`` becomes the RO-Crate root ``dateModified``, unchanged (#749)."""
     graph = _base_graph()
