@@ -293,8 +293,6 @@ class _CkanextDcatRun:
             inv.Comments.append(Comment.create("Landing Page", landing_page))
 
         modified = view.text(DCTERMS.modified)
-        if modified:
-            inv.Comments.append(Comment.create("Modified", modified))
         if date_modified := date_modified_comment(modified):
             inv.Comments.append(date_modified)
 
