@@ -95,6 +95,16 @@ def test_ckanext_dcat_mapper_release_date_falls_back_to_modified() -> None:
     assert root_dates(_mapped_arc_json(graph)) == {"datePublished": "2026-01-02"}
 
 
+def test_ckanext_dcat_mapper_modified_is_root_date_modified() -> None:
+    """``dcterms:modified`` becomes the RO-Crate root ``dateModified``, unchanged (#749)."""
+    graph = _base_graph()
+    graph.add((SUBJECT, DCTERMS.modified, Literal("2025-11-25T11:50:01.747313")))
+
+    root = next(item for item in json.loads(_mapped_arc_json(graph))["@graph"] if item.get("@id") == "./")
+
+    assert root["dateModified"] == "2025-11-25T11:50:01.747313"
+
+
 def test_ckanext_dcat_mapper_identifier_uses_shared_sanitize() -> None:
     subject = URIRef("https://example.org/dataset/abc.123")
     graph = Graph()
