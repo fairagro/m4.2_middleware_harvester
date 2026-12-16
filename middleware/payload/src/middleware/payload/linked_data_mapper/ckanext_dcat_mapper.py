@@ -34,6 +34,7 @@ from rdflib.term import Node
 
 from middleware.payload.arc_dates import date_modified_comment
 from middleware.payload.harvested_arc import HarvestedArc
+from middleware.payload.iso_dates import iso_date
 from middleware.payload.keyword_comments import add_keyword_comments
 from middleware.payload.linked_data_mapper.linked_data_mapper import LinkedDataMapper, MappingContext
 from middleware.payload.linked_data_mapper.stable_graph import ResourceView, StableGraph
@@ -208,7 +209,7 @@ class _CkanextDcatRun:
 
     def _release_date(self, subject: Node) -> str | None:
         """RO-Crate ``datePublished``: ``dcterms:issued``, else ``dcterms:modified``."""
-        return self.view(subject).text(DCTERMS.issued) or self.view(subject).text(DCTERMS.modified) or None
+        return iso_date(self.view(subject).text(DCTERMS.issued)) or self.view(subject).text(DCTERMS.modified) or None
 
     def _map_study(self, subject: Node, investigation_id: str, *, title: str) -> ArcStudy:
         description = self.view(subject).text(DCTERMS.description) or ""
