@@ -209,7 +209,7 @@ class _CkanextDcatRun:
 
     def _release_date(self, subject: Node) -> str | None:
         """RO-Crate ``datePublished``: ``dcterms:issued``, else ``dcterms:modified``."""
-        return iso_date(self.view(subject).text(DCTERMS.issued)) or self.view(subject).text(DCTERMS.modified) or None
+        return iso_date(self.view(subject).text(DCTERMS.issued)) or iso_date(self.view(subject).text(DCTERMS.modified))
 
     def _map_study(self, subject: Node, investigation_id: str, *, title: str) -> ArcStudy:
         description = self.view(subject).text(DCTERMS.description) or ""
