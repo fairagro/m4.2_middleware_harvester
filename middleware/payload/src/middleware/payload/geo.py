@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
+_MIN_ORDINATES = 2  # x y
+_MAX_ORDINATES = 4  # x y [z] [m]
 _NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 
 
@@ -33,19 +35,42 @@ def bounding_box(
     return f"{s} {w} {n} {e}"
 
 
+class WktError(ValueError):
+    """A WKT geometry that cannot be read as plain ``lon lat`` coordinate lists."""
+
+
+def _wkt_pairs(wkt: str) -> list[tuple[float, float]]:
+    """``lon lat`` pairs of one WKT geometry; ``EMPTY`` has none; anything malformed raises ``WktError``."""
+    body = re.sub(r"\b[A-Za-z]+\b", " ", wkt)
+    depth = 0
+    for char in body:
+        depth += (char == "(") - (char == ")")
+        if depth < 0:
+            break
+    if depth != 0:
+        raise WktError(f"unbalanced parentheses in {wkt!r}")
+    pairs: list[tuple[float, float]] = []
+    for chunk in re.split(r"[,()]", body):
+        tokens = chunk.split()
+        if not tokens:
+            continue
+        if not _MIN_ORDINATES <= len(tokens) <= _MAX_ORDINATES or not all(_NUMBER.fullmatch(token) for token in tokens):
+            raise WktError(f"unreadable coordinates {chunk.strip()!r} in {wkt!r}")
+        pairs.append((float(tokens[0]), float(tokens[1])))
+    if not pairs and "EMPTY" not in wkt.upper():
+        raise WktError(f"no coordinates in {wkt!r}")
+    return pairs
+
+
 def wkt_bounding_box(wkts: Iterable[str]) -> str | None:
     """Return a ``Bounding Box`` string covering every ``lon lat`` pair in the WKT geometries.
 
-    Min/max over all coordinate pairs; extra Z/M ordinates are ignored.
+    Min/max over all coordinate pairs; extra Z/M ordinates are ignored. ``EMPTY`` geometries
+    add nothing (``None`` when nothing is left). A malformed geometry raises ``WktError``:
+    a box from the remaining literals would mislead.
     """
-    lons: list[float] = []
-    lats: list[float] = []
-    for wkt in wkts:
-        for pair in re.findall(r"[^,()]+", wkt.split("(", 1)[-1]):
-            numbers = _NUMBER.findall(pair)
-            if len(numbers) > 1:
-                lons.append(float(numbers[0]))
-                lats.append(float(numbers[1]))
-    if not lons:
+    pairs = [pair for wkt in wkts for pair in _wkt_pairs(wkt)]
+    if not pairs:
         return None
+    lons, lats = zip(*pairs, strict=True)
     return bounding_box(min(lons), min(lats), max(lons), max(lats))

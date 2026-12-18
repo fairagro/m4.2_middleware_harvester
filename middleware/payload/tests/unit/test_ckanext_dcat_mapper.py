@@ -506,7 +506,7 @@ def test_ckanext_dcat_mapper_from_config_applies_spatial_extent_max_chars() -> N
     graph = _base_graph()
     location = URIRef("https://agrihub.example.org/location/1")
     graph.add((SUBJECT, DCTERMS.spatial, location))
-    wkt = "POINT (" + "1" * 92 + ")"
+    wkt = "POINT (" + "1" * 45 + " " + "1" * 46 + ")"
     assert len(wkt) == 100
     graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
 
@@ -636,6 +636,23 @@ def test_ckanext_dcat_mapper_no_or_empty_wkt_gives_no_bounding_box_and_no_warnin
     assert len(results) == 1
     assert "Spatial Sampling" not in results[0].arc_json
     assert results[0].warnings == ()
+
+
+def test_ckanext_dcat_mapper_unparsable_wkt_warns_and_gives_no_box_but_harvests_the_dataset() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    graph.add((location, _LOCN.geometry, Literal("POLYGON ((11 48, 12", datatype=_GSP.wktLiteral)))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(results) == 1
+    harvested = results[0]
+    assert "Spatial Sampling" not in harvested.arc_json
+    assert root_title(harvested.arc_json) == "Soil³ - Sustainable Subsoil Management"
+    assert len(harvested.warnings) == 1
+    assert str(SUBJECT) in harvested.warnings[0]
+    assert "Bounding Box" in harvested.warnings[0]
 
 
 # --- no invented data files (#353) ------------------------------------------

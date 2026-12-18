@@ -33,7 +33,7 @@ from rdflib.namespace import DCTERMS
 from rdflib.term import Node
 
 from middleware.payload.arc_dates import date_modified_comment
-from middleware.payload.geo import wkt_bounding_box
+from middleware.payload.geo import WktError, wkt_bounding_box
 from middleware.payload.harvested_arc import HarvestedArc
 from middleware.payload.iso_dates import iso_date
 from middleware.payload.keyword_comments import add_keyword_comments
@@ -139,7 +139,7 @@ class _CkanextDcatRun:
         identifier = self._investigation_identifier(subject, title)
 
         investigation = self._map_investigation(subject, identifier=identifier, title=title, warnings=warnings)
-        study = self._map_study(subject, identifier, title=title)
+        study = self._map_study(subject, identifier, title=title, warnings=warnings)
         investigation.AddStudy(study)
         assay = self._map_assay(subject, identifier, title=title)
         investigation.AddAssay(assay)
@@ -212,7 +212,7 @@ class _CkanextDcatRun:
         """RO-Crate ``datePublished``: ``dcterms:issued``, else ``dcterms:modified``."""
         return iso_date(self.view(subject).text(DCTERMS.issued)) or iso_date(self.view(subject).text(DCTERMS.modified))
 
-    def _map_study(self, subject: Node, investigation_id: str, *, title: str) -> ArcStudy:
+    def _map_study(self, subject: Node, investigation_id: str, *, title: str, warnings: list[str]) -> ArcStudy:
         description = self.view(subject).text(DCTERMS.description) or ""
         study = ArcStudy.create(
             identifier=f"{investigation_id}_study",
@@ -221,16 +221,22 @@ class _CkanextDcatRun:
             public_release_date=self._release_date(subject),
         )
         study.AddTable(self._create_dataset_processing_table(subject))
-        if spatial_sampling := self._create_spatial_sampling_table(subject):
+        if spatial_sampling := self._create_spatial_sampling_table(subject, warnings):
             study.AddTable(spatial_sampling)
         return study
 
-    def _create_spatial_sampling_table(self, subject: Node) -> ArcTable | None:
+    def _create_spatial_sampling_table(self, subject: Node, warnings: list[str]) -> ArcTable | None:
         """Study Spatial Sampling with a ``Bounding Box`` covering the dataset's WKT geometries (#756)."""
         spatial = self.view(subject).resource(DCTERMS.spatial)
         if spatial is None:
             return None
-        bbox = wkt_bounding_box(self._wkt_literals(spatial))
+        try:
+            bbox = wkt_bounding_box(self._wkt_literals(spatial))
+        except WktError as error:
+            message = f"Bounding Box of {subject}: no box, {error}"
+            logger.warning(message)
+            warnings.append(message)
+            return None
         if bbox is None:
             return None
         table = ArcTable.init("Spatial Sampling")
