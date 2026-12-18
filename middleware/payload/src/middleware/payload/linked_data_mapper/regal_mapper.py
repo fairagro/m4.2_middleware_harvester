@@ -169,7 +169,7 @@ class _RegalRun:
         if not regal_id and not doi and not raw_id:
             raise ValueError("Regal record is missing both @id and doi")
 
-        investigation = self._map_investigation(subject, regal_id=regal_id, doi=doi, warnings=warnings)
+        investigation = self._map_investigation(subject, regal_id=regal_id, doi=doi, raw_id=raw_id, warnings=warnings)
         study = self._map_study(subject, investigation.Identifier)
         investigation.AddStudy(study)
         assay = self._map_assay(subject, investigation.Identifier, regal_id=regal_id, doi=doi, raw_id=raw_id)
@@ -189,10 +189,11 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
+        raw_id: str | None,
         warnings: list[str],
     ) -> ArcInvestigation:
         title = self._title(subject)
-        identifier = self._investigation_identifier(regal_id=regal_id, doi=doi, title=title)
+        identifier = self._investigation_identifier(regal_id=regal_id, doi=doi, raw_id=raw_id, title=title)
         description = self._join_texts(subject, DCTERMS.description)
         # dcterms:issued is the publication date (RO-Crate datePublished); Regal has no creation date.
         release_date = self.view(subject).text(DCTERMS.issued) or None
@@ -211,6 +212,8 @@ class _RegalRun:
         self._add_investigation_comments(inv, subject, institutions=institutions)
         if regal_id:
             inv.Comments.append(Comment.create("Landing Page", self._resource_url(regal_id)))
+        elif raw_id and raw_id.startswith(("http://", "https://")):
+            inv.Comments.append(Comment.create("Landing Page", raw_id))
         self._add_ontology_sources(inv)
         return inv
 
@@ -667,6 +670,7 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
+        raw_id: str | None = None,
         title: str,
     ) -> str:
         if regal_id:
@@ -677,6 +681,10 @@ class _RegalRun:
             doi_slug = self.mapper.sanitize_identifier(doi)
             if doi_slug:
                 return doi_slug
+        if raw_id:
+            raw_slug = self.mapper.sanitize_identifier(raw_id)
+            if raw_slug:
+                return raw_slug
         title_slug = self.mapper.to_identifier_slug(title)
         if title_slug:
             return title_slug

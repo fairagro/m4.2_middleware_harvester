@@ -199,6 +199,21 @@ def test_regal_mapper_raw_http_id_without_doi_is_mapped() -> None:
     assert len(results) == 1
 
 
+def test_regal_mapper_raw_http_id_drives_identifier_output_uri_and_landing_page() -> None:
+    """Without a Regal id or DOI the raw ``@id`` is the identity: identifier, Output [URI], Landing Page (#749)."""
+    raw_id = "https://other.example/resource/abc"
+    graph = Graph()
+    subject = URIRef(raw_id)
+    graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
+    graph.add((subject, DCTERMS.title, Literal("Raw id record")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert root_identifier(arc_json) == "other_example_resource_abc"
+    assert assay_output_uri(arc_json) == raw_id
+    assert comment_text(arc_json, "Landing Page") == raw_id
+
+
 def test_regal_mapper_doi_only_identifier_is_sanitized() -> None:
     """A DOI-derived Investigation identifier goes through the shared sanitizer (#358)."""
     graph = Graph()
