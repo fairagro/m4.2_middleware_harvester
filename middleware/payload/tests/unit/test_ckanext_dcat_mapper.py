@@ -506,7 +506,7 @@ def test_ckanext_dcat_mapper_from_config_applies_spatial_extent_max_chars() -> N
     graph = _base_graph()
     location = URIRef("https://agrihub.example.org/location/1")
     graph.add((SUBJECT, DCTERMS.spatial, location))
-    wkt = "POINT (" + "1" * 92 + ")"
+    wkt = "POINT (1." + "1" * 44 + " 1." + "1" * 43 + ")"
     assert len(wkt) == 100
     graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
 
@@ -564,6 +564,153 @@ def test_ckanext_dcat_mapper_keeps_placeholder_and_warns_for_wkt_over_the_cap(
     assert len(harvested.warnings) == 1
     assert str(SUBJECT) in harvested.warnings[0]
     assert str(len(huge_wkt)) in harvested.warnings[0]
+
+
+# --- Study Spatial Sampling bounding box from WKT (#756) ---------------------
+
+
+def test_ckanext_dcat_mapper_polygon_wkt_gives_study_bounding_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    wkt = "POLYGON ((11.0 48.0, 12.0 48.0, 12.0 49.5, 11.0 48.0))"
+    graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    # south west north east, from lon/lat pairs
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "48.0 11.0 49.5 12.0"}
+
+
+def test_ckanext_dcat_mapper_point_wkt_gives_degenerate_bounding_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    graph.add((location, _LOCN.geometry, Literal("POINT (11.69 48.40)", datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "48.4 11.69 48.4 11.69"}
+
+
+def test_ckanext_dcat_mapper_multipolygon_and_several_literals_give_one_covering_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    multipolygon = "MULTIPOLYGON (((11 48, 12 48, 12 49, 11 48)), ((13 50, 14 50, 14 51, 13 50)))"
+    graph.add((location, _LOCN.geometry, Literal(multipolygon, datatype=_GSP.wktLiteral)))
+    graph.add((location, _LOCN.geometry, Literal("POINT (10.5 47.5)", datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "47.5 10.5 51.0 14.0"}
+
+
+def test_ckanext_dcat_mapper_wkt_over_the_cap_keeps_placeholder_and_still_gives_the_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    huge_wkt = "MULTIPOLYGON(" + "(0 0, 1 1, 2 2)," * 1000 + "(0 0, 1 1, 5 7))"
+    assert len(huge_wkt) > 15_000
+    graph.add((location, _LOCN.geometry, Literal(huge_wkt, datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert (
+        _comment_text(arc_json, "Spatial Extent")
+        == "Geographic extent provided by the source RDI (see the RDI record)."
+    )
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "0.0 0.0 7.0 5.0"}
+
+
+@pytest.mark.parametrize("wkt", [None, "POINT EMPTY", "POLYGON EMPTY", "MULTIPOLYGON EMPTY"])
+def test_ckanext_dcat_mapper_no_or_empty_wkt_gives_no_bounding_box_and_no_warning(wkt: str | None) -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    if wkt is not None:
+        graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(results) == 1
+    assert "Spatial Sampling" not in results[0].arc_json
+    assert results[0].warnings == ()
+
+
+def test_ckanext_dcat_mapper_unparsable_wkt_warns_and_gives_no_box_but_harvests_the_dataset() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    graph.add((location, _LOCN.geometry, Literal("POLYGON ((11 48, 12", datatype=_GSP.wktLiteral)))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(results) == 1
+    harvested = results[0]
+    assert "Spatial Sampling" not in harvested.arc_json
+    assert root_title(harvested.arc_json) == "Soil³ - Sustainable Subsoil Management"
+    assert len(harvested.warnings) == 1
+    assert str(SUBJECT) in harvested.warnings[0]
+    assert "Bounding Box" in harvested.warnings[0]
+
+
+_CRS84 = "<http://www.opengis.net/def/crs/OGC/1.3/CRS84>"
+_EPSG_4326 = "<http://www.opengis.net/def/crs/EPSG/0/4326>"
+
+
+def test_ckanext_dcat_mapper_crs84_prefix_still_gives_the_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    wkt = f"{_CRS84} POLYGON ((11.0 48.0, 12.0 48.0, 12.0 49.5, 11.0 48.0))"
+    graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "48.0 11.0 49.5 12.0"}
+
+
+def test_ckanext_dcat_mapper_other_crs_prefix_warns_with_the_crs_and_gives_no_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    wkt = f"{_EPSG_4326} POLYGON ((48.0 11.0, 48.0 12.0, 49.5 12.0, 48.0 11.0))"
+    graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(results) == 1
+    harvested = results[0]
+    assert "Spatial Sampling" not in harvested.arc_json
+    assert len(harvested.warnings) == 1
+    assert "EPSG/0/4326" in harvested.warnings[0]
+
+
+@pytest.mark.parametrize(
+    "wkt",
+    [
+        "POINT (200 48)",
+        "POINT (-181 48)",
+        "POINT (11 91)",
+        "POINT (11 -90.5)",
+        "POLYGON ((11 48, 12 48, 12 95, 11 48))",
+    ],
+)
+def test_ckanext_dcat_mapper_out_of_range_coordinate_warns_and_gives_no_box(wkt: str) -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(results) == 1
+    harvested = results[0]
+    assert "Spatial Sampling" not in harvested.arc_json
+    assert len(harvested.warnings) == 1
+    assert str(SUBJECT) in harvested.warnings[0]
+    assert "out of range" in harvested.warnings[0]
 
 
 # --- no invented data files (#353) ------------------------------------------

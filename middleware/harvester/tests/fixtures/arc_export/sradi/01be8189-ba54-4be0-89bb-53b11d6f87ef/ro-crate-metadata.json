@@ -85,6 +85,31 @@
       ]
     },
     {
+      "@id": "#Protocol_Spatial_Sampling",
+      "@type": "LabProtocol"
+    },
+    {
+      "@id": "#ParameterValue_Bounding_Box_48.4002_11.6949_48.4064_11.7098",
+      "@type": "PropertyValue",
+      "additionalType": "ParameterValue",
+      "name": "Bounding Box",
+      "value": "48.4002 11.6949 48.4064 11.7098",
+      "columnIndex": "0"
+    },
+    {
+      "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_01be8189-ba54-4be0-89bb-53b11d6f87ef_study_Spatial_Sampling_0",
+      "@type": "LabProcess",
+      "name": "Spatial Sampling_0",
+      "object": [],
+      "result": [],
+      "executesLabProtocol": {
+        "@id": "#Protocol_Spatial_Sampling"
+      },
+      "parameterValue": {
+        "@id": "#ParameterValue_Bounding_Box_48.4002_11.6949_48.4064_11.7098"
+      }
+    },
+    {
       "@id": "./studies/agrihub_gis_lrg_tum_de_dataset_01be8189-ba54-4be0-89bb-53b11d6f87ef_study/",
       "@type": "Dataset",
       "additionalType": "Study",
@@ -95,9 +120,14 @@
         "@id": "./assays/agrihub_gis_lrg_tum_de_dataset_01be8189-ba54-4be0-89bb-53b11d6f87ef_assay/"
       },
       "name": "Hof-Feld-Transportpfad zum Feldstück parcel_debyli8320000171",
-      "about": {
-        "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_01be8189-ba54-4be0-89bb-53b11d6f87ef_study_Dataset_Processing_0"
-      }
+      "about": [
+        {
+          "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_01be8189-ba54-4be0-89bb-53b11d6f87ef_study_Dataset_Processing_0"
+        },
+        {
+          "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_01be8189-ba54-4be0-89bb-53b11d6f87ef_study_Spatial_Sampling_0"
+        }
+      ]
     },
     {
       "@id": "#LDComment_Source_Identifier_01be8189-ba54-4be0-89bb-53b11d6f87ef",
