@@ -48,6 +48,7 @@ Namespaces: `dcat:` (`http://www.w3.org/ns/dcat#`), `dcterms:`, `foaf:`, `vcard:
 | **`dcterms:creator`**                              | Creator                         | `Investigation.Contacts`: `foaf:name` split into given/family name, `foaf:mbox` as e-mail, role `author`; a name without given name becomes `Comment("Creator Organization")` (see Contacts)                                                                                                         |
 | **`dcat:contactPoint`**                            | Contact                         | `Investigation.Comment("Contact Point")` via `vcard:fn` (see Org labels)                                                                                                                                                                                                                             |
 | **`dcterms:spatial`**                              | Spatial extent                  | `Investigation.Comment("Spatial Extent")`: WKT of the location (see Spatial Extent), else fixed text pointing at the RDI                                                                                                                                                                             |
+| **`dcterms:spatial`** (WKT)                        | Bounding box                    | `Study` table `Spatial Sampling`, parameter `Bounding Box` = `south west north east` over all WKT coordinates (see Bounding Box)                                                                                                                                                                     |
 | **`dcterms:license`** (dataset or distribution)    | Licence                         | `ARC.License` via `LinkedDataMapper.license` (unique values sorted, `"; "`-joined); a blank `dct:LicenseDocument` contributes its `dct:title`, else its `dct:identifier`; ARCtrl default when absent or when the blank node has neither; no Investigation / Assay `Comment("License")` (#530 / #672) |
 | **`mapper.ckanext_dcat.spatial_extent_max_chars`** | WKT length cap (default 15,000) | A longer WKT keeps the fixed text and logs a WARNING (see Spatial Extent)                                                                                                                                                                                                                            |
 | **(fixed)**                                        | Ontology source                 | `OntologySourceReferences` entry for DCAT                                                                                                                                                                                                                                                            |
@@ -58,6 +59,15 @@ location has no WKT literal, or the (joined) WKT is longer than `mapper.ckanext_
 15,000 characters), the comment keeps the fixed text "Geographic extent provided by the source RDI (see the RDI
 record)." and, for the over-cap case, a WARNING names the dataset and the length. A dataset without `dcterms:spatial`
 has no comment.
+
+**Bounding Box.** The same `locn:geometry` WKT literals give a Study `Spatial Sampling` table with a `Bounding Box`
+parameter (`south west north east`, the minimum and maximum over every `lon lat` pair, any `MULTI*` part included; Z/M
+values are ignored; #756). A `POINT` gives a degenerate box. The box is computed from the full geometry, so it is kept
+when the `Spatial Extent` comment falls back to the fixed text over the cap. No WKT literal or an `EMPTY` geometry gives
+no table and no warning. An optional leading CRS IRI is accepted only for CRS84 (lon lat); any other CRS (for example
+EPSG:4326, which GeoSPARQL reads as lat lon), unparsable WKT, or a coordinate outside |lat| 90 / |lon| 180 gives no box
+and a dataset warning (`HarvestedArc.warnings`); the dataset is still harvested. One broken literal means no box for the
+dataset, since a partial box would mislead.
 
 **Contacts.** Each `dcterms:creator` with a `foaf:name` becomes an `Investigation.Contacts` entry with role `author`
 (#528). The name is split with the shared display-name splitter; `foaf:mbox` gives the e-mail without `mailto:`. A name
