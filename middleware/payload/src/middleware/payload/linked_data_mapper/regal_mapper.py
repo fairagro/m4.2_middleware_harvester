@@ -165,13 +165,14 @@ class _RegalRun:
         warnings: list[str] = []
         regal_id = self._regal_id(subject)
         doi = self._doi(subject)
-        if not regal_id and not doi:
+        raw_id = self._raw_id(subject)
+        if not regal_id and not doi and not raw_id:
             raise ValueError("Regal record is missing both @id and doi")
 
         investigation = self._map_investigation(subject, regal_id=regal_id, doi=doi, warnings=warnings)
         study = self._map_study(subject, investigation.Identifier)
         investigation.AddStudy(study)
-        assay = self._map_assay(subject, investigation.Identifier, regal_id=regal_id, doi=doi)
+        assay = self._map_assay(subject, investigation.Identifier, regal_id=regal_id, doi=doi, raw_id=raw_id)
         investigation.AddAssay(assay)
         study.RegisterAssay(assay.Identifier)
         return HarvestedArc.from_arctrl(
@@ -245,6 +246,7 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
+        raw_id: str | None,
     ) -> ArcAssay:
         title = self._title(subject)
         assay = ArcAssay.create(
@@ -254,7 +256,7 @@ class _RegalRun:
             technology_type=OntologyAnnotation(name="Data Repository"),
         )
         assay.TechnologyPlatform = OntologyAnnotation(name="Regal Research Data Repository")
-        assay.AddTable(self._create_assay_table(subject, regal_id=regal_id, doi=doi))
+        assay.AddTable(self._create_assay_table(subject, regal_id=regal_id, doi=doi, raw_id=raw_id))
         return assay
 
     def _create_spatial_sampling_table(self, subject: Node) -> ArcTable | None:
@@ -331,8 +333,9 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
+        raw_id: str | None,
     ) -> ArcTable:
-        output_uri = self._output_uri(regal_id=regal_id, doi=doi)
+        output_uri = self._output_uri(regal_id=regal_id, doi=doi, raw_id=raw_id)
         table = ArcTable.init("Measurement")
         table.AddColumn(
             CompositeHeader.output(IOType.of_string("URI")),
@@ -653,6 +656,12 @@ class _RegalRun:
                 return value
         return None
 
+    def _raw_id(self, subject: Node) -> str | None:
+        """The ``@id`` itself when it is an IRI outside the known Regal id forms (#749)."""
+        if isinstance(subject, URIRef) and not self._regal_id(subject):
+            return str(subject)
+        return None
+
     def _investigation_identifier(
         self,
         *,
@@ -673,11 +682,13 @@ class _RegalRun:
             return title_slug
         raise ValueError("Regal ResearchData has no usable Investigation identifier; refusing untitled fallback")
 
-    def _output_uri(self, *, regal_id: str | None, doi: str | None) -> str:
+    def _output_uri(self, *, regal_id: str | None, doi: str | None, raw_id: str | None) -> str:
         if doi:
             return f"https://doi.org/{doi}"
         if regal_id:
             return self._resource_url(regal_id)
+        if raw_id:
+            return raw_id
         # Defensive guard: map_arc already refuses when both regal_id and doi are missing.
         raise ValueError("Regal ResearchData has no doi or @id for Assay Output URI")
 

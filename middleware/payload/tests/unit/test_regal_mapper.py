@@ -181,11 +181,22 @@ def test_regal_mapper_requires_research_data_type() -> None:
 
 def test_regal_mapper_requires_identity() -> None:
     graph = Graph()
-    subject = URIRef("https://example.org/unknown-record")
+    subject = BNode()
     graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
     graph.add((subject, DCTERMS.title, Literal("No id")))
     with pytest.raises(ValueError, match="missing both @id and doi"):
         list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+
+def test_regal_mapper_raw_http_id_without_doi_is_mapped() -> None:
+    """An ``@id`` outside the known Regal prefixes and no DOI still becomes an ARC (#749)."""
+    graph = Graph()
+    subject = URIRef("https://other.example/resource/abc")
+    graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
+    graph.add((subject, DCTERMS.title, Literal("Raw id record")))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+    assert len(results) == 1
 
 
 def test_regal_mapper_doi_only_identifier_is_sanitized() -> None:
