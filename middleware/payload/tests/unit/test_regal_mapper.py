@@ -214,6 +214,20 @@ def test_regal_mapper_raw_http_id_drives_identifier_output_uri_and_landing_page(
     assert comment_text(arc_json, "Landing Page") == raw_id
 
 
+def test_regal_mapper_raw_urn_id_has_no_landing_page() -> None:
+    """A non-http raw ``@id`` still drives identifier and Output [URI] but is no landing page (#749)."""
+    graph = Graph()
+    subject = URIRef("urn:x:1")
+    graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
+    graph.add((subject, DCTERMS.title, Literal("Urn record")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert root_identifier(arc_json) == "urn_x_1"
+    assert assay_output_uri(arc_json) == "urn:x:1"
+    assert comment_text(arc_json, "Landing Page") is None
+
+
 def test_regal_mapper_doi_only_identifier_is_sanitized() -> None:
     """A DOI-derived Investigation identifier goes through the shared sanitizer (#358)."""
     graph = Graph()
