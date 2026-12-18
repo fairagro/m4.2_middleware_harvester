@@ -115,6 +115,31 @@
       ]
     },
     {
+      "@id": "#Protocol_Spatial_Sampling",
+      "@type": "LabProtocol"
+    },
+    {
+      "@id": "#ParameterValue_Bounding_Box_48.4232_11.665_48.4262_11.6698",
+      "@type": "PropertyValue",
+      "additionalType": "ParameterValue",
+      "name": "Bounding Box",
+      "value": "48.4232 11.665 48.4262 11.6698",
+      "columnIndex": "0"
+    },
+    {
+      "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_3cb09cb4-7609-4a96-b65c-9821e9abfdbd_study_Spatial_Sampling_0",
+      "@type": "LabProcess",
+      "name": "Spatial Sampling_0",
+      "object": [],
+      "result": [],
+      "executesLabProtocol": {
+        "@id": "#Protocol_Spatial_Sampling"
+      },
+      "parameterValue": {
+        "@id": "#ParameterValue_Bounding_Box_48.4232_11.665_48.4262_11.6698"
+      }
+    },
+    {
       "@id": "./studies/agrihub_gis_lrg_tum_de_dataset_3cb09cb4-7609-4a96-b65c-9821e9abfdbd_study/",
       "@type": "Dataset",
       "additionalType": "Study",
@@ -125,9 +150,14 @@
         "@id": "./assays/agrihub_gis_lrg_tum_de_dataset_3cb09cb4-7609-4a96-b65c-9821e9abfdbd_assay/"
       },
       "name": "DigiFarm - Erfassung und Auswertung der Heterogenität von Ackerschlägen (Daten von Krohberg )",
-      "about": {
-        "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_3cb09cb4-7609-4a96-b65c-9821e9abfdbd_study_Dataset_Processing_0"
-      }
+      "about": [
+        {
+          "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_3cb09cb4-7609-4a96-b65c-9821e9abfdbd_study_Dataset_Processing_0"
+        },
+        {
+          "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_3cb09cb4-7609-4a96-b65c-9821e9abfdbd_study_Spatial_Sampling_0"
+        }
+      ]
     },
     {
       "@id": "#LDComment_Source_Identifier_3cb09cb4-7609-4a96-b65c-9821e9abfdbd",

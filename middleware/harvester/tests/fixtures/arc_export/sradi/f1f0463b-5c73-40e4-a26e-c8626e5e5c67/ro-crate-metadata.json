@@ -115,6 +115,31 @@
       ]
     },
     {
+      "@id": "#Protocol_Spatial_Sampling",
+      "@type": "LabProtocol"
+    },
+    {
+      "@id": "#ParameterValue_Bounding_Box_48.2679_11.4984_48.6135_12.0229",
+      "@type": "PropertyValue",
+      "additionalType": "ParameterValue",
+      "name": "Bounding Box",
+      "value": "48.2679 11.4984 48.6135 12.0229",
+      "columnIndex": "0"
+    },
+    {
+      "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_f1f0463b-5c73-40e4-a26e-c8626e5e5c67_study_Spatial_Sampling_0",
+      "@type": "LabProcess",
+      "name": "Spatial Sampling_0",
+      "object": [],
+      "result": [],
+      "executesLabProtocol": {
+        "@id": "#Protocol_Spatial_Sampling"
+      },
+      "parameterValue": {
+        "@id": "#ParameterValue_Bounding_Box_48.2679_11.4984_48.6135_12.0229"
+      }
+    },
+    {
       "@id": "./studies/agrihub_gis_lrg_tum_de_dataset_f1f0463b-5c73-40e4-a26e-c8626e5e5c67_study/",
       "@type": "Dataset",
       "additionalType": "Study",
@@ -125,9 +150,14 @@
         "@id": "./assays/agrihub_gis_lrg_tum_de_dataset_f1f0463b-5c73-40e4-a26e-c8626e5e5c67_assay/"
       },
       "name": "Roggenstein Field Cards",
-      "about": {
-        "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_f1f0463b-5c73-40e4-a26e-c8626e5e5c67_study_Dataset_Processing_0"
-      }
+      "about": [
+        {
+          "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_f1f0463b-5c73-40e4-a26e-c8626e5e5c67_study_Dataset_Processing_0"
+        },
+        {
+          "@id": "#Process_S_agrihub_gis_lrg_tum_de_dataset_f1f0463b-5c73-40e4-a26e-c8626e5e5c67_study_Spatial_Sampling_0"
+        }
+      ]
     },
     {
       "@id": "#LDComment_Source_Identifier_f1f0463b-5c73-40e4-a26e-c8626e5e5c67",
