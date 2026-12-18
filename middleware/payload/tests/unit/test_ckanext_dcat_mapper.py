@@ -506,7 +506,7 @@ def test_ckanext_dcat_mapper_from_config_applies_spatial_extent_max_chars() -> N
     graph = _base_graph()
     location = URIRef("https://agrihub.example.org/location/1")
     graph.add((SUBJECT, DCTERMS.spatial, location))
-    wkt = "POINT (" + "1" * 45 + " " + "1" * 46 + ")"
+    wkt = "POINT (1." + "1" * 44 + " 1." + "1" * 43 + ")"
     assert len(wkt) == 100
     graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
 
@@ -689,7 +689,13 @@ def test_ckanext_dcat_mapper_other_crs_prefix_warns_with_the_crs_and_gives_no_bo
 
 @pytest.mark.parametrize(
     "wkt",
-    ["POINT (200 48)", "POINT (-181 48)", "POINT (11 91)", "POINT (11 -90.5)", "POLYGON ((11 48, 12 48, 12 95, 11 48))"],
+    [
+        "POINT (200 48)",
+        "POINT (-181 48)",
+        "POINT (11 91)",
+        "POINT (11 -90.5)",
+        "POLYGON ((11 48, 12 48, 12 95, 11 48))",
+    ],
 )
 def test_ckanext_dcat_mapper_out_of_range_coordinate_warns_and_gives_no_box(wkt: str) -> None:
     graph = _base_graph()
