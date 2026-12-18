@@ -281,6 +281,22 @@ def test_regal_mapper_known_id_forms_are_unchanged_by_raw_id_fallback(subject_ir
     assert not harvested.warnings
 
 
+def test_regal_mapper_raw_id_with_doi_keeps_landing_page_and_warns() -> None:
+    """A raw ``@id`` next to a DOI still yields its Landing Page comment and the raw-id warning (#749)."""
+    raw_id = "https://other.example/resource/abc"
+    graph = Graph()
+    subject = URIRef(raw_id)
+    graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
+    graph.add((subject, DCTERMS.title, Literal("Raw id with DOI")))
+    graph.add((subject, REGAL.doi, Literal("10.4126/FRL01-0000123")))
+
+    (harvested,) = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert comment_text(harvested.arc_json, "Landing Page") == raw_id
+    assert len(harvested.warnings) == 1
+    assert raw_id in harvested.warnings[0]
+
+
 def test_regal_mapper_doi_only_identifier_is_sanitized() -> None:
     """A DOI-derived Investigation identifier goes through the shared sanitizer (#358)."""
     graph = Graph()
