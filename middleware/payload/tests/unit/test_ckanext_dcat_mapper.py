@@ -687,6 +687,26 @@ def test_ckanext_dcat_mapper_other_crs_prefix_warns_with_the_crs_and_gives_no_bo
     assert "EPSG/0/4326" in harvested.warnings[0]
 
 
+@pytest.mark.parametrize(
+    "wkt",
+    ["POINT (200 48)", "POINT (-181 48)", "POINT (11 91)", "POINT (11 -90.5)", "POLYGON ((11 48, 12 48, 12 95, 11 48))"],
+)
+def test_ckanext_dcat_mapper_out_of_range_coordinate_warns_and_gives_no_box(wkt: str) -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(results) == 1
+    harvested = results[0]
+    assert "Spatial Sampling" not in harvested.arc_json
+    assert len(harvested.warnings) == 1
+    assert str(SUBJECT) in harvested.warnings[0]
+    assert "out of range" in harvested.warnings[0]
+
+
 # --- no invented data files (#353) ------------------------------------------
 
 
