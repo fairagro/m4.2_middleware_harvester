@@ -582,6 +582,17 @@ def test_ckanext_dcat_mapper_polygon_wkt_gives_study_bounding_box() -> None:
     assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "48.0 11.0 49.5 12.0"}
 
 
+def test_ckanext_dcat_mapper_point_wkt_gives_degenerate_bounding_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    graph.add((location, _LOCN.geometry, Literal("POINT (11.69 48.40)", datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "48.4 11.69 48.4 11.69"}
+
+
 # --- no invented data files (#353) ------------------------------------------
 
 
