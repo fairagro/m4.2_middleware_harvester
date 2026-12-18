@@ -1,7 +1,7 @@
 ## Why
 
-`RegalMapper._regal_id()` treats an `@id` outside `resource_base_url`, `frl:` and `edoweb:` as missing, so a record
-with such an `@id` and no DOI is refused as "missing both @id and doi". `docs/mappers/regal.md` describes a raw-`@id`
+`RegalMapper._regal_id()` treats an `@id` outside `resource_base_url`, `frl:` and `edoweb:` as missing, so a record with
+such an `@id` and no DOI is refused as "missing both @id and doi". `docs/mappers/regal.md` describes a raw-`@id`
 fallback for the Assay `Output [URI]`. Found in the doc↔code audit (#749).
 
 ## What Changes

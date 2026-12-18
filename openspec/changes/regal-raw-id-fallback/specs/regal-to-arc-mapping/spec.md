@@ -42,3 +42,40 @@ refused.
 
 - **WHEN** a record without `@id` and without DOI is mapped
 - **THEN** mapping fails with an error
+
+## MODIFIED Requirements
+
+### Requirement: Reject (mapping error) graphs that are not Regal ResearchData or…
+
+The system SHALL reject (mapping error) graphs that are not Regal ResearchData or that have neither a usable `@id` nor a
+`doi`. An IRI `@id` outside the known Regal forms counts as a usable `@id` (see "A Regal `@id` outside the known Regal
+forms MUST be used raw"); a blank-node subject, or a subject equal to `resource_base_url`, does not.
+
+#### Scenario: Satisfies — Reject (mapping error) graphs that are not Regal ResearchData or…
+
+- **WHEN** the conditions described by this requirement apply
+- **THEN** Reject (mapping error) graphs that are not Regal ResearchData or that have neither a usable `@id` nor a `doi`
+
+### Requirement: The Investigation MUST carry the record landing page as a Landing Page comment
+
+`RegalMapper` MUST add the Investigation comment `Landing Page` = `{resource_base_url}{@id}` for a Regal id (the same
+expansion it already uses for the Assay `Output [URI]` fallback). For a raw `@id` the comment is the raw `@id` itself,
+only when it is an `http(s)` IRI, and never prefixed with `resource_base_url`. The Assay `Output [URI]` column is not
+affected by this requirement.
+
+#### Scenario: Landing page from the record id
+
+- **WHEN** a Regal record with `@id` `frl:6420709` is mapped and `resource_base_url` is
+  `https://repository.publisso.de/resource/`
+- **THEN** the Investigation has the comment `Landing Page` = `https://repository.publisso.de/resource/frl:6420709`
+
+#### Scenario: Assay output unchanged
+
+- **WHEN** a record with a Regal id (`frl:`, `edoweb:` or under `resource_base_url`) is mapped
+- **THEN** the Assay annotation table's `Output [URI]` column has the same value as before this change
+
+#### Scenario: Raw `@id` with a DOI keeps its landing page
+
+- **WHEN** a record with an `http(s)` raw `@id` and a DOI is mapped
+- **THEN** the Investigation has the comment `Landing Page` = the raw `@id`, and the identifier and `Output [URI]` stay
+  DOI-based
