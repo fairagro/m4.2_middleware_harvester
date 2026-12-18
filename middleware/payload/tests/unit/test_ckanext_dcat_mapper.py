@@ -623,6 +623,21 @@ def test_ckanext_dcat_mapper_wkt_over_the_cap_keeps_placeholder_and_still_gives_
     assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "0.0 0.0 7.0 5.0"}
 
 
+@pytest.mark.parametrize("wkt", [None, "POINT EMPTY", "POLYGON EMPTY", "MULTIPOLYGON EMPTY"])
+def test_ckanext_dcat_mapper_no_or_empty_wkt_gives_no_bounding_box_and_no_warning(wkt: str | None) -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    if wkt is not None:
+        graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(results) == 1
+    assert "Spatial Sampling" not in results[0].arc_json
+    assert results[0].warnings == ()
+
+
 # --- no invented data files (#353) ------------------------------------------
 
 
