@@ -163,15 +163,20 @@ class _RegalRun:
 
     def map_arc(self, subject: Node) -> HarvestedArc:
         warnings: list[str] = []
-        regal_id = self._regal_id(subject)
+        regal_id, raw_id = self._classify_id(subject)
         doi = self._doi(subject)
-        if not regal_id and not doi:
+        if not regal_id and not doi and not raw_id:
             raise ValueError("Regal record is missing both @id and doi")
+        if raw_id:
+            warnings.append(
+                f"Regal record @id {raw_id} is outside resource_base_url {self.resource_base_url} "
+                "and not a frl:/edoweb: id; using it raw"
+            )
 
-        investigation = self._map_investigation(subject, regal_id=regal_id, doi=doi, warnings=warnings)
+        investigation = self._map_investigation(subject, regal_id=regal_id, doi=doi, raw_id=raw_id, warnings=warnings)
         study = self._map_study(subject, investigation.Identifier)
         investigation.AddStudy(study)
-        assay = self._map_assay(subject, investigation.Identifier, regal_id=regal_id, doi=doi)
+        assay = self._map_assay(subject, investigation.Identifier, regal_id=regal_id, doi=doi, raw_id=raw_id)
         investigation.AddAssay(assay)
         study.RegisterAssay(assay.Identifier)
         return HarvestedArc.from_arctrl(
@@ -188,10 +193,11 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
+        raw_id: str | None,
         warnings: list[str],
     ) -> ArcInvestigation:
         title = self._title(subject)
-        identifier = self._investigation_identifier(regal_id=regal_id, doi=doi, title=title)
+        identifier = self._investigation_identifier(regal_id=regal_id, doi=doi, raw_id=raw_id, title=title)
         description = self._join_texts(subject, DCTERMS.description)
         # dcterms:issued is the publication date (RO-Crate datePublished); Regal has no creation date.
         release_date = self.view(subject).text(DCTERMS.issued) or None
@@ -208,8 +214,9 @@ class _RegalRun:
         require_nonempty_person_given_names(inv)
         self._add_publications(inv, subject, title=title, doi=doi)
         self._add_investigation_comments(inv, subject, institutions=institutions)
-        if regal_id:
-            inv.Comments.append(Comment.create("Landing Page", self._resource_url(regal_id)))
+        landing_page = self._landing_page(regal_id=regal_id, raw_id=raw_id)
+        if landing_page:
+            inv.Comments.append(Comment.create("Landing Page", landing_page))
         self._add_ontology_sources(inv)
         return inv
 
@@ -245,6 +252,7 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
+        raw_id: str | None,
     ) -> ArcAssay:
         title = self._title(subject)
         assay = ArcAssay.create(
@@ -254,7 +262,7 @@ class _RegalRun:
             technology_type=OntologyAnnotation(name="Data Repository"),
         )
         assay.TechnologyPlatform = OntologyAnnotation(name="Regal Research Data Repository")
-        assay.AddTable(self._create_assay_table(subject, regal_id=regal_id, doi=doi))
+        assay.AddTable(self._create_assay_table(subject, regal_id=regal_id, doi=doi, raw_id=raw_id))
         return assay
 
     def _create_spatial_sampling_table(self, subject: Node) -> ArcTable | None:
@@ -331,8 +339,9 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
+        raw_id: str | None,
     ) -> ArcTable:
-        output_uri = self._output_uri(regal_id=regal_id, doi=doi)
+        output_uri = self._output_uri(regal_id=regal_id, doi=doi, raw_id=raw_id)
         table = ArcTable.init("Measurement")
         table.AddColumn(
             CompositeHeader.output(IOType.of_string("URI")),
@@ -644,13 +653,27 @@ class _RegalRun:
     def _doi(self, subject: Node) -> str | None:
         return normalize_doi(self.view(subject).text(REGAL.doi))
 
-    def _regal_id(self, subject: Node) -> str | None:
-        if isinstance(subject, URIRef):
-            value = str(subject)
-            if value.startswith(self.resource_base_url):
-                return value.removeprefix(self.resource_base_url)
-            if value.startswith(("frl:", "edoweb:")):
-                return value
+    def _classify_id(self, subject: Node) -> tuple[str | None, str | None]:
+        """Split the subject IRI into ``(regal_id, raw_id)``; at most one is set.
+
+        A Regal id is a ``resource_base_url`` remainder or a compact ``frl:`` / ``edoweb:`` id. Any other IRI is a raw
+        ``@id`` (#749). A blank node, or a subject equal to ``resource_base_url``, carries neither.
+        """
+        if not isinstance(subject, URIRef):
+            return None, None
+        value = str(subject)
+        if value.startswith(self.resource_base_url):
+            return value.removeprefix(self.resource_base_url) or None, None
+        if value.startswith(("frl:", "edoweb:")):
+            return value, None
+        return None, value
+
+    def _landing_page(self, *, regal_id: str | None, raw_id: str | None) -> str | None:
+        """Return the Landing Page URL: a Regal id's resource URL, else an ``http(s)`` raw ``@id`` (#749)."""
+        if regal_id:
+            return self._resource_url(regal_id)
+        if raw_id and raw_id.startswith(("http://", "https://")):
+            return raw_id
         return None
 
     def _investigation_identifier(
@@ -658,6 +681,7 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
+        raw_id: str | None,
         title: str,
     ) -> str:
         if regal_id:
@@ -668,17 +692,23 @@ class _RegalRun:
             doi_slug = self.mapper.sanitize_identifier(doi)
             if doi_slug:
                 return doi_slug
+        if raw_id:
+            raw_slug = self.mapper.sanitize_identifier(raw_id)
+            if raw_slug:
+                return raw_slug
         title_slug = self.mapper.to_identifier_slug(title)
         if title_slug:
             return title_slug
         raise ValueError("Regal ResearchData has no usable Investigation identifier; refusing untitled fallback")
 
-    def _output_uri(self, *, regal_id: str | None, doi: str | None) -> str:
+    def _output_uri(self, *, regal_id: str | None, doi: str | None, raw_id: str | None) -> str:
         if doi:
             return f"https://doi.org/{doi}"
         if regal_id:
             return self._resource_url(regal_id)
-        # Defensive guard: map_arc already refuses when both regal_id and doi are missing.
+        if raw_id:
+            return raw_id
+        # Defensive guard: map_arc already refuses when regal_id, doi and raw_id are all missing.
         raise ValueError("Regal ResearchData has no doi or @id for Assay Output URI")
 
     def _resource_url(self, regal_id: str) -> str:
