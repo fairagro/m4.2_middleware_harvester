@@ -12,4 +12,7 @@
 
 ## 2. Close
 
-- [ ] 2.1 Archive this change after merge
+- [x] 2.1 Archive this change after merge
+
+Note: 1.9 (source vs container run and the API dump `spatialCoverage` check) was not done at archive time and is tracked
+as a follow-up. The regenerated SRADI fixtures passed the CI `arc-export` gate (#777).
