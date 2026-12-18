@@ -163,9 +163,8 @@ class _RegalRun:
 
     def map_arc(self, subject: Node) -> HarvestedArc:
         warnings: list[str] = []
-        regal_id = self._regal_id(subject)
+        regal_id, raw_id = self._classify_id(subject)
         doi = self._doi(subject)
-        raw_id = self._raw_id(subject)
         if not regal_id and not doi and not raw_id:
             raise ValueError("Regal record is missing both @id and doi")
         if raw_id:
@@ -655,24 +654,20 @@ class _RegalRun:
     def _doi(self, subject: Node) -> str | None:
         return normalize_doi(self.view(subject).text(REGAL.doi))
 
-    def _regal_id(self, subject: Node) -> str | None:
-        if isinstance(subject, URIRef):
-            value = str(subject)
-            if value.startswith(self.resource_base_url):
-                return value.removeprefix(self.resource_base_url)
-            if value.startswith(("frl:", "edoweb:")):
-                return value
-        return None
+    def _classify_id(self, subject: Node) -> tuple[str | None, str | None]:
+        """Split the subject IRI into ``(regal_id, raw_id)``; at most one is set.
 
-    def _raw_id(self, subject: Node) -> str | None:
-        """Return the ``@id`` itself when it is an IRI outside the known Regal id forms (#749)."""
-        if (
-            isinstance(subject, URIRef)
-            and not self._regal_id(subject)
-            and not str(subject).startswith(self.resource_base_url)
-        ):
-            return str(subject)
-        return None
+        A Regal id is a ``resource_base_url`` remainder or a compact ``frl:`` / ``edoweb:`` id. Any other IRI is a raw
+        ``@id`` (#749). A blank node, or a subject equal to ``resource_base_url``, carries neither.
+        """
+        if not isinstance(subject, URIRef):
+            return None, None
+        value = str(subject)
+        if value.startswith(self.resource_base_url):
+            return value.removeprefix(self.resource_base_url) or None, None
+        if value.startswith(("frl:", "edoweb:")):
+            return value, None
+        return None, value
 
     def _investigation_identifier(
         self,
