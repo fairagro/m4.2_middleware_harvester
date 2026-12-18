@@ -257,6 +257,30 @@ def test_regal_mapper_raw_id_emits_one_warning_naming_id_and_base_url() -> None:
     assert RESOURCE_BASE in harvested.warnings[0]
 
 
+@pytest.mark.parametrize(
+    ("subject_iri", "identifier"),
+    [
+        (f"{RESOURCE_BASE}frl:123", "frl_123"),
+        ("frl:123", "frl_123"),
+        ("edoweb:456", "edoweb_456"),
+    ],
+)
+def test_regal_mapper_known_id_forms_are_unchanged_by_raw_id_fallback(subject_iri: str, identifier: str) -> None:
+    """``frl:``, ``edoweb:`` and base-URL ids keep their identity and emit no raw-id warning (#749)."""
+    graph = Graph()
+    subject = URIRef(subject_iri)
+    graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
+    graph.add((subject, DCTERMS.title, Literal("Known id record")))
+
+    (harvested,) = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    resource_url = f"{RESOURCE_BASE}{subject_iri.removeprefix(RESOURCE_BASE)}"
+    assert root_identifier(harvested.arc_json) == identifier
+    assert assay_output_uri(harvested.arc_json) == resource_url
+    assert comment_text(harvested.arc_json, "Landing Page") == resource_url
+    assert not harvested.warnings
+
+
 def test_regal_mapper_doi_only_identifier_is_sanitized() -> None:
     """A DOI-derived Investigation identifier goes through the shared sanitizer (#358)."""
     graph = Graph()

@@ -5,7 +5,7 @@
 - [x] 1.3 T3 — `urn:` raw `@id`: no `Landing Page`
 - [x] 1.4 T4 — raw `@id` + DOI: DOI identifier and DOI `Output [URI]` unchanged
 - [x] 1.5 T5 — warning emitted for a raw `@id`
-- [ ] 1.6 T6 — `frl:` / base-URL records unchanged; no `@id` and no DOI still refused
+- [x] 1.6 T6 — `frl:` / base-URL records unchanged; no `@id` and no DOI still refused
 - [ ] 1.7 `docs/mappers/regal.md` Investigation identifier rule gets the raw-`@id` step
 
 ## 2. Close
