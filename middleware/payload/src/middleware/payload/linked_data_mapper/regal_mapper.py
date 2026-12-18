@@ -665,7 +665,7 @@ class _RegalRun:
         return None
 
     def _raw_id(self, subject: Node) -> str | None:
-        """The ``@id`` itself when it is an IRI outside the known Regal id forms (#749)."""
+        """Return the ``@id`` itself when it is an IRI outside the known Regal id forms (#749)."""
         if isinstance(subject, URIRef) and not self._regal_id(subject):
             return str(subject)
         return None
