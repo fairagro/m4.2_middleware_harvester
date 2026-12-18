@@ -593,6 +593,19 @@ def test_ckanext_dcat_mapper_point_wkt_gives_degenerate_bounding_box() -> None:
     assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "48.4 11.69 48.4 11.69"}
 
 
+def test_ckanext_dcat_mapper_multipolygon_and_several_literals_give_one_covering_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    multipolygon = "MULTIPOLYGON (((11 48, 12 48, 12 49, 11 48)), ((13 50, 14 50, 14 51, 13 50)))"
+    graph.add((location, _LOCN.geometry, Literal(multipolygon, datatype=_GSP.wktLiteral)))
+    graph.add((location, _LOCN.geometry, Literal("POINT (10.5 47.5)", datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "47.5 10.5 51.0 14.0"}
+
+
 # --- no invented data files (#353) ------------------------------------------
 
 
