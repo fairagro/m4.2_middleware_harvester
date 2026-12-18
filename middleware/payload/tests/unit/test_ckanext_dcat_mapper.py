@@ -566,6 +566,22 @@ def test_ckanext_dcat_mapper_keeps_placeholder_and_warns_for_wkt_over_the_cap(
     assert str(len(huge_wkt)) in harvested.warnings[0]
 
 
+# --- Study Spatial Sampling bounding box from WKT (#756) ---------------------
+
+
+def test_ckanext_dcat_mapper_polygon_wkt_gives_study_bounding_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    wkt = "POLYGON ((11.0 48.0, 12.0 48.0, 12.0 49.5, 11.0 48.0))"
+    graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    # south west north east, from lon/lat pairs
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "48.0 11.0 49.5 12.0"}
+
+
 # --- no invented data files (#353) ------------------------------------------
 
 
