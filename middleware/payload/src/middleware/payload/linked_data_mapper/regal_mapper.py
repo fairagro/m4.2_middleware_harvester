@@ -679,7 +679,7 @@ class _RegalRun:
         *,
         regal_id: str | None,
         doi: str | None,
-        raw_id: str | None = None,
+        raw_id: str | None,
         title: str,
     ) -> str:
         if regal_id:
@@ -706,7 +706,7 @@ class _RegalRun:
             return self._resource_url(regal_id)
         if raw_id:
             return raw_id
-        # Defensive guard: map_arc already refuses when both regal_id and doi are missing.
+        # Defensive guard: map_arc already refuses when regal_id, doi and raw_id are all missing.
         raise ValueError("Regal ResearchData has no doi or @id for Assay Output URI")
 
     def _resource_url(self, regal_id: str) -> str:

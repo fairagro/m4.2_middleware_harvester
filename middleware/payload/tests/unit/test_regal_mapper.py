@@ -205,7 +205,7 @@ def test_regal_mapper_unusable_identifier_fails_closed() -> None:
     """No sanitizable id, DOI or title slug → mapping error, never an ``untitled`` id (#358)."""
     run = _RegalRun(_mapper(), StableGraph.wrap(Graph()), RESOURCE_BASE)
     with pytest.raises(ValueError, match="no usable Investigation identifier"):
-        run._investigation_identifier(regal_id=":::", doi="///", title="???")  # pylint: disable=protected-access
+        run._investigation_identifier(regal_id=":::", doi="///", raw_id=None, title="???")  # pylint: disable=protected-access
 
 
 def test_regal_subjects_and_ddc_become_keywords_and_keep_term_uris() -> None:
