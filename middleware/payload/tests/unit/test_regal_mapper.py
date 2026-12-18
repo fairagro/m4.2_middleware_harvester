@@ -228,6 +228,20 @@ def test_regal_mapper_raw_urn_id_has_no_landing_page() -> None:
     assert comment_text(arc_json, "Landing Page") is None
 
 
+def test_regal_mapper_raw_id_does_not_override_doi_identity() -> None:
+    """With a DOI present, a raw ``@id`` leaves identifier and Output [URI] DOI-based (#749)."""
+    graph = Graph()
+    subject = URIRef("https://other.example/resource/abc")
+    graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
+    graph.add((subject, DCTERMS.title, Literal("Raw id with DOI")))
+    graph.add((subject, REGAL.doi, Literal("10.4126/FRL01-0000123")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert root_identifier(arc_json) == "10_4126_FRL01-0000123"
+    assert assay_output_uri(arc_json) == "https://doi.org/10.4126/FRL01-0000123"
+
+
 def test_regal_mapper_doi_only_identifier_is_sanitized() -> None:
     """A DOI-derived Investigation identifier goes through the shared sanitizer (#358)."""
     graph = Graph()
