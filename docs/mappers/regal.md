@@ -50,17 +50,17 @@ context is noted. Labelled nodes typically expose `prefLabel` (`skos:prefLabel`)
 
 ### 1. Record identity and type
 
-| Regal Field                                               | Context / IRI (typical)              | Description                                                             | ARC Mapping                                                                                                                                                                               |
-| --------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`@id`**                                                 | JSON-LD subject (e.g. `frl:6483993`) | Stable Regal resource id                                                | `Investigation.Identifier` (slug from `@id`); landing URL `https://repository.publisso.de/resource/{@id}` as `Investigation.Comment("Landing Page")` and as Assay `Output [URI]` fallback |
-| **`doi`**                                                 | `regal:doi`                          | DOI string; resolver prefixes are stripped (`normalize_doi`)            | `Investigation.Publications` (Publication.DOI); preferred Assay `Output [URI]` as `https://doi.org/{doi}`                                                                                 |
-| **`itemID`**                                              | labelled node                        | OAI identifier (e.g. `oai:frl.publisso.de:frl:…`)                       | `Investigation` comment `OAI Identifier`                                                                                                                                                  |
-| **`catalogId`**                                           | —                                    | Catalogue / cataloguing id                                              | `Investigation` comment `Catalog ID`                                                                                                                                                      |
-| **`rdftype`**                                             | `rdf:type`                           | Publication type; ResearchData → `http://hbz-nrw.de/regal#ResearchData` | Gate: only map when ResearchData; else mapping error / skip                                                                                                                               |
-| **`contentType`**                                         | `regal:contentType`                  | Object class (`researchData`, …)                                        | Same gate as `rdftype`; comment `Content Type` when present                                                                                                                               |
-| **`prefLabel`**                                           | `skos:prefLabel`                     | Display label for the record                                            | Fallback for title if `title` missing                                                                                                                                                     |
-| **`primaryTopic` / `isPrimaryTopicOf` / `isDescribedBy`** | FRBR/Regal links                     | Internal graph wiring                                                   | **No ARC mapping** (implementation detail), except `isDescribedBy.modified` → `dateModified`                                                                                              |
-| **`transformer`**                                         | —                                    | Available export transformers (`mets`, `mods`, …)                       | **No ARC mapping**                                                                                                                                                                        |
+| Regal Field                                               | Context / IRI (typical)              | Description                                                             | ARC Mapping                                                                                                                                                                                                                                                            |
+| --------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`@id`**                                                 | JSON-LD subject (e.g. `frl:6483993`) | Stable Regal resource id                                                | `Investigation.Identifier` (slug from `@id`; a raw `@id` outside the Regal id forms is slugged as a fallback after `doi`); landing URL `https://repository.publisso.de/resource/{@id}` as `Investigation.Comment("Landing Page")` and as Assay `Output [URI]` fallback |
+| **`doi`**                                                 | `regal:doi`                          | DOI string; resolver prefixes are stripped (`normalize_doi`)            | `Investigation.Publications` (Publication.DOI); preferred Assay `Output [URI]` as `https://doi.org/{doi}`                                                                                                                                                              |
+| **`itemID`**                                              | labelled node                        | OAI identifier (e.g. `oai:frl.publisso.de:frl:…`)                       | `Investigation` comment `OAI Identifier`                                                                                                                                                                                                                               |
+| **`catalogId`**                                           | —                                    | Catalogue / cataloguing id                                              | `Investigation` comment `Catalog ID`                                                                                                                                                                                                                                   |
+| **`rdftype`**                                             | `rdf:type`                           | Publication type; ResearchData → `http://hbz-nrw.de/regal#ResearchData` | Gate: only map when ResearchData; else mapping error / skip                                                                                                                                                                                                            |
+| **`contentType`**                                         | `regal:contentType`                  | Object class (`researchData`, …)                                        | Same gate as `rdftype`; comment `Content Type` when present                                                                                                                                                                                                            |
+| **`prefLabel`**                                           | `skos:prefLabel`                     | Display label for the record                                            | Fallback for title if `title` missing                                                                                                                                                                                                                                  |
+| **`primaryTopic` / `isPrimaryTopicOf` / `isDescribedBy`** | FRBR/Regal links                     | Internal graph wiring                                                   | **No ARC mapping** (implementation detail), except `isDescribedBy.modified` → `dateModified`                                                                                                                                                                           |
+| **`transformer`**                                         | —                                    | Available export transformers (`mets`, `mods`, …)                       | **No ARC mapping**                                                                                                                                                                                                                                                     |
 
 ### 2. Titles and description
 
@@ -162,8 +162,13 @@ an explicit mapping update to this document.
 
 ### Investigation (Dataset Context)
 
-- **Identifier**: sanitized Regal `@id`; else sanitized `doi` (e.g. `10_4126_FRL01-0000123`); else title slug. Fail
-  mapping if neither `@id` nor `doi` exists, or if no non-empty identifier can be derived
+- **Identifier**: sanitized Regal `@id`; else sanitized `doi` (e.g. `10_4126_FRL01-0000123`); else the sanitized raw
+  `@id` (an IRI outside `resource_base_url`, `frl:` and `edoweb:`); else title slug. Fail mapping if neither `@id` nor
+  `doi` exists, or if no non-empty identifier can be derived
+- **Landing Page** comment: the resource URL of a Regal `@id`; for a raw `@id`, the raw `@id` itself when it is an
+  `http(s)` IRI (also when a `doi` is present), never prefixed with `resource_base_url`
+- **Raw `@id` warning**: every record mapped from a raw `@id` carries one warning naming the `@id` and
+  `resource_base_url`, so a mistyped or changed base URL shows up in the harvest report
 - **Title**: `title[0]` (fallback `prefLabel`); mapping **fails closed** if both are empty — never `"Untitled"`
 - **Description**: joined `description` values
 - **PublicReleaseDate**: `issued` (RO-Crate `datePublished`). Regal has no creation date, so `SubmissionDate` (RO-Crate
@@ -239,7 +244,8 @@ types must not be forced through this crosswalk.
 
 ### 2. Missing identity
 
-If both `@id` and `doi` are absent → mapping error for that record (do not invent identifiers).
+If both `@id` and `doi` are absent → mapping error for that record (do not invent identifiers). A blank-node subject
+counts as an absent `@id`; any IRI subject outside the known Regal id forms is used raw (see Identifier above).
 
 ### 3. Name splitting
 
