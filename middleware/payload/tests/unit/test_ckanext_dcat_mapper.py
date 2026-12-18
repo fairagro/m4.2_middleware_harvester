@@ -606,6 +606,23 @@ def test_ckanext_dcat_mapper_multipolygon_and_several_literals_give_one_covering
     assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "47.5 10.5 51.0 14.0"}
 
 
+def test_ckanext_dcat_mapper_wkt_over_the_cap_keeps_placeholder_and_still_gives_the_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    huge_wkt = "MULTIPOLYGON(" + "(0 0, 1 1, 2 2)," * 1000 + "(0 0, 1 1, 5 7))"
+    assert len(huge_wkt) > 15_000
+    graph.add((location, _LOCN.geometry, Literal(huge_wkt, datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert (
+        _comment_text(arc_json, "Spatial Extent")
+        == "Geographic extent provided by the source RDI (see the RDI record)."
+    )
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "0.0 0.0 7.0 5.0"}
+
+
 # --- no invented data files (#353) ------------------------------------------
 
 
