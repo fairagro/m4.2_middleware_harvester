@@ -242,6 +242,21 @@ def test_regal_mapper_raw_id_does_not_override_doi_identity() -> None:
     assert assay_output_uri(arc_json) == "https://doi.org/10.4126/FRL01-0000123"
 
 
+def test_regal_mapper_raw_id_emits_one_warning_naming_id_and_base_url() -> None:
+    """A raw ``@id`` is surfaced as exactly one warning with the ``@id`` and ``resource_base_url`` (#749)."""
+    raw_id = "https://other.example/resource/abc"
+    graph = Graph()
+    subject = URIRef(raw_id)
+    graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
+    graph.add((subject, DCTERMS.title, Literal("Raw id record")))
+
+    (harvested,) = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(harvested.warnings) == 1
+    assert raw_id in harvested.warnings[0]
+    assert RESOURCE_BASE in harvested.warnings[0]
+
+
 def test_regal_mapper_doi_only_identifier_is_sanitized() -> None:
     """A DOI-derived Investigation identifier goes through the shared sanitizer (#358)."""
     graph = Graph()

@@ -168,6 +168,11 @@ class _RegalRun:
         raw_id = self._raw_id(subject)
         if not regal_id and not doi and not raw_id:
             raise ValueError("Regal record is missing both @id and doi")
+        if raw_id:
+            warnings.append(
+                f"Regal record @id {raw_id} is outside resource_base_url {self.resource_base_url} "
+                "and not a frl:/edoweb: id; using it raw"
+            )
 
         investigation = self._map_investigation(subject, regal_id=regal_id, doi=doi, raw_id=raw_id, warnings=warnings)
         study = self._map_study(subject, investigation.Identifier)
