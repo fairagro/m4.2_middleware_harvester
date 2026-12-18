@@ -139,3 +139,14 @@ def test_regal_mapper_raw_id_with_doi_keeps_landing_page_and_warns() -> None:
     assert comment_text(harvested.arc_json, "Landing Page") == raw_id
     assert len(harvested.warnings) == 1
     assert raw_id in harvested.warnings[0]
+
+
+def test_regal_mapper_base_url_alone_is_not_a_raw_id() -> None:
+    """A subject equal to ``resource_base_url`` carries no record id, so it is refused, not used raw (#749)."""
+    graph = Graph()
+    subject = URIRef(RESOURCE_BASE)
+    graph.add((subject, RDF.type, RESEARCH_DATA_TYPE))
+    graph.add((subject, DCTERMS.title, Literal("Base URL only")))
+
+    with pytest.raises(ValueError, match="missing both @id and doi"):
+        list(_mapper().map_graph(graph, NO_DISCOVERY))

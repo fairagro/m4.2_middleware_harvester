@@ -666,7 +666,11 @@ class _RegalRun:
 
     def _raw_id(self, subject: Node) -> str | None:
         """Return the ``@id`` itself when it is an IRI outside the known Regal id forms (#749)."""
-        if isinstance(subject, URIRef) and not self._regal_id(subject):
+        if (
+            isinstance(subject, URIRef)
+            and not self._regal_id(subject)
+            and not str(subject).startswith(self.resource_base_url)
+        ):
             return str(subject)
         return None
 
