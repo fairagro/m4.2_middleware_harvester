@@ -655,6 +655,38 @@ def test_ckanext_dcat_mapper_unparsable_wkt_warns_and_gives_no_box_but_harvests_
     assert "Bounding Box" in harvested.warnings[0]
 
 
+_CRS84 = "<http://www.opengis.net/def/crs/OGC/1.3/CRS84>"
+_EPSG_4326 = "<http://www.opengis.net/def/crs/EPSG/0/4326>"
+
+
+def test_ckanext_dcat_mapper_crs84_prefix_still_gives_the_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    wkt = f"{_CRS84} POLYGON ((11.0 48.0, 12.0 48.0, 12.0 49.5, 11.0 48.0))"
+    graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert processing_parameters(arc_json, "Spatial Sampling") == {"Bounding Box": "48.0 11.0 49.5 12.0"}
+
+
+def test_ckanext_dcat_mapper_other_crs_prefix_warns_with_the_crs_and_gives_no_box() -> None:
+    graph = _base_graph()
+    location = URIRef("https://agrihub.example.org/location/1")
+    graph.add((SUBJECT, DCTERMS.spatial, location))
+    wkt = f"{_EPSG_4326} POLYGON ((48.0 11.0, 48.0 12.0, 49.5 12.0, 48.0 11.0))"
+    graph.add((location, _LOCN.geometry, Literal(wkt, datatype=_GSP.wktLiteral)))
+
+    results = list(_mapper().map_graph(graph, NO_DISCOVERY))
+
+    assert len(results) == 1
+    harvested = results[0]
+    assert "Spatial Sampling" not in harvested.arc_json
+    assert len(harvested.warnings) == 1
+    assert "EPSG/0/4326" in harvested.warnings[0]
+
+
 # --- no invented data files (#353) ------------------------------------------
 
 

@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
+_CRS84 = "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+_CRS_PREFIX = re.compile(r"\s*<([^>]*)>")
 _MIN_ORDINATES = 2  # x y
 _MAX_ORDINATES = 4  # x y [z] [m]
 _NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
@@ -41,6 +43,11 @@ class WktError(ValueError):
 
 def _wkt_pairs(wkt: str) -> list[tuple[float, float]]:
     """``lon lat`` pairs of one WKT geometry; ``EMPTY`` has none; anything malformed raises ``WktError``."""
+    crs = _CRS_PREFIX.match(wkt)
+    if crs:
+        if crs.group(1) != _CRS84:
+            raise WktError(f"unsupported CRS <{crs.group(1)}>; only CRS84 (lon lat) is read")
+        wkt = wkt[crs.end() :]
     body = re.sub(r"\b[A-Za-z]+\b", " ", wkt)
     depth = 0
     for char in body:
