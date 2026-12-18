@@ -214,10 +214,9 @@ class _RegalRun:
         require_nonempty_person_given_names(inv)
         self._add_publications(inv, subject, title=title, doi=doi)
         self._add_investigation_comments(inv, subject, institutions=institutions)
-        if regal_id:
-            inv.Comments.append(Comment.create("Landing Page", self._resource_url(regal_id)))
-        elif raw_id and raw_id.startswith(("http://", "https://")):
-            inv.Comments.append(Comment.create("Landing Page", raw_id))
+        landing_page = self._landing_page(regal_id=regal_id, raw_id=raw_id)
+        if landing_page:
+            inv.Comments.append(Comment.create("Landing Page", landing_page))
         self._add_ontology_sources(inv)
         return inv
 
@@ -668,6 +667,14 @@ class _RegalRun:
         if value.startswith(("frl:", "edoweb:")):
             return value, None
         return None, value
+
+    def _landing_page(self, *, regal_id: str | None, raw_id: str | None) -> str | None:
+        """Return the Landing Page URL: a Regal id's resource URL, else an ``http(s)`` raw ``@id`` (#749)."""
+        if regal_id:
+            return self._resource_url(regal_id)
+        if raw_id and raw_id.startswith(("http://", "https://")):
+            return raw_id
+        return None
 
     def _investigation_identifier(
         self,
