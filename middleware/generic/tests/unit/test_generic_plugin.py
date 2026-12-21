@@ -44,7 +44,7 @@ def _type_config(**overrides: object) -> ProtocolTypeConfig:
 
 
 def _parser_config() -> ParserConfig:
-    return ParserConfig.model_validate({"html_jsonld": {}})
+    return ParserConfig.model_validate({"html_jsonld": {"allowed_context_url": "https://schema.org/"}})
 
 
 def _patch_nice_http(monkeypatch: pytest.MonkeyPatch) -> MagicMock:

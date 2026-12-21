@@ -222,7 +222,7 @@ async def test_generic_plugin_pubplant_json_array_keeps_shared_doi_records_disti
     plugin = GenericPlugin(
         _config(),
         MapperConfig.model_validate({"schema_org_general": {}}),
-        ParserConfig.model_validate({"jsonld": {}}),
+        ParserConfig.model_validate({"jsonld": {"allowed_context_url": "http://schema.org/"}}),
     )
 
     results = [item async for item in plugin.run()]
@@ -260,7 +260,7 @@ async def test_generic_plugin_pubplant_json_array_harvests_record_with_whitespac
     plugin = GenericPlugin(
         _config(),
         MapperConfig.model_validate({"schema_org_general": {}}),
-        ParserConfig.model_validate({"jsonld": {}}),
+        ParserConfig.model_validate({"jsonld": {"allowed_context_url": "http://schema.org/"}}),
     )
 
     results = [item async for item in plugin.run()]
@@ -291,7 +291,7 @@ async def test_generic_plugin_pubplant_json_array_arc_carries_doi_without_whites
     plugin = GenericPlugin(
         _config(),
         MapperConfig.model_validate({"schema_org_general": {}}),
-        ParserConfig.model_validate({"jsonld": {}}),
+        ParserConfig.model_validate({"jsonld": {"allowed_context_url": "http://schema.org/"}}),
     )
 
     results = [item async for item in plugin.run()]
@@ -423,7 +423,7 @@ async def test_generic_plugin_pubplant_json_array_arc_carries_doi_when_resolver_
     plugin = GenericPlugin(
         _config(),
         MapperConfig.model_validate({"schema_org_general": {}}),
-        ParserConfig.model_validate({"jsonld": {}}),
+        ParserConfig.model_validate({"jsonld": {"allowed_context_url": "http://schema.org/"}}),
     )
 
     results = [item async for item in plugin.run()]
@@ -456,7 +456,7 @@ async def test_generic_plugin_pubplant_json_array_arc_has_no_doubled_resolver_an
     plugin = GenericPlugin(
         _config(),
         MapperConfig.model_validate({"schema_org_general": {}}),
-        ParserConfig.model_validate({"jsonld": {}}),
+        ParserConfig.model_validate({"jsonld": {"allowed_context_url": "http://schema.org/"}}),
     )
 
     results = [item async for item in plugin.run()]

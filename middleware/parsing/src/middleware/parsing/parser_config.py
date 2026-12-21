@@ -13,9 +13,9 @@ from middleware.parsing.parser_type import ParserType
 logger = logging.getLogger(__name__)
 
 _UNPINNED_CONTEXT_MSG = (
-    "allowed_context_url is unset for a JSON-LD parser "
-    "(set parser.jsonld.allowed_context_url or parser.html_jsonld.allowed_context_url). "
-    "Remote @context IRIs will still be fetched and cached; pin the expected context IRI."
+    "allowed_context_url is required for a JSON-LD parser "
+    "(set parser.jsonld.allowed_context_url or parser.html_jsonld.allowed_context_url, "
+    'e.g. "https://schema.org/").'
 )
 
 _PARSER_TYPE_FIELDS = frozenset(member.value for member in ParserType)
@@ -40,11 +40,11 @@ class JsonLdParserSettings(ParserTypeConfig):
         list[str] | None,
         Field(
             description=(
-                "Optional http(s) IRI or list of IRIs pinned as allowed remote JSON-LD "
+                "Required http(s) IRI or list of IRIs pinned as allowed remote JSON-LD "
                 "``@context`` values. Matching ignores trailing slashes; an ``http`` pin "
-                "also accepts the same IRI under ``https``. When unset, a warning is logged "
-                "at config load and absolute http(s) remotes are still fetched via polite "
-                "HTTP and cached for the process."
+                "also accepts the same IRI under ``https``. Config load fails when it is "
+                "unset on a ``jsonld`` / ``html_jsonld`` parser. Pinned remotes are fetched "
+                "via polite HTTP and cached for the process."
             ),
         ),
     ] = None
@@ -146,14 +146,14 @@ class ParserConfig(BaseModel):
 
     @model_validator(mode="after")
     def exactly_one_parser_type(self) -> Self:
-        """Require exactly one type-named parser child; warn if JSON-LD context unpinned."""
+        """Require exactly one type-named parser child; reject unpinned JSON-LD context."""
         set_fields = sorted(name for name in _PARSER_TYPE_FIELDS if getattr(self, name, None) is not None)
         if len(set_fields) != 1:
             raise ValueError(
                 f"parser must set exactly one of {sorted(_PARSER_TYPE_FIELDS)}; got: {set_fields or 'none'}"
             )
         if self.type in _JSONLD_PARSER_TYPES and self.allowed_context_url is None:
-            logger.warning(_UNPINNED_CONTEXT_MSG)
+            raise ValueError(_UNPINNED_CONTEXT_MSG)
         return self
 
     @property

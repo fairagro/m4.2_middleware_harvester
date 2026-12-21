@@ -75,7 +75,8 @@ repositories:
           # draven. hydra:nextPage keeps the fq filter.
           entry_url: "https://agrihub.gis.lrg.tum.de/catalog.jsonld?fq=groups:dataset+-tags:Transportpfad"
     parser:
-      jsonld: {}
+      jsonld:
+        allowed_context_url: "https://www.w3.org/ns/dcat#"
     mapper:
       ckanext_dcat: {}
 
