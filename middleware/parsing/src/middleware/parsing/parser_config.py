@@ -40,11 +40,11 @@ class JsonLdParserSettings(ParserTypeConfig):
         list[str] | None,
         Field(
             description=(
-                "Optional http(s) IRI or list of IRIs pinned as allowed remote JSON-LD "
+                "Required http(s) IRI or list of IRIs pinned as allowed remote JSON-LD "
                 "``@context`` values. Matching ignores trailing slashes; an ``http`` pin "
-                "also accepts the same IRI under ``https``. When unset, a warning is logged "
-                "at config load and absolute http(s) remotes are still fetched via polite "
-                "HTTP and cached for the process."
+                "also accepts the same IRI under ``https``. Config load fails when it is "
+                "unset on a ``jsonld`` / ``html_jsonld`` parser. Pinned remotes are fetched "
+                "via polite HTTP and cached for the process."
             ),
         ),
     ] = None
