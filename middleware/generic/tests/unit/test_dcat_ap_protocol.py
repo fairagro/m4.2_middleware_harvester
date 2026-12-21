@@ -228,7 +228,7 @@ async def test_generic_plugin_harvests_dcat_ap_catalog_end_to_end(monkeypatch: p
     plugin = GenericPlugin(
         _config(),
         MapperConfig.model_validate({"ckanext_dcat": {}}),
-        ParserConfig.model_validate({"jsonld": {}}),
+        ParserConfig.model_validate({"jsonld": {"allowed_context_url": "https://schema.org/"}}),
     )
 
     results = [item async for item in plugin.run()]

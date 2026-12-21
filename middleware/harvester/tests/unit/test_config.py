@@ -203,7 +203,7 @@ def test_generic_mapper_placeholders_still_load() -> None:
     repo = RepositoryConfig.model_validate({
         "rdi": "gen",
         "generic": {"protocol": {"xml": {"entry_url": "https://example.org/sitemap.xml"}}},
-        "parser": {"html_jsonld": {}},
+        "parser": {"html_jsonld": {"allowed_context_url": "https://schema.org/"}},
         "mapper": {"schema_org_general": {}, "placeholders": {"unrendered_templates": True}},
     })
     assert repo.mapper is not None
@@ -221,7 +221,7 @@ def test_generic_repository_requires_mapper() -> None:
         RepositoryConfig.model_validate({
             "rdi": "g",
             "generic": _minimal_generic(),
-            "parser": {"html_jsonld": {}},
+            "parser": {"html_jsonld": {"allowed_context_url": "https://schema.org/"}},
         })
 
 
@@ -238,7 +238,7 @@ def test_generic_repository_accepts_schema_org_mapper() -> None:
     repo = RepositoryConfig.model_validate({
         "rdi": "g",
         "generic": _minimal_generic(),
-        "parser": {"html_jsonld": {}},
+        "parser": {"html_jsonld": {"allowed_context_url": "https://schema.org/"}},
         "mapper": {"schema_org_general": {}},
     })
     assert repo.plugin_type == "generic"
@@ -255,7 +255,7 @@ def test_generic_and_inspire_mutual_exclusion() -> None:
             "rdi": "both",
             "generic": _minimal_generic(),
             "inspire": {"csw_url": "https://csw.example.com"},
-            "parser": {"html_jsonld": {}},
+            "parser": {"html_jsonld": {"allowed_context_url": "https://schema.org/"}},
             "mapper": {"schema_org_general": {}},
         })
 
@@ -268,7 +268,7 @@ def test_resource_base_url_conflict_between_generic_and_mapper() -> None:
                 "protocol": {"regal_find": {"entry_url": "https://example.org/resources/find"}},
                 "resource_base_url": "https://a.example/resource/",
             },
-            "parser": {"jsonld": {}},
+            "parser": {"jsonld": {"allowed_context_url": "https://schema.org/"}},
             "mapper": {"regal_general": {"resource_base_url": "https://b.example/resource/"}},
         })
 
@@ -280,7 +280,7 @@ def test_generic_unregistered_protocol_type_fails_closed(monkeypatch: pytest.Mon
         RepositoryConfig.model_validate({
             "rdi": "g",
             "generic": _minimal_generic(),
-            "parser": {"html_jsonld": {}},
+            "parser": {"html_jsonld": {"allowed_context_url": "https://schema.org/"}},
             "mapper": {"schema_org_general": {}},
         })
 
@@ -296,7 +296,7 @@ def test_generic_nested_protocol_source_url() -> None:
                 }
             }
         },
-        "parser": {"html_jsonld": {}},
+        "parser": {"html_jsonld": {"allowed_context_url": "https://schema.org/"}},
         "mapper": {"schema_org_general": {}},
     })
     assert repo.source_url == "https://example.org/servlets/solr/select"
