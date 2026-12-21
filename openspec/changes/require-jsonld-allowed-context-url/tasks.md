@@ -10,5 +10,6 @@
 
 ## 2. Validation and follow-up
 
-- [x] 2.1 `uv run ruff format middleware/` and `uv run pytest middleware/parsing middleware/harvester middleware/generic`
+- [x] 2.1 `uv run ruff format middleware/` and
+      `uv run pytest middleware/parsing middleware/harvester middleware/generic`
 - [ ] 2.2 Archive the change after merge

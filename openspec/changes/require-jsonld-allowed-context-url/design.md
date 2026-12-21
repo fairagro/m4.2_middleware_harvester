@@ -2,8 +2,8 @@
 
 ## Context
 
-`ParserConfig.exactly_one_parser_type` already detects an unpinned JSON-LD parser and logs a warning. The context
-loader enforces the allowlist when it is set.
+`ParserConfig.exactly_one_parser_type` already detects an unpinned JSON-LD parser and logs a warning. The context loader
+enforces the allowlist when it is set.
 
 ## Goals / Non-Goals
 
@@ -13,8 +13,8 @@ loader enforces the allowlist when it is set.
 
 ## Decisions
 
-1. **Fail in config validation, not at fetch time.** Because an unpinned parser is a configuration mistake that is
-   known before any request, the harvester refuses to start instead of failing every record later.
+1. **Fail in config validation, not at fetch time.** Because an unpinned parser is a configuration mistake that is known
+   before any request, the harvester refuses to start instead of failing every record later.
 2. **Replace the warning in the existing validator.** Because the check already lives in `ParserConfig`, turning the
    warning into a `ValueError` keeps one place for the rule and no default outside the pydantic model.
 3. **No further deprecation step.** Because the warning has shipped since the allowlist was introduced and no deployed
