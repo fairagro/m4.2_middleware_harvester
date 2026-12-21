@@ -377,3 +377,27 @@ def test_all_rdis_dev_config_sets_edal_affiliation_from_street_address() -> None
     assert repo.mapper is not None
     assert repo.mapper.schema_org_general is not None
     assert repo.mapper.schema_org_general.affiliation_from_street_address is True
+
+
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+
+
+def _shipped_repository_entries() -> list[tuple[str, dict[str, object]]]:
+    """Every repository entry in the dev_environment configs and the chart's rdi_catalog."""
+    entries: list[tuple[str, dict[str, object]]] = []
+    for path in sorted((_REPO_ROOT / "dev_environment").glob("config*.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        for repo in data.get("repositories") or []:
+            entries.append((f"{path.name}:{repo['rdi']}", repo))
+    values = yaml.safe_load((_REPO_ROOT / "charts" / "harvester" / "values.yaml").read_text(encoding="utf-8"))
+    for rdi, entry in (values.get("rdi_catalog") or {}).items():
+        entries.append((f"values.yaml:{rdi}", {"rdi": rdi, **{k: v for k, v in entry.items() if k != "enabled"}}))
+    return entries
+
+
+@pytest.mark.parametrize(
+    ("name", "entry"), _shipped_repository_entries(), ids=lambda v: v if isinstance(v, str) else ""
+)
+def test_shipped_repository_configs_validate(name: str, entry: dict[str, object]) -> None:
+    """Every repository config shipped in the repo validates (#784: JSON-LD parsers need a pin)."""
+    assert RepositoryConfig.model_validate(entry), name

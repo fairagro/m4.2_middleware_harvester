@@ -14,6 +14,17 @@ def test_jsonld_without_allowed_context_url_is_rejected() -> None:
         ParserConfig.model_validate({"jsonld": {}})
 
 
+def test_html_jsonld_without_allowed_context_url_is_rejected() -> None:
+    with pytest.raises(ValidationError, match="allowed_context_url"):
+        ParserConfig.model_validate({"html_jsonld": {}})
+
+
+def test_non_jsonld_parser_without_allowed_context_url_loads() -> None:
+    cfg = ParserConfig.model_validate({"mods_xml": {}})
+    assert cfg.type == ParserType.mods_xml
+    assert cfg.allowed_context_url is None
+
+
 def test_allowed_context_url_accepts_https(caplog: pytest.LogCaptureFixture) -> None:
     with caplog.at_level("WARNING", logger="middleware.parsing.parser_config"):
         # YAML may supply a single string; coerce via model_validate (not __init__).
