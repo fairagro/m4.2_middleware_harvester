@@ -32,18 +32,18 @@ All keyword-producing mappers write Investigation Comments via `middleware.paylo
 Study / protocol **Keywords** parameters are not used for this contract. `#417` OntologyAnnotation-only keywords remain
 superseded (API Comments → DefinedTerm: api#578 / api#663).
 
-## Provided downstream by the API (#751)
+## Source RDI and Subject: API fallback (#751, #772)
 
-Two mandatory properties of the FAIRagro Publication Metadata Set are not set by any mapper. The middleware API adds
-them for the authorized RDI, so mapper documents do not list them:
+Two mandatory properties of the FAIRagro Publication Metadata Set are completed by the middleware API for the authorized
+RDI:
 
-| PMS property | Written by the API as                                                                | Issue                                                                          |
-| ------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| Source RDI   | `includedInDataCatalog` (`DataCatalog`, name + URL from the API's RDI registry)      | [api#768](https://github.com/fairagro/m4.2_advanced_middleware_api/issues/768) |
-| Subject      | Default AGROVOC subject per RDI, when the record carries none; a record subject wins | [api#769](https://github.com/fairagro/m4.2_advanced_middleware_api/issues/769) |
+| PMS property | Mapper                                                  | Written by the API                                                                                                                | Issue                                                                          |
+| ------------ | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Source RDI   | never                                                   | `includedInDataCatalog` (`DataCatalog`, name + URL from the API's RDI registry)                                                   | [api#768](https://github.com/fairagro/m4.2_advanced_middleware_api/issues/768) |
+| Subject      | emits the subjects its source really carries (see #772) | per-RDI default AGROVOC subject, added once and only when the record has none; a URI the record already carries is not duplicated | [api#769](https://github.com/fairagro/m4.2_advanced_middleware_api/issues/769) |
 
-Mappers MUST NOT add a Source RDI or a default Subject themselves, and the Search Hub jq ingest is not the place for
-them either.
+Mappers MUST NOT add a Source RDI, and MUST NOT invent a default Subject. The Search Hub jq ingest is not the place for
+either.
 
 ## Front matter (MVP)
 
