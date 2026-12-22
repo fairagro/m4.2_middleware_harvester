@@ -225,6 +225,18 @@ def test_regal_subjects_and_ddc_become_keywords_and_keep_term_uris() -> None:
     assert "keyword [DDC:http://dewey.info/class/630/]" in arc_json
 
 
+def test_regal_agrovoc_subject_becomes_subject_comment_with_preflabel() -> None:
+    """An AGROVOC subject is also written as ``subject [<URI>]`` with its prefLabel as text (#772)."""
+    graph = _base_graph()
+    agrovoc = URIRef("http://aims.fao.org/aos/agrovoc/c_158")
+    graph.add((SUBJECT, DCTERMS.subject, agrovoc))
+    graph.add((agrovoc, SKOS.prefLabel, Literal("aerosols")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert comment_text(arc_json, "subject [http://aims.fao.org/aos/agrovoc/c_158]") == "aerosols"
+
+
 def test_regal_without_subjects_has_no_keywords_comment() -> None:
     assert keywords_comment_text(_mapped_arc_json(_base_graph())) is None
 
