@@ -55,7 +55,7 @@ LV = Namespace("http://purl.org/lobid/lv#")
 ORE = Namespace("http://www.openarchives.org/ore/terms/")
 JOINED_FUNDING = URIRef("info:regal/regal/joinedFunding")
 RESEARCH_DATA_TYPE = REGAL.ResearchData
-_AGROVOC_URI_PREFIX = "http://aims.fao.org/aos/agrovoc/"
+_AGROVOC_URI = re.compile(r"^https?://aims\.fao\.org/aos/agrovoc/", re.IGNORECASE)
 _LOC_LANGUAGE_IRI = re.compile(r"^https?://id\.loc\.gov/vocabulary/iso639-[12]/([a-z]{2,3})$", re.IGNORECASE)
 
 # Predicates handled explicitly; remaining subject predicates become opaque comments.
@@ -561,7 +561,7 @@ class _RegalRun:
         )
         for label, uri in subjects:
             # ``labelled()`` falls back to the URI as label when the term has no prefLabel.
-            if uri and label != uri and uri.startswith(_AGROVOC_URI_PREFIX):
+            if uri and label != uri and _AGROVOC_URI.match(uri):
                 inv.Comments.append(Comment.create(f"subject [{uri}]", label))
 
     @staticmethod
