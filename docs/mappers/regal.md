@@ -107,12 +107,12 @@ Labelled agent nodes: `prefLabel` is typically `"FamilyName, Given Name(s)"`; `@
 
 ### 5. Subjects, classification, and techniques
 
-| Regal Field      | Context / IRI (typical) | Description                 | ARC Mapping                                                                                                          |
-| ---------------- | ----------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **`subject`**    | `dcterms:subject`       | Subject headings            | Shared Investigation keyword Comments (#603): aggregate `Keywords` + per-term `keyword [<@id\|label>]` = `prefLabel` |
-| **`ddc`**        | `regal:ddc`             | Dewey Decimal class         | Per-term `keyword [DDC:<@id>]` when `@id` present (not in aggregate `Keywords`); no Keywords protocol parameter      |
-| **`dataOrigin`** | `regal:dataOrigin`      | Data origin / Erhebungsform | **Data Collection** protocol parameter `Data Origin` (`prefLabel` + `@id`)                                           |
-| **`language`**   | `dcterms:language`      | Resource language           | Assay / Investigation comment `Language`: ISO 639 code from an `id.loc.gov` `@id` (`eng`), else `prefLabel`          |
+| Regal Field      | Context / IRI (typical) | Description                 | ARC Mapping                                                                                                                                                                                                                                                                          |
+| ---------------- | ----------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`subject`**    | `dcterms:subject`       | Subject headings            | Shared Investigation keyword Comments (#603): aggregate `Keywords` + per-term `keyword [<@id\|label>]` = `prefLabel`. AGROVOC subjects (`http(s)://aims.fao.org/aos/agrovoc/…`, with a `prefLabel`) are also written as `subject [<@id>]` = `prefLabel`, URI as in the source (#772) |
+| **`ddc`**        | `regal:ddc`             | Dewey Decimal class         | Per-term `keyword [DDC:<@id>]` when `@id` present (not in aggregate `Keywords`); no Keywords protocol parameter                                                                                                                                                                      |
+| **`dataOrigin`** | `regal:dataOrigin`      | Data origin / Erhebungsform | **Data Collection** protocol parameter `Data Origin` (`prefLabel` + `@id`)                                                                                                                                                                                                           |
+| **`language`**   | `dcterms:language`      | Resource language           | Assay / Investigation comment `Language`: ISO 639 code from an `id.loc.gov` `@id` (`eng`), else `prefLabel`                                                                                                                                                                          |
 
 ### 6. Funding
 
