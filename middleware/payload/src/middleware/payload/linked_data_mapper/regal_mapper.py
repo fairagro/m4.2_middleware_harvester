@@ -550,13 +550,17 @@ class _RegalRun:
 
     def _add_keyword_comments(self, inv: ArcInvestigation, subject: Node) -> None:
         # Shared #603 contract: aggregate Keywords + per-term / optional DDC Comments.
+        subjects = self._labelled_pairs(subject, DCTERMS.subject)
         add_keyword_comments(
             inv,
-            subjects=self._labelled_pairs(subject, DCTERMS.subject),
+            subjects=subjects,
             classifications=[
                 KeywordClassification(label, uri) for label, uri in self._labelled_pairs(subject, REGAL.ddc) if uri
             ],
         )
+        for label, uri in subjects:
+            if uri:
+                inv.Comments.append(Comment.create(f"subject [{uri}]", label))
 
     @staticmethod
     def _add_institution_comments(
