@@ -253,6 +253,23 @@ def test_regal_agrovoc_subject_comment_leaves_keyword_comments_unchanged() -> No
     ]
 
 
+def test_regal_non_agrovoc_subjects_get_no_subject_comment() -> None:
+    """Ad-hoc, GND and DDC subjects stay keywords only; no ``subject [...]`` comment (#772)."""
+    graph = _base_graph()
+    gnd = URIRef("https://d-nb.info/gnd/4001234-5")
+    ddc = URIRef("http://dewey.info/class/630/")
+    graph.add((SUBJECT, DCTERMS.subject, Literal("ad-hoc term")))
+    graph.add((SUBJECT, DCTERMS.subject, gnd))
+    graph.add((gnd, SKOS.prefLabel, Literal("Landwirtschaft")))
+    graph.add((SUBJECT, DCTERMS.subject, ddc))
+    graph.add((ddc, SKOS.prefLabel, Literal("Agriculture")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert "subject [" not in arc_json.replace("keyword [", "")
+    assert "Landwirtschaft" in (keywords_comment_text(arc_json) or "")
+
+
 def test_regal_without_subjects_has_no_keywords_comment() -> None:
     assert keywords_comment_text(_mapped_arc_json(_base_graph())) is None
 
