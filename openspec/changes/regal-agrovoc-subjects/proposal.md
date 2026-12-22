@@ -6,8 +6,8 @@ mapper writes them only as `keyword [<URI>]`, which the API and the catalog do n
 
 ## What Changes
 
-- For each `dcterms:subject` whose URI is an AGROVOC concept (`http://` or `https://aims.fao.org/aos/agrovoc/`) and
-  that has a prefLabel, the Investigation gets a comment `subject [<URI>]` with the prefLabel as text.
+- For each `dcterms:subject` whose URI is an AGROVOC concept (`http://` or `https://aims.fao.org/aos/agrovoc/`) and that
+  has a prefLabel, the Investigation gets a comment `subject [<URI>]` with the prefLabel as text.
 - The URI is kept exactly as the source has it; each URI appears once per ARC.
 - The existing `Keywords` and `keyword [...]` comments do not change.
 - `docs/mappers/regal.md` subject row states the new comment.

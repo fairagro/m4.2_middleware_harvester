@@ -3,10 +3,10 @@
 ### Requirement: Regal AGROVOC subjects MUST be written as Investigation subject comments
 
 For each `dcterms:subject` term whose URI starts with `http://aims.fao.org/aos/agrovoc/` or
-`https://aims.fao.org/aos/agrovoc/` and that has a non-empty prefLabel, `RegalMapper` MUST add one Investigation
-comment named `subject [<URI>]` whose text is the prefLabel. The URI MUST be written as the source has it. Each URI
-MUST appear in at most one `subject [...]` comment per ARC. Subject terms with any other URI, or without a URI, MUST NOT
-produce a `subject [...]` comment. The keyword comments (`Keywords`, `keyword [...]`, see
+`https://aims.fao.org/aos/agrovoc/` and that has a non-empty prefLabel, `RegalMapper` MUST add one Investigation comment
+named `subject [<URI>]` whose text is the prefLabel. The URI MUST be written as the source has it. Each URI MUST appear
+in at most one `subject [...]` comment per ARC. Subject terms with any other URI, or without a URI, MUST NOT produce a
+`subject [...]` comment. The keyword comments (`Keywords`, `keyword [...]`, see
 [`docs/mappers/regal.md`](../../../docs/mappers/regal.md)) MUST stay as they are without this requirement.
 
 #### Scenario: AGROVOC subject becomes a subject comment
