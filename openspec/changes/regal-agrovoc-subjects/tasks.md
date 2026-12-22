@@ -1,7 +1,7 @@
 ## 1. Tests and implementation
 
-- [ ] 1.1 T1 — one AGROVOC subject → `subject [http://aims.fao.org/aos/agrovoc/c_158]` with its prefLabel as text
-- [ ] 1.2 T2 — same input → `Keywords` and `keyword [...]` comments unchanged
+- [x] 1.1 T1 — one AGROVOC subject → `subject [http://aims.fao.org/aos/agrovoc/c_158]` with its prefLabel as text
+- [x] 1.2 T2 — same input → `Keywords` and `keyword [...]` comments unchanged
 - [ ] 1.3 T3 — ad-hoc, GND and DDC subjects → no `subject [` comment
 - [ ] 1.4 T4 — AGROVOC URI repeated → exactly one subject comment
 - [ ] 1.5 T5 — AGROVOC subject without a label → no subject comment, keyword comment unchanged

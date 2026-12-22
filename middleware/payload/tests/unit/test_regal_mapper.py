@@ -17,6 +17,7 @@ from mapper_test_helpers import (
     assert_harvest_has_no_bnode_labels,
     comment_text,
     invented_data_entities,
+    keyword_comment_pairs,
     keywords_comment_text,
     processing_parameters,
     root_dates,
@@ -235,6 +236,21 @@ def test_regal_agrovoc_subject_becomes_subject_comment_with_preflabel() -> None:
     arc_json = _mapped_arc_json(graph)
 
     assert comment_text(arc_json, "subject [http://aims.fao.org/aos/agrovoc/c_158]") == "aerosols"
+
+
+def test_regal_agrovoc_subject_comment_leaves_keyword_comments_unchanged() -> None:
+    """Writing ``subject [<URI>]`` adds nothing to and removes nothing from the keyword comments (#772)."""
+    graph = _base_graph()
+    agrovoc = URIRef("http://aims.fao.org/aos/agrovoc/c_158")
+    graph.add((SUBJECT, DCTERMS.subject, agrovoc))
+    graph.add((agrovoc, SKOS.prefLabel, Literal("aerosols")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert keyword_comment_pairs(arc_json) == [
+        ("Keywords", "aerosols"),
+        ("keyword [http://aims.fao.org/aos/agrovoc/c_158]", "aerosols"),
+    ]
 
 
 def test_regal_without_subjects_has_no_keywords_comment() -> None:
