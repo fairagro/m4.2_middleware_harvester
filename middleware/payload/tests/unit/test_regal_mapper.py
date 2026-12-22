@@ -298,6 +298,18 @@ def test_regal_agrovoc_subject_without_label_gets_no_subject_comment() -> None:
     ]
 
 
+def test_regal_https_agrovoc_subject_keeps_the_source_uri() -> None:
+    """An ``https://`` AGROVOC URI gets a subject comment named with the URI exactly as the source has it (#772)."""
+    graph = _base_graph()
+    agrovoc = URIRef("https://aims.fao.org/aos/agrovoc/c_158")
+    graph.add((SUBJECT, DCTERMS.subject, agrovoc))
+    graph.add((agrovoc, SKOS.prefLabel, Literal("aerosols")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert comment_text(arc_json, "subject [https://aims.fao.org/aos/agrovoc/c_158]") == "aerosols"
+
+
 def test_regal_without_subjects_has_no_keywords_comment() -> None:
     assert keywords_comment_text(_mapped_arc_json(_base_graph())) is None
 
