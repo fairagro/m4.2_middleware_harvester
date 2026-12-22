@@ -270,6 +270,19 @@ def test_regal_non_agrovoc_subjects_get_no_subject_comment() -> None:
     assert "Landwirtschaft" in (keywords_comment_text(arc_json) or "")
 
 
+def test_regal_repeated_agrovoc_uri_gets_one_subject_comment() -> None:
+    """One AGROVOC URI with two labels (en + de) yields exactly one ``subject [<URI>]`` comment (#772)."""
+    graph = _base_graph()
+    agrovoc = URIRef("http://aims.fao.org/aos/agrovoc/c_158")
+    graph.add((SUBJECT, DCTERMS.subject, agrovoc))
+    graph.add((agrovoc, SKOS.prefLabel, Literal("aerosols", lang="en")))
+    graph.add((agrovoc, SKOS.prefLabel, Literal("Aerosole", lang="de")))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert arc_json.count('"name":"subject [http://aims.fao.org/aos/agrovoc/c_158]"') == 1
+
+
 def test_regal_without_subjects_has_no_keywords_comment() -> None:
     assert keywords_comment_text(_mapped_arc_json(_base_graph())) is None
 
