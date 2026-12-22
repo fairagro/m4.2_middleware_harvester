@@ -283,6 +283,21 @@ def test_regal_repeated_agrovoc_uri_gets_one_subject_comment() -> None:
     assert arc_json.count('"name":"subject [http://aims.fao.org/aos/agrovoc/c_158]"') == 1
 
 
+def test_regal_agrovoc_subject_without_label_gets_no_subject_comment() -> None:
+    """An AGROVOC URI without a prefLabel stays a keyword as today; no ``subject [<URI>]`` comment (#772)."""
+    graph = _base_graph()
+    agrovoc = URIRef("http://aims.fao.org/aos/agrovoc/c_158")
+    graph.add((SUBJECT, DCTERMS.subject, agrovoc))
+
+    arc_json = _mapped_arc_json(graph)
+
+    assert comment_text(arc_json, "subject [http://aims.fao.org/aos/agrovoc/c_158]") is None
+    assert keyword_comment_pairs(arc_json) == [
+        ("Keywords", "http://aims.fao.org/aos/agrovoc/c_158"),
+        ("keyword [http://aims.fao.org/aos/agrovoc/c_158]", "http://aims.fao.org/aos/agrovoc/c_158"),
+    ]
+
+
 def test_regal_without_subjects_has_no_keywords_comment() -> None:
     assert keywords_comment_text(_mapped_arc_json(_base_graph())) is None
 
