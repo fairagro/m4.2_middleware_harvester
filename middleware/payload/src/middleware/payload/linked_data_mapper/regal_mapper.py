@@ -560,7 +560,8 @@ class _RegalRun:
             ],
         )
         for label, uri in subjects:
-            if uri and uri.startswith(_AGROVOC_URI_PREFIX):
+            # ``labelled()`` falls back to the URI as label when the term has no prefLabel.
+            if uri and label != uri and uri.startswith(_AGROVOC_URI_PREFIX):
                 inv.Comments.append(Comment.create(f"subject [{uri}]", label))
 
     @staticmethod
