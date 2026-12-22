@@ -55,6 +55,7 @@ LV = Namespace("http://purl.org/lobid/lv#")
 ORE = Namespace("http://www.openarchives.org/ore/terms/")
 JOINED_FUNDING = URIRef("info:regal/regal/joinedFunding")
 RESEARCH_DATA_TYPE = REGAL.ResearchData
+_AGROVOC_URI = re.compile(r"^https?://aims\.fao\.org/aos/agrovoc/", re.IGNORECASE)
 _LOC_LANGUAGE_IRI = re.compile(r"^https?://id\.loc\.gov/vocabulary/iso639-[12]/([a-z]{2,3})$", re.IGNORECASE)
 
 # Predicates handled explicitly; remaining subject predicates become opaque comments.
@@ -550,13 +551,23 @@ class _RegalRun:
 
     def _add_keyword_comments(self, inv: ArcInvestigation, subject: Node) -> None:
         # Shared #603 contract: aggregate Keywords + per-term / optional DDC Comments.
+        subjects = self._labelled_pairs(subject, DCTERMS.subject)
         add_keyword_comments(
             inv,
-            subjects=self._labelled_pairs(subject, DCTERMS.subject),
+            subjects=subjects,
             classifications=[
                 KeywordClassification(label, uri) for label, uri in self._labelled_pairs(subject, REGAL.ddc) if uri
             ],
         )
+        self._add_subject_comments(inv, subjects)
+
+    @staticmethod
+    def _add_subject_comments(inv: ArcInvestigation, subjects: list[tuple[str, str | None]]) -> None:
+        """Write AGROVOC subjects as ``subject [<URI>]`` so the API adds its default only when missing (#772)."""
+        for label, uri in subjects:
+            # ``labelled()`` falls back to the URI as label when the term has no prefLabel.
+            if uri and label != uri and _AGROVOC_URI.match(uri):
+                inv.Comments.append(Comment.create(f"subject [{uri}]", label))
 
     @staticmethod
     def _add_institution_comments(
