@@ -559,6 +559,11 @@ class _RegalRun:
                 KeywordClassification(label, uri) for label, uri in self._labelled_pairs(subject, REGAL.ddc) if uri
             ],
         )
+        self._add_subject_comments(inv, subjects)
+
+    @staticmethod
+    def _add_subject_comments(inv: ArcInvestigation, subjects: list[tuple[str, str | None]]) -> None:
+        """Write AGROVOC subjects as ``subject [<URI>]`` so the API adds its default only when missing (#772)."""
         for label, uri in subjects:
             # ``labelled()`` falls back to the URI as label when the term has no prefLabel.
             if uri and label != uri and _AGROVOC_URI.match(uri):
