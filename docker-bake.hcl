@@ -85,5 +85,4 @@ target "harvester" {
     RUNTIME_USER   = "harvester"
   }
   tags      = [IMAGE_TAG]
-  platforms = ["linux/amd64"]
 }
