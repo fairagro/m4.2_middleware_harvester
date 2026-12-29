@@ -108,11 +108,11 @@
       "@type": "LabProtocol"
     },
     {
-      "@id": "#ParameterValue_Bounding_Box_[14.113857462527479,_52.5159978279967,_14.114057462527478,_52.516197827996706]",
+      "@id": "#ParameterValue_Bounding_Box_52.5159978279967_14.113857462527479_52.516197827996706_14.114057462527478",
       "@type": "PropertyValue",
       "additionalType": "ParameterValue",
       "name": "Bounding Box",
-      "value": "[14.113857462527479, 52.5159978279967, 14.114057462527478, 52.516197827996706]",
+      "value": "52.5159978279967 14.113857462527479 52.516197827996706 14.114057462527478",
       "columnIndex": "0"
     },
     {
@@ -134,7 +134,7 @@
       },
       "parameterValue": [
         {
-          "@id": "#ParameterValue_Bounding_Box_[14.113857462527479,_52.5159978279967,_14.114057462527478,_52.516197827996706]"
+          "@id": "#ParameterValue_Bounding_Box_52.5159978279967_14.113857462527479_52.516197827996706_14.114057462527478"
         },
         {
           "@id": "#ParameterValue_Coordinate_Reference_System_EPSG:http://www.opengis.net/def/crs/EPSG/0/4326"
