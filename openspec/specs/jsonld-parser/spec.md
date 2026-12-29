@@ -31,10 +31,10 @@ transitive `@import`). Inline object contexts remain allowed. The Schema.org-onl
 removed.
 
 Every payload remote `@context` / `@import` string MUST match an IRI in the required `parser.allowed_context_url` (one
-IRI or a list of IRIs) after trailing-slash normalisation (alone or as entries in a `@context` list); an `http` allowlist
-entry also matches the same IRI under `https`. Relative or non-http(s) references MUST fail with `ParserError`. Whenever
-a remote context must be resolved and the cache miss path needs HTTP, the parser MUST receive a non-null polite HTTP
-client.
+IRI or a list of IRIs) after trailing-slash normalisation (alone or as entries in a `@context` list); an `http`
+allowlist entry also matches the same IRI under `https`. Relative or non-http(s) references MUST fail with
+`ParserError`. Whenever a remote context must be resolved and the cache miss path needs HTTP, the parser MUST receive a
+non-null polite HTTP client.
 
 #### Scenario: Allowlisted context resolved via cache
 

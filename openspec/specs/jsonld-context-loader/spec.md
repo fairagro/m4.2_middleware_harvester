@@ -10,8 +10,8 @@ never performs uncached network context loads.
 
 ### Requirement: Pinned context URL allowlist on parser config
 
-JSON-LD parser types require `parser.allowed_context_url` (see `payload-parser`): either a single http(s) IRI string or a
-list of http(s) IRI strings. Every remote `@context` / `@import` string on the payload (alone or as entries in a
+JSON-LD parser types require `parser.allowed_context_url` (see `payload-parser`): either a single http(s) IRI string or
+a list of http(s) IRI strings. Every remote `@context` / `@import` string on the payload (alone or as entries in a
 `@context` list) MUST match one allowlisted IRI after trailing-slash normalisation; inline object contexts remain
 allowed. When an allowlist entry uses the `http` scheme, the same IRI under `https` MUST also be accepted; an `https`
 allowlist entry MUST NOT accept `http`. Relative or non-http(s) references MUST fail.
