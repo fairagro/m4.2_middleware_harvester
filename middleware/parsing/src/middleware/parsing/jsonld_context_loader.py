@@ -71,8 +71,8 @@ def assert_payload_remote_contexts_allowed(
     IRI or a list), every remote IRI MUST match an entry after trailing-slash
     normalisation; an ``http`` allowlist entry also matches the same IRI under
     ``https``. Inline object contexts in a ``@context`` list remain allowed.
-    When unset, any absolute http(s) IRI is accepted (``ParserConfig`` warns at load;
-    fetch still uses the shared cache).
+    ``None`` skips the allowlist check; ``ParserConfig`` requires the field, so a
+    configured parser never passes ``None``.
     """
     allowed = validate_allowed_context_url_value(allowed_context_url)
     for url in remote_context_urls_in_value(payload):
@@ -369,8 +369,8 @@ class JsonLdContextLoader:
         When ``allowed_context_url`` is set (one IRI or a list), every remote IRI on the
         payload **and** every nested remote discovered while inlining fetched documents
         must match an entry after trailing-slash normalisation (``http`` entries also match
-        ``https``). When unset, absolute http(s) remotes are still fetched (``ParserConfig``
-        warns at load). ``client`` is required whenever a remote context must be resolved.
+        ``https``). ``None`` skips the allowlist check (``ParserConfig`` requires the field).
+        ``client`` is required whenever a remote context must be resolved.
         """
         allowed = validate_allowed_context_url_value(allowed_context_url)
         assert_payload_remote_contexts_allowed(payload, allowed)

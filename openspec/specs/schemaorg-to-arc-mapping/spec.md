@@ -114,12 +114,6 @@ the shared loader cache. Relative imports remain rejected.
 - **WHEN** parse runs
 - **THEN** the record fails closed at the parser (no mapping)
 
-#### Scenario: Unset pin still resolves remote context
-
-- **GIVEN** `parser.allowed_context_url` is unset and the payload `@context` is an absolute http(s) Schema.org IRI
-- **WHEN** parse runs with a polite HTTP client
-- **THEN** context resolution uses the shared loader and mapping may proceed on the resulting graph
-
 #### Scenario: Relative @import rejected
 
 - **GIVEN** a context document (payload or fetched root) contains a relative `@import`

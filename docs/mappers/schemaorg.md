@@ -244,7 +244,7 @@ context network I/O.
 | Config                                            | Behaviour                                                                                                                                     |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Set (one IRI or list)                             | Every payload remote `@context` / `@import` string MUST match an entry after trailing-slash normalisation; an `http` pin also accepts `https` |
-| Unset                                             | Remotes are still fetched (legacy); `ParserConfig` warns at load recommending a pin                                                           |
+| Unset                                             | Config load fails: the field is required                                                                                                      |
 | Relative / non-http(s)                            | Fail closed (`ParserError`)                                                                                                                   |
 | HTTP client missing when a remote must be fetched | Fail closed (`ParserError`)                                                                                                                   |
 

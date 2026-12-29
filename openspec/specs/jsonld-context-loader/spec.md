@@ -2,44 +2,29 @@
 
 ## Purpose
 
-Shared remote JSON-LD context resolution for PayloadParsers: optional operator-pinned allowlist of context IRIs, polite
-HTTP fetch on cache miss, bounded process-lifetime document cache including transitive `@import` targets, so
-`graph.parse` never performs uncached network context loads. When the pin is unset, remotes are still fetched;
-`ParserConfig` warns at load (legacy configs).
+Shared remote JSON-LD context resolution for PayloadParsers: operator-pinned allowlist of context IRIs, polite HTTP
+fetch on cache miss, bounded process-lifetime document cache including transitive `@import` targets, so `graph.parse`
+never performs uncached network context loads.
 
 ## Requirements
 
-### Requirement: Optional pinned context URL allowlist on parser config
+### Requirement: Pinned context URL allowlist on parser config
 
-The system SHALL accept an optional `parser.allowed_context_url` that is either a single http(s) IRI string or a list of
-http(s) IRI strings. When set, every remote `@context` / `@import` string on the payload (alone or as entries in a
+JSON-LD parser types require `parser.allowed_context_url` (see `payload-parser`): either a single http(s) IRI string or
+a list of http(s) IRI strings. Every remote `@context` / `@import` string on the payload (alone or as entries in a
 `@context` list) MUST match one allowlisted IRI after trailing-slash normalisation; inline object contexts remain
 allowed. When an allowlist entry uses the `http` scheme, the same IRI under `https` MUST also be accepted; an `https`
-allowlist entry MUST NOT accept `http`. When unset, absolute http(s) remote `@context` IRIs on the payload MUST still be
-accepted and resolved through the shared loader. When a JSON-LD `ParserConfig` is validated with `allowed_context_url`
-unset, the system MUST emit a `logger.warning` recommending that operators set the field (same pattern as other legacy
-config warnings). Relative or non-http(s) references MUST fail.
+allowlist entry MUST NOT accept `http`. Relative or non-http(s) references MUST fail.
 
-#### Scenario: Unset fetches remote payload context with warning
+#### Scenario: Remote context without client fails
 
-- **WHEN** a repository configures `parser.type` as `jsonld` or `html_jsonld` without `allowed_context_url`
-- **THEN** config validation logs a warning recommending that operators set `allowed_context_url`
-
-#### Scenario: Unset still resolves remote context at parse time
-
-- **WHEN** `allowed_context_url` is unset, the payload `@context` is an absolute http(s) URL, and a polite HTTP client
-  is provided
-- **THEN** parse proceeds via the shared loader
-
-#### Scenario: Unset without client fails
-
-- **WHEN** `allowed_context_url` is unset, the payload `@context` is a remote URL, and `client` is null
+- **WHEN** an allowlisted remote `@context` must be resolved and `client` is null
 - **THEN** parse fails indicating an HTTP client is required (without a silent network fetch)
 
 #### Scenario: Configured URL accepted
 
 - **WHEN** `allowed_context_url` is `https://example.org/context.json` and the payload `@context` is that same string
-- **THEN** parse may proceed using the shared context loader (no unset-field warning)
+- **THEN** parse may proceed using the shared context loader
 
 #### Scenario: Trailing-slash variant accepted
 
@@ -73,8 +58,8 @@ The system SHALL fetch remote context documents via the polite HTTP client only 
 that URL, and SHALL reuse the cached document for later parses in the same process. Transitive `@import` documents
 discovered while resolving a root context SHALL also be fetched on miss and cached by URL. Cache hits MUST NOT perform
 HTTP. The process-lifetime document cache MUST be bounded by the top-level harvester config field
-`jsonld_context_cache_max_entries` (positive integer; default 64) so an unpinned harvest cannot grow memory without
-limit; when full, the least-recently-used entries MUST be evicted.
+`jsonld_context_cache_max_entries` (positive integer; default 64) so cached documents cannot grow memory without limit;
+when full, the least-recently-used entries MUST be evicted.
 
 #### Scenario: Second parse uses cache
 

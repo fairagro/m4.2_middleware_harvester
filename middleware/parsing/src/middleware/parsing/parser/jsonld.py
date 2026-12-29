@@ -25,9 +25,9 @@ class JsonLdParser(PayloadParser):
     """Parse an inline JSON-LD payload from a discovery unit into an ``rdf_graph`` payload.
 
     Vocabulary-agnostic (DCAT-AP, Schema.org, …). Remote ``@context`` IRIs are resolved
-    through the shared process-lifetime context cache. Prefer
-    ``parser.allowed_context_url`` (slash-normalised allowlist); when unset, remotes are
-    still fetched (``ParserConfig`` warns at load) for backward compatibility.
+    through the shared process-lifetime context cache and must match
+    ``parser.allowed_context_url`` (slash-normalised allowlist), which ``ParserConfig``
+    requires.
     """
 
     produces: ClassVar[PayloadKind] = PayloadKind.rdf_graph

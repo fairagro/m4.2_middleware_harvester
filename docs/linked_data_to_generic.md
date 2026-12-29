@@ -38,12 +38,10 @@ Mapper and parser selection use **type-as-key** (same idiom as `generic.protocol
     schema_org_general: {}
 ```
 
-Prefer setting `allowed_context_url` to the `@context` IRI(s) used by the source (string or YAML list; trailing slashes
-are ignored when matching). An `http` pin also accepts the same IRI under `https`; the reverse does not hold — pin
-`http://schema.org` for sources like e!DAL / PlabiPD. When the field is omitted on a JSON-LD parser, config load logs a
-warning and absolute http(s) remote contexts are still downloaded via polite HTTP and cached (size-bounded). Expanded
-DCAT-AP payloads without a remote `@context` can leave it unset (you will still see the config warning for `jsonld` /
-`html_jsonld`).
+Set `allowed_context_url` to the `@context` IRI(s) used by the source (string or YAML list; trailing slashes are ignored
+when matching). An `http` pin also accepts the same IRI under `https`; the reverse does not hold — pin
+`http://schema.org` for sources like e!DAL / PlabiPD. The field is required even for expanded DCAT-AP payloads without a
+remote `@context`.
 
 ## Regal / PUBLISSO
 
