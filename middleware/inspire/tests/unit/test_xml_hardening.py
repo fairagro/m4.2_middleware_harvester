@@ -5,6 +5,7 @@ so every assertion here is behavioural: parse a hostile document and check what 
 """
 
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import lxml.etree  # type: ignore[import-untyped]
 import pytest
@@ -12,17 +13,23 @@ import pytest
 from middleware.inspire.getrecords_xml import prepare_xml_paging
 from middleware.inspire.xml_hardening import HARDENED_XML_PARSER
 
-# A local file every CI runner has, used to prove external entities are not resolved.
-_XXE_TARGET = "file:///etc/hostname"
+_SECRET = "LEAKED-FILE-CONTENTS"
 
 _INTERNAL_ENTITY_DOC = b'<!DOCTYPE d [<!ENTITY payload "EXPANDED">]><d>&payload;</d>'
-_EXTERNAL_ENTITY_DOC = f'<!DOCTYPE d [<!ENTITY leak SYSTEM "{_XXE_TARGET}">]><d>&leak;</d>'.encode()
 
 _ISO_WITH_COMMENT = b"""<?xml version="1.0"?>
 <gmd:MD_Metadata xmlns:gmd="http://www.isotc211.org/2005/gmd">
   <!-- a comment OWSLib expects to be stripped -->
   <gmd:fileIdentifier>abc-123</gmd:fileIdentifier>
 </gmd:MD_Metadata>"""
+
+
+@pytest.fixture
+def external_entity_doc(tmp_path: Path) -> bytes:
+    """Hostile document whose external entity points at a readable local file."""
+    target = tmp_path / "secret.txt"
+    target.write_text(_SECRET, encoding="utf-8")
+    return f'<!DOCTYPE d [<!ENTITY leak SYSTEM "{target.as_uri()}">]><d>&leak;</d>'.encode()
 
 
 def _parse_text(payload: bytes) -> str | None:
@@ -43,25 +50,22 @@ def test_internal_entities_are_not_expanded() -> None:
     assert "EXPANDED" not in (_parse_text(_INTERNAL_ENTITY_DOC) or "")
 
 
-def test_external_entities_do_not_leak_file_contents() -> None:
+def test_external_entities_do_not_leak_file_contents(external_entity_doc: bytes) -> None:
     """Either rejection or empty text is acceptable; leaking the file is not."""
-    with open("/etc/hostname", encoding="utf-8") as handle:  # noqa: PTH123
-        secret = handle.read().strip()
+    text = _parse_text(external_entity_doc) or ""
 
-    text = _parse_text(_EXTERNAL_ENTITY_DOC) or ""
-
-    assert secret not in text
+    assert _SECRET not in text
     assert text == ""
 
 
-@pytest.mark.parametrize("payload", [_INTERNAL_ENTITY_DOC, _EXTERNAL_ENTITY_DOC])
-def test_hardening_applies_on_pool_workers(payload: bytes) -> None:
+def test_hardening_applies_on_pool_workers(external_entity_doc: bytes) -> None:
     """OWSLib calls are parsed on ThreadPoolExecutor workers (see csw-threadpool)."""
     with ThreadPoolExecutor(max_workers=1) as executor:
-        text = executor.submit(_parse_text, payload).result() or ""
+        internal = executor.submit(_parse_text, _INTERNAL_ENTITY_DOC).result() or ""
+        external = executor.submit(_parse_text, external_entity_doc).result() or ""
 
-    assert "EXPANDED" not in text
-    assert text == ""
+    assert internal == ""
+    assert external == ""
 
 
 def test_comment_and_namespace_handling_is_unchanged() -> None:
