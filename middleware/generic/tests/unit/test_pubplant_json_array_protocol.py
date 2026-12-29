@@ -190,9 +190,8 @@ async def test_generic_plugin_pubplant_json_array_keeps_shared_doi_records_disti
     Regression for the PlabiPD genomes.json shape (fairagro/m4_rdi_portfolio#7): several
     records legitimately share a DOI (one paper describing multiple species' genomes). All
     must survive as distinct ARCs with distinct identifiers, while sharing the same
-    Publication.DOI. Records use the remote ``http://schema.org`` context string.
-    With ``allowed_context_url`` unset (legacy configs), the shared loader still
-    fetches and caches that IRI (and emits a one-time warning).
+    Publication.DOI. Records use the remote ``http://schema.org`` context string,
+    which the shared loader fetches through the ``allowed_context_url`` pin and caches.
     """
     shared_doi = "10.1038/shared"
     records = [
